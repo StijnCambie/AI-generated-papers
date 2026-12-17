@@ -1,0 +1,776 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[margin=23mm,top=20mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,tikz}
+\definecolor{navy}{RGB}{26,64,100}
+\definecolor{teal}{RGB}{0,101,104}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ pdftitle={The maximum product of distances among an odd number of planar points}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\av}{\mathop{\mathrm{av}}\nolimits}
+\newcommand{\ph}{\varphi}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm d}
+\title[The distance product for odd orders]{The maximum product of distances\\
+among an odd number of planar points}
+% Insert the author block, affiliation, corresponding author's email and ORCID here.
+% \author{...}
+% \address{...}
+% \email{...}
+\date{}
+\subjclass[2020]{Primary 52C10; Secondary 52A40, 51M16}
+\keywords{Distance product, extremal point sets, polygons of given diameter,
+Ptolemy's inequality, computer-assisted proof}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+How large can the product of the pairwise distances among $n$ points
+in the plane be if no two points are more than two units apart?
+For every odd $n\ge3$ we prove that the unique maximizer, up to
+congruence, is the regular $n$-gon of diameter two. This answers the
+odd case of a question of Erd\H{o}s, Herzog and Piranian.
+The main geometric observation concerns a chord of a convex polygon.
+Extend its boundary path by the same number of sides, first at one end
+and then, separately, at the other. Project the chord onto the two
+resulting diagonals. When the diagonals cross, the average of the two
+projection angles is acute, even if one angle is obtuse. As the chord
+moves around the polygon, the mean of these averages is exactly the
+corresponding angle in the regular polygon. We combine this observation
+with Ptolemy's inequality and average over all ways to split a diagonal
+into two steps. A bound on the resulting coefficients reduces all odd orders
+to the same finite set of rational inequalities. We include the full
+verification in the paper.
+\end{abstract}
+\maketitle
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}
+
+\section{Introduction}
+
+The longest chord joining two vertices of a regular pentagon misses
+the center. The same holds for any regular polygon of odd order.
+Thus, if we draw such a polygon on the unit circle, we can still enlarge
+it a little before its diameter reaches two. Could an irregular
+arrangement make better use of this extra room?
+
+For $Z=(z_0,\ldots,z_{n-1})\in\CC^n$, write
+\[
+  \Delta(Z)=\prod_{i\ne j}|z_i-z_j|=\prod_{i<j}|z_i-z_j|^2 .
+\]
+This is the absolute value of the discriminant of the monic polynomial
+with roots $z_0,\ldots,z_{n-1}$. Erd\H{o}s, Herzog and Piranian
+\cite[Problem~13, p.~143]{EHP58} asked for its maximum under a diameter
+constraint and whether a regular polygon attains it. The question is
+also known as \href{https://www.erdosproblems.com/1045}{Erd\H{o}s Problem~1045}.
+Danzer and Pommerenke \cite{DP67} showed that the answer to the second
+question is negative for every even $n\ge4$. For odd $n$ we prove the following.
+
+\begin{theorem}\label{main}
+Let $n\ge3$ be odd. If $|z_i-z_j|\le2$ for all $i,j$, then
+\[
+ \Delta(Z)\le n^n\sec^{n(n-1)}\!\left(\frac{\pi}{2n}\right).
+\]
+Equality holds if and only if the points are the vertices of a regular
+$n$-gon of diameter two.
+\end{theorem}
+
+To see where the formula comes from, take the $n$th roots of unity.
+Differentiating $z^n-1$ at any root shows that the product of its
+distances to the other roots is $n$. Thus $\Delta=n^n$. For odd $n$
+the nearest vertices to the antipode of a given vertex miss it by
+an angle $\pi/n$. The diameter is therefore $2\cos(\pi/(2n))$.
+Rescaling gives the stated value.
+
+In particular, for odd $n$ we have $\Delta(Z)<e^{\pi^2/8}n^n$, with
+the best possible constant. Indeed, writing $q=\pi/(2n)$, we have
+$\log\sec q\le-\log(1-q^2/2)\le q^2/(2-q^2)$, so
+$n(n-1)\log\sec q<\pi^2/8$. Sharpness follows from $\log\sec q\sim q^2/2$.
+
+\subsection{Earlier work}
+Theorem~\ref{main} proves Conjecture~4(i) of Cambie, Decadt, Dong, Hu
+and Tang \cite{CDDHT26}, who settled the problem through $n=5$.
+Boyang Hu \cite{Hu26} reports a proof for odd $n\ge 2^{10^8}$.
+Eren \cite{Er26} reports the odd cases through $15$, and P\v{r}ibil
+\cite{Pr26} treats $17$ conditionally on parts of Eren's reduction. We use Eren's idea of pairing long diagonals by Ptolemy's
+inequality. We give all the arguments needed below.
+
+\subsection{The idea of the proof}
+A maximizing configuration is a convex polygon. The \emph{span} of a chord
+is the smaller number of sides between its endpoints along the boundary. Divide each chord length by its
+counterpart in the regular polygon. If the ratio is $x$, write
+\begin{equation}\label{loss}
+ \log x=(x-1)-\ph(x),\qquad \ph(x)=x-1-\log x .
+\end{equation}
+The first term is the relative change in length. The second is a loss,
+strictly positive for every $x\ne1$.
+
+For the sides, the sum of the changes is nonpositive by a perimeter
+inequality. Ptolemy's inequality lets us pair off the chords of span
+greater than $n/4$, except for those controlled directly by the diameter.
+
+Split each remaining diagonal at an intermediate vertex and project both
+parts back onto it. We average first over the two
+directions of traversal, to control the angles, and then over all
+choices of intermediate vertex, to control the coefficients.
+
+A short chord may occur in many such projections. We add all of its
+projection errors before comparing them with its single loss in
+\eqref{loss}. This is the only comparison that needs a computer.
+Two grids of rational numbers suffice for every $n$.
+
+\section{The sides and the long diagonals}\label{sec:long}
+
+For $n=3$ we have $\Delta\le2^6$, with equality only for the equilateral
+triangle of side two. Let $n=2m+1\ge5$. Fixing $z_0=0$ makes the feasible
+set closed and bounded, so there is a maximizer $Z$. Its points are
+distinct since $\Delta(Z)>0$. As in \cite{CDDHT26}, each point $z_i$
+has a partner at distance two. Otherwise we could move $z_i$ in a small
+open disk, contradicting the maximum modulus principle applied to
+$\prod_{j\ne i}(z-z_j)$. The tangent at $z_i$ to the disk of radius two
+about its partner meets the convex hull only at $z_i$. Thus the points
+are the vertices of a strictly convex polygon $K$. Label them
+counterclockwise, with indices modulo $n$.
+
+Put $h=\pi/n$, $u_k=kh$, $s_k=\sin u_k$ and $c_k=\cos u_k$. The regular
+length of span $k$ is $\ell_k=2s_k/\cos(h/2)$. In particular $\ell_m=2$.
+With $\av_i A_i=n^{-1}\sum_{i=0}^{n-1}A_i$, set
+\[
+ x_{i,k}=\frac{|z_{i+k}-z_i|}{\ell_k},\qquad
+ L_k=\av_i\log x_{i,k},\qquad R_k=s_k\av_i(x_{i,k}-1).
+\]
+The factor $s_k$ puts all length differences on the same scale.
+Each unordered pair occurs once for $1\le k\le m$, so maximality
+and the diameter bound give
+\begin{equation}\label{start}
+ 0\le \frac{1}{2n}\log\frac{\Delta(Z)}{\Delta(\reg)}
+      =\sum_{k=1}^m L_k,\qquad L_m\le0,
+\end{equation}
+where $\reg$ denotes the regular $n$-gon of diameter two.
+
+\subsection{The sides}
+Reinhardt's perimeter inequality \cite{Re22} gives $R_1\le0$.
+Here is a short proof. Let $w(\theta)$ be the length of the projection of
+$K$ onto the line with unit vector $e_\theta=(\cos\theta,\sin\theta)$.
+By convexity, almost every point of the projected interval is covered
+by exactly two projected sides.
+Integrating and using $\int_0^\pi|\cos\theta|\dd\theta=2$ gives
+$\operatorname{per}(K)=\int_0^\pi w(\theta)\dd\theta$.
+
+Start the integral at a direction perpendicular to a side.
+Over the next half-turn the two extreme vertices can change only at
+such directions. These cut the half-turn into at most $n$ intervals. On each interval of length $\delta$, we have
+$w(\theta)=\langle A-B,e_\theta\rangle$ for fixed vertices $A,B$.
+The integral of $e_\theta$ has length $2\sin(\delta/2)$. Since $|A-B|\le2$,
+this interval contributes at most $4\sin(\delta/2)$. Pad the list with zeros to obtain $n$ angles summing to $\pi$. Concavity of sine gives
+$\operatorname{per}(K)\le4n\sin(h/2)=n\ell_1$, as desired.
+
+\subsection{Pairing long diagonals}
+Put $W=\lfloor n/4\rfloor$ and $J=m-W$, so $J=W$ or $W+1$.
+For $a,b\ge1$ with $a+b=J$, take four vertices at successive
+spans $a,W,b$ as in Fig.~\ref{quad}. Their first and last vertices
+are $m$ steps apart. Write $x,w,y$ for the successive length ratios
+and $X,Y$ for the two diagonal ratios.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.36cm,y=1.36cm,font=\small,line cap=round]
+\coordinate (A) at (-2.15,0);
+\coordinate (B) at (-1.47,1.04);
+\coordinate (C) at (1.13,1.31);
+\coordinate (D) at (2.12,0);
+\draw (A)--node[left] {$a$} (B)--node[above] {$W$} (C)--node[right] {$b$} (D);
+\draw[gray] (A)--node[below,black] {$m$} (D);
+\draw[navy,thick] (A)--node[pos=.29,above,sloped] {$W+a$} (C);
+\draw[teal,thick,densely dashed] (B)--node[pos=.77,above,sloped] {$W+b$} (D);
+\foreach \p in {A,B,C,D}\fill (\p) circle(1.3pt);
+\end{tikzpicture}
+\caption{Spans in the quadrilateral used for Ptolemy's inequality.
+Each span from $W+1$ to $m-1$ occurs once on each type of diagonal.}\label{quad}
+\end{figure}
+
+By Ptolemy's inequality, using $\ell_m=2$ for the bound on the fourth side,
+\[
+ XY\,s_{a+W}s_{b+W}\le xy\,s_as_b+w\,s_Ws_m.
+\]
+In the regular polygon we have equality with all ratios one. Thus
+$s_{a+W}s_{b+W}=s_as_b+s_Ws_m$, and
+\begin{equation}\label{ptol}
+ XY\le t_a xy+(1-t_a)w,\qquad
+ t_a=\begin{cases}
+ s_as_{J-a}/(s_as_{J-a}+s_Ws_m),&1\le a<J,\\
+ 0,&J\le a\le W .
+ \end{cases}
+\end{equation}
+To bound $\log(XY)$, for $0\le t<1$ put
+\[
+ B_t(x)=
+ \begin{cases}
+  t(1-x)^2/2,&0<x\le1,\\
+  \sqrt t\,\ph(x),&x\ge1,
+ \end{cases}
+ \qquad P_t(x)=\ph(x)-B_t(x).
+\]
+Here $B_t$ is the part of the loss used in pairing the diagonals, and
+$P_t$ is what remains for the projections.
+Since $\ph(x)\ge(1-x)^2/2$ for $x\le1$, we have $P_t(x)>0$ for $x\ne1$.
+
+\begin{lemma}\label{product}
+For $x,y,w>0$ and $0\le t<1$,
+\[
+ \log(txy+(1-t)w)\le t(x+y-2)+(1-t)(w-1)+B_t(x)+B_t(y).
+\]
+\end{lemma}
+\begin{proof}
+Let $E$ be the left side minus $t(x+y-2)+(1-t)(w-1)$.
+Using $\log v\le v-1$ gives $E\le t(x-1)(y-1)$. This settles the case $t=0$
+and the case where $x,y$ lie on opposite sides of one. If both are
+at most one, use $2(1-x)(1-y)\le(1-x)^2+(1-y)^2$.
+
+Suppose $x,y\ge1$ and $t>0$. At fixed $xy$ the right side is minimized
+at $x=y=r=\sqrt{xy}$, since $\ph(x)+\ph(y)=x+y-2-\log(xy)$
+and $x+y\ge2r$. For $r\le1/\sqrt t$, the bound $t(r-1)^2\le2\sqrt t\,\ph(r)$
+follows by integrating $\ph'(v)=(v-1)/v\ge(v-1)/r$ from $1$ to $r$.
+For $r\ge1/\sqrt t$, differentiating $E$ along $x=y=r$ gives
+\[
+ \frac{dE}{dr}=\frac{2tr}{tr^2+(1-t)w}-2t\le\frac2r-2t\le2\sqrt t\,(1-1/r),
+\]
+where the last expression is the derivative of $2B_t(r)$.
+\end{proof}
+
+Apply Lemma~\ref{product} to \eqref{ptol}, average over starting vertices
+and sum with weight $1/2$ over $1\le a<J$. Both $W+a$ and $W+b$ run through
+$W+1,\ldots,m-1$, and both $a,b$ run through $1,\ldots,J-1$. The middle
+span is always $W$. Adding $L_k=R_k/s_k-\av_i\ph(x_{i,k})$ for $k\le W$
+and using $L_m\le0$ gives
+\begin{equation}\label{init}
+ \sum_{k=1}^m L_k\le
+ \sum_{k=1}^W\left(f_k R_k-\av_i P_{t_k}(x_{i,k})\right),
+ \qquad
+ f_k=\frac{1+t_k+D\one_{\{k=W\}}}{s_k},
+ \quad D=\frac12\sum_{a=1}^{J-1}(1-t_a).
+\end{equation}
+
+For $n=5,7$ we have $W=1$, so \eqref{start}, \eqref{init} and $R_1\le0$
+force all sides to have length $\ell_1$. Also $L_2\le0$, by diameter
+for $n=5$ and by $XY\le1$ in \eqref{ptol} for $n=7$. Thus \eqref{start}
+forces $L_2=0$. At an exterior turn $\theta$ the two-step chord has length
+$2\ell_1\cos(\theta/2)$. The turns sum to $2\pi$, so strict concavity of
+$\log\cos(\theta/2)$ forces equal turns. Henceforth $n\ge9$.
+
+\section{Projecting a chord from both ends}\label{sec:projection}
+
+Let $a+b=k\le W$, with $a,b\ge1$. Split a $k$-step chord $AC$ at the
+vertex $B$ reached after $a$ steps. Projecting onto $AC$ gives
+\[
+ |AC|=|AB|\cos\angle BAC+|BC|\cos\angle BCA .
+\]
+Do this for every starting vertex in both directions around $K$,
+always taking $a$ steps first. A fixed chord $AB$ of span $a$ occurs
+twice as the first part. To see the two projections together, take
+$D$ at $b$ steps before $A$ and $C$ at $b$ steps after $B$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.56cm,y=1.56cm,font=\small,line join=round]
+\coordinate (A) at (0,0);\coordinate (B) at (2.5,0);
+\coordinate (C) at (3.3,1.97);\coordinate (D) at (-.87,1.55);
+\coordinate (I) at (1.08794,.64947);
+\fill[navy!5] (A)--(I)--(B)--cycle;
+\fill[teal!17] (D)--(I)--(A)--(-.32,.42)--(-.68,1.08)--cycle;
+\draw[gray] (C)--(D);
+\draw (D)--(-.68,1.08)--node[left] {$b$}(-.32,.42)--(A)
+      (B)--(2.93,.55)--node[right] {$b$}(3.20,1.22)--(C);
+\foreach \p in {(2.93,.55),(3.20,1.22),(-.68,1.08),(-.32,.42)}
+ \fill \p circle (1.1pt);
+\draw[gray,dashed] (B)--(C) (D)--(A);
+\draw[teal,very thick] (A)--node[below,black] {$a$} (B);
+\draw[navy,thick] (D)--(B) (A)--(C);
+\draw[teal] (I) ++ (155.31:.43) arc(155.31:210.84:.43);
+\node[teal] at (.44,.64) {$2\theta$};
+\draw[teal] (.48,0) arc(0:30.84:.48);
+\draw[teal] (1.94,0) arc(180:155.3:.56);
+\node at (.70,.17) {$\alpha$};\node at (1.73,.155) {$\alpha'$};
+\node[above] at (I) {$I$};
+\foreach \p/\where in {A/below left,B/below right,C/above right,D/above left}
+ \fill (\p) circle (1.2pt) node[\where] {$\p$};
+\end{tikzpicture}
+\caption{The two projections of $AB$ and the shaded polygon of Lemma~\ref{angles} ($b=3$).}\label{projectfig}
+\end{figure}
+
+Let $\alpha=\angle BAC$ and $\alpha'=\angle ABD$.
+The chords $AC$ and $BD$ cross at $I$ (Fig.~\ref{projectfig}).
+Since $\alpha,\alpha'$ are angles of $AIB$,
+\[
+ \theta=\frac{\alpha+\alpha'}2<\frac{\pi}{2},\qquad
+ \frac{\cos\alpha+\cos\alpha'}2
+   =\cos\theta\cos\frac{\alpha-\alpha'}2\le\cos\theta .
+\]
+This works even if one angle is obtuse, where cosine is no longer concave.
+
+\begin{lemma}\label{angles}
+As $AB$ runs through the chords of span $a$, the mean of $\theta$ is $u_b$.
+\end{lemma}
+\begin{proof}
+Consider the polygon formed by the $b$ consecutive sides from $D$ to $A$
+and the segments $AI,ID$. Its angle at $I$ is supplementary to
+$\angle AIB$, hence equal to $2\theta$. Its $b+2$ angles sum to $b\pi$.
+
+Slide this polygon around $K$. Each vertex $V$ contributes its angle
+$b-1$ times as an intermediate vertex. The forward $k$-step chord from
+$V$ cuts this angle into two pieces. When $V=D$ we count the piece next
+to the outgoing side, and when $V=A$ the piece next to the incoming side.
+Thus each angle is counted $b$ times in all. We get
+$nb\pi=b(n-2)\pi+2\sum_i\theta_i$, giving $\av_i\theta_i=b\pi/n$.
+\end{proof}
+
+\subsection{The error of a projection}
+For $0<u\le\pi/4$ and $x>0$, set
+\begin{equation}\label{F}
+ F_u(x)=\max_{0\le v\le\pi/2}
+ \{x(\cos v-\cos u)+(v-u)\sin u\}.
+\end{equation}
+The linear term is chosen for two reasons. When $x=1$ the expression in braces
+is the difference between cosine and its tangent at $u$. By concavity it
+is at most zero, with equality at $v=u$. Thus $F_u(1)=0$.
+When $v=\theta$ and $u=u_b$ the linear term disappears on averaging, by
+Lemma~\ref{angles}.
+
+Measure lengths in units of $2/\cos(h/2)$. The length of $AB$ is now
+$s_ax$, with $x=x_{i,a}$. Its mean projection in the two directions
+is at most
+\[
+ s_ax\cos\theta\le s_a\bigl(xc_b-(\theta-u_b)s_b+F_{u_b}(x)\bigr).
+\]
+Average over $i$. Reversing the paths interchanges the roles of the
+two parts, so the estimate for the second parts is the same with
+$a,b$ interchanged. Subtracting $s_k=s_ac_b+s_bc_a$ gives
+\begin{equation}\label{split}
+ R_k\le c_bR_a+c_aR_b+
+ s_a\av_i F_{u_b}(x_{i,a})+s_b\av_i F_{u_a}(x_{i,b}).
+\end{equation}
+
+\subsection{Adding all errors of the same chord}
+For $k=2$ we have $R_2\le2c_1R_1+2s_1\av_i F_h(x_{i,1})$.
+The first term is nonpositive. We would like to pay for the second
+term with the loss from the sides in \eqref{init}. But the same sides
+also enter the estimates for $R_3,R_4,\ldots$.
+
+Eliminate $R_W,R_{W-1},\ldots,R_2$ from \eqref{init}, in that order.
+For $R_k$ use the average of \eqref{split} over the $k-1$ ordered
+splits $a+b=k$. Let $d_k$ be the coefficient of $R_k$ when its turn
+comes. Each ordered split of $a+b$ has weight $d_{a+b}/(a+b-1)$.
+Span $a$ contributes once as the first part and once as the second,
+both in the same split if $a=b$. Thus
+\begin{equation}\label{d}
+ d_a=f_a+2\sum_{b=1}^{W-a}\frac{c_bd_{a+b}}{a+b-1},
+ \qquad
+ \lambda_{a,b}=\frac{2s_a d_{a+b}}{a+b-1}.
+\end{equation}
+All coefficients are nonnegative. Dropping $d_1R_1\le0$ leaves
+\begin{equation}\label{final}
+ \sum_{k=1}^m L_k\le\sum_{a=1}^W\av_i
+ \left(\sum_{b=1}^{W-a}\lambda_{a,b}F_{u_b}(x_{i,a})-
+             P_{t_a}(x_{i,a})\right).
+\end{equation}
+For example, when $n=13$ we have $W=3$.
+Here $d_3=f_3$ and $d_2=f_2+c_1f_3$. A side of ratio $x$ contributes
+two errors, $2s_1d_2F_h(x)$ and $s_1d_3F_{2h}(x)$. Their sum must be
+compared with a single $P_{t_1}(x)$. Crucially, the same $x$ occurs
+in both errors.
+
+\begin{lemma}\label{test}
+Fix $1\le a<W$. Put $t=t_a$ and $\lambda_b=\lambda_{a,b}$ for $1\le b\le W-a$.
+For every $x>0$ with $x\ne1$,
+\begin{equation}\label{target}
+                 \sum_b\lambda_b F_{u_b}(x)<P_t(x).
+\end{equation}
+\end{lemma}
+We prove Lemma~\ref{test} in Sections~\ref{sec:weights}--\ref{sec:finite}.
+First let us see why it suffices.
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+At $x=1$ both sides of \eqref{target} vanish. For $a=W$ the inner
+sum in \eqref{final} is empty and $P_{t_a}(x)>0$ away from one.
+By \eqref{start}, equality must hold in every term of \eqref{final}.
+In particular all sides and all two-step chords have their regular
+lengths, since $W\ge2$. The cosine rule gives equal turns, so $K$
+is regular.
+\end{proof}
+
+\section{How the weights are distributed}\label{sec:weights}
+
+Think of
+$\lambda_b$ as a mass placed at $y=b/N$, where
+\[
+ N=n/4,\qquad z=\pi/4,\qquad r=a/N.
+\]
+Thus $h=z/N$ and $u_b=zy$. Section~\ref{sec:cost} will bound the cost
+of a projection by an increasing function of $y$. For such functions
+it suffices to bound the total mass beyond each position.
+All terminating decimals denote exact rational numbers.
+
+\begin{lemma}\label{tails}
+We have $t\le\min\{1/3,9r/(10+9r)\}$. For integers $i\ge0$ with $p=a+i<W$,
+\begin{equation}\label{mt}
+ \sum_{b>i}\lambda_b\le\frac{2a(1.7N-p-1)}{p(p+1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First observe that the recursion \eqref{d} almost telescopes.
+Put $T_p=\sum_{k=p+1}^W d_k/(k-1)$. Then $d_p\le f_p+2T_p$, so
+\[
+ (p-1)pT_{p-1}=p d_p+(p-1)pT_p
+ \le p f_p+p(p+1)T_p\qquad (p\ge2).
+\]
+Since $T_W=0$, summation gives $p(p+1)T_p\le\sum_{j>p} j f_j$.
+Now $\sum_{b>i}\lambda_b=2s_aT_p$, $s_a\le ah$ and $hjf_j\ge1$.
+Thus \eqref{mt} will follow from
+\begin{equation}\label{budget}
+                     h\sum_{j=1}^W j f_j\le1.7N-1.
+\end{equation}
+
+For $i,j\ge1$ with $i+j=J$, use \eqref{ptol}, $s_W\ge.9Wh$
+by concavity of sine, and $s_m=\cos(h/2)>.98$. We obtain
+\[
+ \frac{t_i}{1-t_i}=\frac{s_is_j}{s_Ws_m}
+        \le\frac{.9ij}{NW}.
+\]
+Taking $i=a$ and using $j\le W$ gives the bound $9r/(10+9r)$ on $t$.
+Also $4ij\le J^2$, $J/W\le3/2$ and $J/N\le6/5$, so the last
+display is less than $1/2$. This gives $t\le1/3$.
+Summing $t_i\le .9i(J-i)/(NW)$ gives
+\[
+ \sum_i t_i\le .15\,\frac{J^3-J}{NW}\le
+ \begin{cases}
+  .15(W-.25),& J=W,\quad N=W+.25,\\
+  .15(W+2.5),& J=W+1,\quad N=W+.75 .
+ \end{cases}
+\]
+To finish, set $V_j=u_j/s_j$. Concavity of sine on $[0,\pi/4]$
+gives $V_j\le\pi/(2\sqrt2)<10/9$. The bound
+$\sin u\ge u-u^3/6$ also gives $V_j\le1+.12(j/N)^2$.
+Since $W(W+1/2)<N^2$, summing the squares gives
+$\sum_j V_j\le W+.04(W+1)$. From \eqref{init},
+\[
+ h\sum_j j f_j=\sum_j (1+t_j)V_j+D V_W
+ \le W+.04(W+1)+\tfrac59\left(J-1+\sum_j t_j\right).
+\]
+The factor $5/9$ comes from bounding each $V_j$ in the terms with $t_j$ or $D$
+by $10/9$ and using $\sum_j t_j+D=(J-1+\sum_j t_j)/2$. In the two cases
+the bound falls short of $1.7N-1$ by at least $(76W-139)/3600$ and
+$(19W+24)/900$, respectively. Both are positive for $W\ge2$.
+\end{proof}
+
+We will use two immediate consequences of the tail estimate,
+\begin{equation}\label{mom}
+ \sum_b\lambda_b u_b\le 3.4z,\qquad
+ \sum_b\lambda_b u_b^2\le6.8z^2r\log(1/r).
+\end{equation}
+To see this, write $b$ as a sum of $b$ ones and $b^2$ as the sum of the
+first $b$ odd numbers. With $H_i=\sum_{b>i}\lambda_b$ we get
+\[
+ \sum_b\lambda_b u_b=h\sum_{i=0}^{W-a-1}H_i,\qquad
+ \sum_b\lambda_b u_b^2=h^2\sum_{i=0}^{W-a-1}(2i+1)H_i.
+\]
+Use $H_i\le3.4aN/(p(p+1))$ from \eqref{mt}, with $p=a+i$.
+In the first sum use $\sum_{p\ge a}1/(p(p+1))=1/a$.
+In the second use $2i+1\le 2p$ and
+$\sum_{p=a}^{W-1}1/(p+1)\le\log(W/a)\le\log(1/r)$.
+
+\section{How much a projection can cost}\label{sec:cost}
+
+Write $s=\sin u$, $c=\cos u$, where $0<u\le\pi/4$.
+In \eqref{F} the maximizing angle is $v=\arcsin(\min\{1,s/x\})$.
+For $x>s$, the terms in $v'(x)$ cancel since $x\sin v=s$. Hence
+\begin{equation}\label{curv}
+ F_u'(x)=\cos v-c,\qquad F_u''(x)=\frac{s^2}{x^2\sqrt{x^2-s^2}},
+ \qquad F_u(1)=F'_u(1)=0.
+\end{equation}
+
+\subsection{Ratios above one}
+For $x\ge1$, \eqref{curv} gives $F_u''(x)\le(s^2/c)\ph''(x)$.
+Integrating twice, we obtain
+\[
+ F_u(x)\le (s^2/c)\ph(x)\le (s^2+s^4)\ph(x).
+\]
+The last step uses $(1+s^2)^2(1-s^2)\ge1$ for $s^2\le1/2$.
+Since $P_t(x)=(1-\sqrt t)\ph(x)$ here and
+$1-\sqrt t\ge 3/4-t$, it suffices to check
+\begin{equation}\label{above}
+                 \sum_b\lambda_b(s_b^2+s_b^4)<3/4-t .
+\end{equation}
+
+\subsection{Ratios just below one}
+Put $x_*=(27/32)^2$, a convenient grid point just above $1/\sqrt2$. On $[x_*,1)$ each quotient $F_u/P_t$
+is decreasing. To see this, start with
+\[
+ \frac{F_u''(x)}{P_t''(x)}
+ =\frac{s^2}{(1-tx^2)\sqrt{x^2-s^2}} .
+\]
+This decreases since the derivative of the denominator has the sign of
+$1-3tx^2+2ts^2>0$. Now $F_u'(x)/P_t'(x)$ is the weighted average of
+$F_u''/P_t''$ on $[x,1]$ with weights $P_t''$. As $x$ increases we
+discard the largest values, so this average decreases too.
+Now $F_u/P_t$ is the average of $F_u'/P_t'$ with weights $-P_t'$
+on the same interval. This proves the assertion.
+It therefore suffices to prove \eqref{target} at $x_*$ and below.
+
+\subsection{Short chords}
+We want an upper bound which is rational and increasing in $s$.
+To separate the dependence on $u$ from that on $x$, put
+\[
+ Q(v)=\max_{0\le w\le\pi/2}(\cos w-1+vw),\qquad v\ge0 .
+\]
+For $v\le1$ the maximum is at $\arcsin v$, so $Q'(v)=\arcsin v$.
+For $v\ge1$ we have $Q(v)=\pi v/2-1$. Consequently
+\[
+ \frac{v^2}2\le Q(v)\le\frac{v^2}2+.071v^4
+        \qquad (0\le v\le1).
+\]
+Indeed, the nonzero coefficients of the power series of $\arcsin v$
+are positive, by the binomial series for its derivative.
+After integration all powers beyond the quadratic have degree at least
+four, and their coefficients sum to $Q(1)-1/2=\pi/2-3/2<.071$.
+
+Since $Q(s)=c-1+us$ and $1-c\ge s^2/2$, for $0<x\le1$ we have
+\[
+ F_u(x)=xQ(s/x)-Q(s)-(1-x)(1-c)
+   \le xQ(s/x)-(1-x/2)s^2.
+\]
+Using the two bounds for $Q$ according as $s/x\le1$ or $s/x\ge1$,
+we obtain $F_u(x)\le g_x(s)$, where
+\begin{equation}\label{major}
+ g_x(s)=
+ \begin{cases}
+  (1-x)^2s^2/(2x)+.071s^4/x^3,& s\le x,\\
+  1.571s-x-(1-x/2)s^2,&s\ge x.
+ \end{cases}
+\end{equation}
+The formulas agree at $s=x$. Both increase on their parts of $[0,.71]$,
+as the derivative in the second case is at least $1.571-2s$.
+
+\subsection{Removing two small ranges}
+For $v\ge0$ we have $Q(v)\le\min\{\pi v/2,v^2\}$.
+Using \eqref{mom} and $s_b\le u_b$, for $0<x<1$ we get
+\begin{equation}\label{small}
+ \sum_b\lambda_b F_{u_b}(x)
+       \le\min\{4.2,\,4.2r\log(1/r)/x\}.
+\end{equation}
+If $x\le1/256$ then $P_t(x)\ge\log256-1-1/6>4.2$.
+If $r\le1/256^2$ then $4.2r\log(1/r)<.001$, whereas
+\[
+ xP_t(x)\ge x(1-x)^2/3>.001\qquad(1/256\le x\le x_*).
+\]
+Here we used $t\le 1/3$ and the minimum at an endpoint.
+For these $r$, \eqref{above} holds as well, since its left side is at
+most $\tfrac32\sum_b\lambda_b u_b^2<.002$ by \eqref{mom}.
+
+\section{One finite verification for all odd orders}\label{sec:finite}
+
+We finish the proof of Lemma~\ref{test}. The remaining ranges are
+$1/256^2\le r\le1$ and $1/256\le x\le x_*$, together with the single
+test \eqref{above} for $x>1$. We use the grids
+\[
+ y_i=(i/256)^2\quad(0\le i\le256),\qquad
+ x_j=(j/64)^2\quad(4\le j\le54).
+\]
+The $y$-grid serves twice, for the relative span $r=a/N$ and for
+the positions $b/N$ of the masses. Squaring gives finer spacing near zero.
+
+\subsection{From infinitely many polygons to finitely many bounds}
+Fix $r$ in one interval $[\rho,\sigma]=[y_k,y_{k+1}]$, $1\le k<256$.
+Use $t\le\tau=\min\{1/3,9\sigma/(10+9\sigma)\}$.
+For $0\le y\le1$, we seek a bound $M(y)$ for
+$\sum_{b/N>y}\lambda_b$ valid throughout this interval.
+Take $M(y)=0$ if $\rho+y\ge1$, since $a+b\le W\le N$.
+Otherwise, if the sum is nonempty, we may use \eqref{mt} with
+\[
+ p=a+\lfloor Ny\rfloor,\qquad p+1\le W\le N.
+\]
+
+For $a=1,\ldots,7$, we keep the integer $a$. Set
+$P=a+\lfloor ay/\sigma\rfloor$. Since $p\ge P$ and $N\le a/\rho$,
+we may take
+\begin{equation}\label{few}
+ M(y)=
+ \begin{cases}
+  2a(1.7a/\rho-P-1)/(P(P+1)),& P+1\le a/\rho,\\
+  0,&P+1>a/\rho .
+ \end{cases}
+\end{equation}
+For $a\ge8$, the rounding error in $p/N$ is at most $1/N=r/a\le r/8$.
+Thus $p/N\ge7r/8+y$ and $(p+1)/N\ge r+y$. Dividing the numerator
+and denominator in \eqref{mt} by $N^2$, we may take
+\begin{equation}\label{many}
+ M(y)=\frac{2\sigma(1.7-\rho-y)}{(\rho+y)(7\rho/8+y)}.
+\end{equation}
+We have just eight cases for each interval, independently of $n$.
+
+\subsection{From bounds on tails to bounds on sums}
+For $y_{i-1}< b/N\le y_i$ we have
+\[
+ s_b\le S_i=.786y_i-.077y_i^3\le .709.
+\]
+Indeed $\sin(zy)\le zy-z^3y^3/6+z^5y^5/120$ for $0\le y\le1$,
+where $z=\pi/4<.786$ and $z^3/6-z^5/120>.077$. For an increasing function $G$ with $G(0)=0$, put
+\[
+ \mathcal U(G)=\sum_{i=1}^{256}
+     \bigl(G(S_i)-G(S_{i-1})\bigr)M(y_{i-1}).
+\]
+We claim that $\sum_b\lambda_bG(s_b)\le\mathcal U(G)$.
+Indeed, a mass in interval $j$ contributes to the tails at
+$y_0,\ldots,y_{j-1}$. The first $j$ increments telescope to $G(S_j)$,
+at least its cost per unit mass. Replacing the true tails by $M$
+can only increase the sum, since the increments are nonnegative.
+
+\subsection{The rational inequalities}
+For $0<x<1$ put $v=(1-x)/(1+x)$ and
+\[
+ A(x)=x-1+2\sum_{k=0}^{31}\frac{v^{2k+1}}{2k+1}<\ph(x).
+\]
+This simply truncates the positive series for $\log((1+v)/(1-v))=-\log x$.
+For each of the $255\cdot8$ cases, the program in the appendix verifies
+\begin{align}
+ \mathcal U(s\mapsto s^2+s^4)&<\tfrac{99}{100}(3/4-\tau),\label{finite1}\\
+ \mathcal U(g_{x_j})&<\tfrac{99}{100}
+ \left(A(x_j)-\frac{\tau}{2}(1-x_j)^2-\frac1{j^2}\right)
+                      \qquad(4\le j\le54).\label{finite2}
+\end{align}
+Both left sides are nonnegative, so the quantities in parentheses are
+positive. We may therefore replace $99/100$ by $1$ in both inequalities.
+The first proves \eqref{above}. Since $F_{u_b}(x_j)\le g_{x_j}(s_b)$
+and $A(x_j)<\ph(x_j)$, the second gives
+\[
+ \sum_b\lambda_b F_{u_b}(x_j)<P_\tau(x_j)-1/j^2 .
+\]
+
+\subsection{Between two grid points}
+The left side of \eqref{target} is convex in $x$, since \eqref{F}
+is a maximum of affine functions. Thus it lies below the line
+joining its endpoint values on $[x_j,x_{j+1}]$. On this interval
+$P_\tau''(x)\le 1/x_j^2$, so the line joining the endpoint values
+of $P_\tau$ lies above $P_\tau$ by at most
+\[
+ \frac{(x_{j+1}-x_j)^2}{8x_j^2}
+       =\frac{(2j+1)^2}{8j^4}\le\frac{1}{(j+1)^2}.
+\]
+The first bound follows by subtracting $x^2/(2x_j^2)$ from $P_\tau$
+to get a concave function. The last inequality follows from $(2+1/j)(1+1/j)\le45/16<\sqrt8$.
+This explains the subtraction in \eqref{finite2}. Even the smaller of
+the two endpoint margins covers the interpolation error.
+Since $P_\tau\le P_t$, this proves \eqref{target} throughout the interval,
+completing the proof of Lemma~\ref{test} and hence of Theorem~\ref{main}.
+\hfill$\square$
+
+\section*{Statements and Declarations}
+\noindent\textbf{Data and code availability.} All inputs and the complete source
+code for the verification are given in Appendix~\ref{app}.
+No external data are required.
+
+\smallskip\noindent\textbf{Use of AI.} OpenAI's ChatGPT was used extensively to develop
+and simplify the proof, write and test the verification code,
+prepare the manuscript and check the arguments.
+% Complete the funding and competing interest declarations before submission.
+% \smallskip\noindent\textbf{Funding.} ...
+% \smallskip\noindent\textbf{Competing interests.} ...
+
+\begin{thebibliography}{9}
+\bibitem{CDDHT26} Cambie, S., Decadt, A., Dong, Y., Hu, T., Tang, Q.,
+\emph{On the maximum product of distances of diameter $2$ point sets}.
+Preprint (2026). \href{https://arxiv.org/abs/2603.07088}{arXiv:2603.07088}
+\bibitem{DP67} Danzer, L., Pommerenke, Ch.,
+\emph{\"Uber die Diskriminante von Mengen gegebenen Durchmessers}.
+Monatsh. Math. \textbf{71}, 100--113 (1967).
+\url{https://doi.org/10.1007/BF01298463}
+\bibitem{EHP58} Erd\H{o}s, P., Herzog, F., Piranian, G.,
+\emph{Metric properties of polynomials}. J. Analyse Math. \textbf{6},
+125--148 (1958). \url{https://doi.org/10.1007/BF02790232}
+\bibitem{Er26} Eren, E.,
+\emph{The regular polygon maximises the product of distances of $n$ points
+of given diameter for odd $n\le15$}. Preprint (2026).
+\url{https://doi.org/10.5281/zenodo.23730135}
+\bibitem{Hu26} Hu, B.,
+\emph{Eventual maximizers of the planar distance product}.
+Manuscript, revised 22 September 2026.
+\url{https://github.com/Rogerhu12/Erdos1045/blob/main/paper/Erdos1045.pdf}
+\bibitem{Pr26} P\v{r}ibil, T.,
+\emph{The regular 17-gon maximises the product of distances of 17 points of diameter 2:
+a computer-assisted proof conditional on Efe Eren's window reduction}.
+Preprint (2026). \url{https://doi.org/10.5281/zenodo.24664002}
+\bibitem{Re22} Reinhardt, K., \emph{Extremale Polygone gegebenen Durchmessers}.
+Jahresber. Dtsch. Math.-Ver. \textbf{31}, 251--270 (1922).
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{The complete verification}\label{app}
+
+The following Python code verifies \eqref{finite1} and \eqref{finite2}
+using only the standard library (Python 3.9 or later). All operations
+are exact. In the program, \texttt{r,R} denote $\rho,\sigma$ and
+\texttt{a == 8} represents every $a\ge8$. Each test stores the values of $G$ and the two numbers
+$B,D$ for which the quantity in parentheses is $B-\tau D$.
+The function \texttt{scale} uses the least common multiple of the
+denominators to turn each rational vector into an integer vector.
+The vectors \texttt{w} and \texttt{m} are the increments of $G(S_i)$ and
+the bounds $M(y_{i-1})$, scaled by \texttt{d} and \texttt{e}, respectively.
+Thus \texttt{sum(map(mul,m,w))} is $de\,\mathcal U(G)$.
+Save the listing as \texttt{verify1045.py} and run \texttt{python3 verify1045.py}. The output is \texttt{106080 checks passed},
+since $255\cdot8\cdot52=106080$.
+
+\medskip\begingroup\small
+\begin{verbatim}
+from fractions import Fraction as Q
+from math import lcm
+from operator import mul
+
+def scale(v):
+    D = lcm(*(x.denominator for x in v))
+    return D, [x.numerator * (D // x.denominator) for x in v]
+
+def tail(a, r, R, y):
+    if r + y >= 1:
+        return 0
+    C = Q(17, 10)
+    if a == 8:
+        return 2*R*(C-r-y) / ((r+y)*(7*r/8+y))
+    p = a + (a*y)//R
+    if p+1 > a/r:
+        return 0
+    return 2*a*(C*a/r-p-1) / (p*(p+1))
+
+def g(s, x):
+    if s <= x:
+        return (1-x)**2*s**2/(2*x) + Q(71,1000)*s**4/x**3
+    return Q(1571,1000)*s - x - (1-x/2)*s**2
+
+Y = [Q(i,256)**2 for i in range(257)]
+S = [(786*y-77*y**3)/1000 for y in Y]
+tests = [([s*s+s**4 for s in S], Q(3,4), 1)]
+for j in range(4,55):
+    x = Q(j,64)**2
+    v = (1-x)/(1+x)
+    L = x-1 + 2*sum(v**k/k for k in range(1,64,2))
+    tests.append(([g(s,x) for s in S], L-Q(1,j*j), (1-x)**2/2))
+
+rows = []
+for G, B, D in tests:
+    d, w = scale([b-a for a,b in zip(G,G[1:])])
+    rows.append((d,w,B,D))
+
+count = 0
+for r,R in zip(Y[1:],Y[2:]):
+    t = min(Q(1,3), 9*R/(10+9*R))
+    for a in range(1,9):
+        e, m = scale([tail(a,r,R,y) for y in Y[:-1]])
+        for d,w,B,D in rows:
+            if 100*sum(map(mul,m,w)) >= 99*d*e*(B-t*D):
+                raise ArithmeticError(r,a,B)
+            count += 1
+print(count, "checks passed")
+\end{verbatim}
+\endgroup
+\end{document}
