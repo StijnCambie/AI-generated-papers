@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{174958}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={},pdftitle={A 3-uniform Soltes hypergraph}]{hyperref}
+\newcommand{\Soltes}{\v{S}olt\'es}
+\newcommand{\lead}[1]{\par\noindent\textcolor{ink}{\textbf{#1}}\enspace}
+\newcommand{\id}{\mathbf{1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries A 3-uniform \Soltes\ hypergraph}
+\end{center}
+\noindent
+A connected hypergraph is \emph{\Soltes} if deleting any vertex together with all its incident
+hyperedges preserves connectivity and the Wiener index $W$, the sum of all unordered pairwise distances. The following answers the third part of Cambie's Question~13~[1],
+left open in~[2, Remark~3.2].
+
+\lead{Theorem.}
+\emph{There is a vertex-transitive, $4$-regular, $3$-uniform \Soltes\ hypergraph
+on $288$ vertices with $384$ hyperedges.}
+
+\lead{Construction.}
+Let $G=\langle a,b\rangle\le S_{15}$, with products acting from right to left, where
+\[
+\begin{aligned}
+ a&=(1\;5)\,(4\;8)\,(7\;11)\,(10\;2),\\
+ b&=(1\;2\;3)\,(4\;5\;6)\,(7\;8\;9)\,(10\;11\;12)\,(13\;14\;15).
+\end{aligned}
+\]
+Take $V(H)=G$. For every $g\in G$, include the two triples
+\[
+ T_g=\{g,ga,gb\}
+ \qquad\text{and}\qquad
+ S_g=\{g,gb,gb^2\},
+\]
+counting each distinct triple once. Left multiplication acts transitively on the vertices.
+Thus it suffices to check deletion of the identity~$\id$.
+
+\lead{Order and degree.}
+Label the first twelve letters by $(i,j)$, writing $3i+j+1$ for
+$(i,j)\in\mathbb Z_4\times\mathbb Z_3$. The generators permute the three columns
+and translate them vertically by amounts summing to zero modulo~$4$.
+On the last three letters they generate a cyclic group of order~$3$.
+Hence $|G|\le 4^2\cdot 6\cdot 3$.
+The column action is $S_3$, $(ab)^8$ cycles the last three
+letters alone, and $(ab)^6$ translates the columns by $(2,3,3)$, fixing the last
+three letters. This vector and its cyclic shifts generate all translations
+of sum zero. Indeed, $\left|\begin{smallmatrix}2&3\\3&2\end{smallmatrix}\right|=-5$ is a unit modulo~$4$. Thus $|G|=288$.
+
+In $T_g$ the unique pair of the form $\{h,ha\}$ is $\{g,ga\}$, and $T_g\ne T_{ga}$.
+Thus the $T_g$ give $288$ distinct triples. The $S_g$ are the $96$ left cosets of
+$\langle b\rangle$ and contain no such pair. The degree is $3\cdot384/288=4$.
+
+\lead{The role of the second orbit.}
+Write $H_0$ for the hypergraph with only the $T_g$.
+Each pair of $S_g$ already occurs in one of $T_g,T_{gb},T_{gb^2}$, so $H_0$ and $H$
+have identical distances. After deleting $\id$, the only pair restored by the second
+orbit is $\{a,ab\}$. Indeed, the only $T$-triple containing $\{h,hb\}$ is $T_h$,
+since $a$ and $ab$ have orders $2$ and $24$. For $h,hb\ne\id$ this triple disappears
+precisely when $ha=\id$, and $S_a$ survives. This one adjacency saves exactly $36$
+in total distance.
+
+\lead{Distance check.}
+For each hypergraph $F$ below, start with $B_0(x)=\{x\}$ for every surviving vertex
+and iterate
+\[
+ B_{r+1}(x)=B_r(x)\ \cup\!
+ \bigcup_{\substack{e\in E(F)\\ x\in e}}\ \bigcup_{y\in e} B_r(y).
+\]
+Induction gives the balls of radius $r$. Counting the new vertices at each step yields
+$N_r=\tfrac12\sum_x(|B_r(x)|-|B_{r-1}(x)|)$ unordered pairs at distance $r$ and $W=\sum_r rN_r$.
+\begin{center}
+\small\setlength{\tabcolsep}{4.65pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l*{11}{r}r@{}}
+\toprule
+$F\,\backslash\, r$ &1&2&3&4&5&6&7&8&9&10&11&$W$\\
+\midrule
+$H$ &720&1296&2304&4032&4752&6768&7200&9504&4320&432&0&260352\\
+$H_0-\id$ &713&1278&2258&3928&4638&6595&7077&9284&4640&628&2&260388\\
+$H-\id$ &714&1278&2259&3930&4638&6596&7078&9284&4641&621&2&260352\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row counts all $\binom{|V(F)|}{2}$ pairs. Thus every deletion leaves a connected
+hypergraph and $W(H-v)=W(H)=260352$ for every $v\in G$.\hfill$\square$
+
+\vspace{2pt}\hrule\vspace{2pt}
+{\footnotesize
+The construction was found by taking the directed edges of $\mathrm{CAT}(96,1)$
+in the Foster census~[3], with $a$ reversing an edge and $b$ rotating the three
+edges leaving a vertex. The accompanying \texttt{Soltes288.py} verifies all $288$ deletions.
+\par\setlength{\parskip}{2pt}
+[1] S.~Cambie, \href{https://doi.org/10.26493/1855-3974.3439.3ba}{\Soltes' hypergraphs},
+\emph{Ars Math. Contemp.} \textbf{26} (2026), P4.03.\par
+[2] S.~Cambie and A.~Tiwari, \href{https://doi.org/10.26493/1855-3974.3643.9f6}{Uniform \Soltes' hypergraphs and \Soltes' weighted graphs},
+\emph{Ars Math. Contemp.} (2026).\par
+[3] M.~Conder and P.~Poto\v{c}nik, \href{https://doi.org/10.1016/j.jalgebra.2025.07.035}{Edge-transitive cubic graphs: analysis, cataloguing and enumeration},
+\emph{J. Algebra} \textbf{685} (2026), 703--737. \href{https://fostercensus.graphsym.net/}{Foster census}.\par}
+\end{document}
