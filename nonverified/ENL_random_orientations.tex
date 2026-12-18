@@ -1,0 +1,197 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dl}{\vec\chi_{\ell}}
+\newcommand{\cl}{\chi_{\ell}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\e}{\mathrm{e}}
+\title{List dichromatic numbers of random orientations}
+\date{}
+\begin{document}
+\begin{abstract}
+A uniformly random orientation of any graph of average degree $d$ has list
+dichromatic number at least $\log_2 d-5\log_2\log_2 d-O(1)$ with probability
+tending to one as $d\to\infty$. The leading constant is best possible.
+We give a self-contained proof by recording part of a putative colouring in
+decreasing order of degree.
+\end{abstract}
+\maketitle
+
+A \emph{dicolouring} of a digraph $D$ is a vertex-colouring in which each
+colour class induces an acyclic digraph. The least number of colours needed
+is the \emph{dichromatic number}. The \emph{list dichromatic number}
+$\dl(D)$ is the least $k$ for which every assignment of $k$-element lists
+admits a dicolouring from the lists~\cite{BHL}. For a graph $G$, write
+$\dl(G)$ for the maximum of $\dl(D)$ over all orientations $D$ of $G$.
+
+Erd\H{o}s and Neumann-Lara asked whether graphs of large chromatic number
+always admit orientations of large dichromatic number~\cite{E}.
+Harutyunyan, Picasarri-Arrieta and Puig i Surroca
+settled the list analogue~\cite{HPP}. They proved that
+$\dl(G)\ge (\tfrac13-o(1))\log_2 d$ for graphs of minimum degree $d$,
+and that almost all orientations give a logarithmic lower bound.
+We determine the optimal leading constant in terms of degree.
+
+\begin{theorem}\label{main}
+Let $G$ be a finite simple graph of average degree $d\ge 2$.
+With probability at least $1-1/d$, a uniformly random orientation $D$ of $G$ satisfies
+\[
+  \dl(D)\ge \log_2 d-5\log_2\log_2 d-10.
+\]
+\end{theorem}
+
+The leading constant is sharp for $K_{d,d}$~\cite[Theorem~3.2]{BHL}.
+Given lists of size $s=\lfloor\log_2d\rfloor+2$, assign each colour
+independently to a random side with equal probabilities. On average
+$2d\,2^{-s}<1$ vertices lack a colour on their side, so some assignment
+gives a proper colouring.
+
+For the ordinary list chromatic number $k=\cl(G)$ we obtain
+$\dl(G)\ge\log_2 k-5\log_2\log_2 k-O(1)$ as $k\to\infty$.
+A minimal subgraph of list chromatic number $k$ has minimum degree at least
+$k-1$ by greedy extension. Apply Theorem~\ref{main} there and orient the
+remaining edges arbitrarily.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Following Saxton and Thomason~\cite{ST,online}, we test random lists on
+initial segments of the degree order. We record a vertex's colour only
+when it affects many later vertices or when many earlier neighbours already
+have that colour on record. In the latter case we can identify many
+monochromatic edges from the record alone, then use the random orientation
+as in~\cite{HPP}.
+
+Write $L=\log_2 d$ and set
+\[
+ t=\lceil L^2\rceil,\qquad q=\lceil 2L\rceil,\qquad
+ r=\lfloor L-5\log_2 L-10\rfloor .
+\]
+We may assume $r\ge 1$, hence $L>32$. Independently of $D$, choose the
+lists independently and uniformly from the $r$-subsets of $[t]$.
+
+\smallskip\noindent
+\textbf{Recording a colouring.}
+Order the vertices as $1,\ldots,n$ with degrees $d_1\ge\cdots\ge d_n$.
+Given any colouring $\varphi\colon V(G)\to[t]$, we construct a word $w$
+over $\{0\}\cup[t]$ in this order.
+Just before step $i$, a colour $c$ is \emph{open} at a vertex $j\ge i$
+if fewer than $q$ neighbours $h<i$ of $j$ have $w_h=c$.
+Let $S_i$ consist of the colours open at $i$ and at no more than
+$d_i/L$ of its later neighbours. Write
+\[
+ w_i=\begin{cases}
+  0 & \text{if }\varphi(i)\in S_i,\\
+  \varphi(i) & \text{otherwise}.
+ \end{cases}
+\]
+Let $U$ consist of the positions $i$ where we record a colour still open
+at $i$. For every $m$, the graph and the prefix $w_1,\ldots,w_m$
+determine $S_1,\ldots,S_m$ and $U\cap[m]$.
+
+For each $i\in U$, count the pairs $(j,w_i)$ where $j$ is a later
+neighbour of $i$ at which $w_i$ is open just before step $i$.
+There are more than $d_i/L$ such pairs since $w_i\notin S_i$.
+Each pair is counted at most $q$ times, since the colour then ceases
+to be open at that vertex. Hence
+\begin{equation}\label{cost}
+ \sum_{i\in U}d_i\le Lqtn .
+\end{equation}
+
+\smallskip\noindent
+\textbf{Finding a prefix.}
+Fix the word. Let $p_i$ be the probability that a fresh list misses $S_i$.
+Put $C_c=\{i:c\in S_i\}$ and $\vol(X)=\sum_{i\in X}d_i$.
+If $i<j$ lie in $C_c$, then $c$ was open at $j$ at step $i$.
+Thus each $i\in C_c$ has at most $d_i/L$ later neighbours in $C_c$, so
+\[
+ \vol(C_c)\le e(G)+e(G[C_c])\le nd/2+\vol(C_c)/L.
+\]
+Summing over the colours shows that the average of $z_i=1-|S_i|/t$ with
+weights $d_i/(nd)$ is at least $1-1/(2-2/L)\ge 1/2-1/L$.
+Sampling without replacement gives
+$p_i=\binom{tz_i}{r}/\binom tr\ge (\max\{z_i-r/t,0\})^r$.
+By Jensen's inequality and $r/t\le 1/L$,
+\begin{equation}\label{miss}
+ \frac1{nd}\sum_i d_i p_i
+ \ge (1/2-2/L)^r
+ \ge (7/8)^{32}2^{-r}
+ \ge 10 L^5/d
+\end{equation}
+since $(1-4/L)^{L/32}\ge 7/8$ by Bernoulli's inequality and
+$2^{10}(7/8)^{32}>10$.
+
+We seek a factor $d^{-2}$ for each nonzero entry, from the lists for
+positions in $U$ and from orienting $q$ edges for the others.
+Put $P_m=\sum_{i\le m}p_i$ and $u_m=|U\cap[m]|$.
+Every colouring yields a prefix with
+\begin{equation}\label{prefix}
+ P_m\ge 2(\ln d)u_m +m/d+L^5.
+\end{equation}
+Indeed, if~\eqref{prefix} failed for all $m$, multiplying the reverse
+inequalities by $d_m-d_{m+1}$ and summing, with $d_{n+1}=0$, would give
+\[
+ \sum_i d_i p_i \le 2(\ln d)\sum_{i\in U}d_i+n+d_1L^5
+ \le (6\ln 2+2)nL^5,
+\]
+by~\eqref{cost}, $qt\le 3L^3$ and $d_1<n$, contradicting~\eqref{miss}.
+
+\smallskip\noindent
+\textbf{Excluding the prefix.}
+Fix a prefix of length $m$ satisfying~\eqref{prefix}, with $f$
+nonzero entries. For it to come from a dicolouring, the list at each
+zero must meet $S_i$. This has probability at most
+\[
+ \prod_{i\le m:\,w_i=0}(1-p_i)\le \exp(-P_m+f).
+\]
+At each of the $f-u_m$ positions recording a colour that was no longer
+open, join the vertex to the first $q$ earlier neighbours recording that
+colour. These $q(f-u_m)$ distinct edges form a graph $F$ on the $f$
+recorded vertices. Each component is monochromatic, so $D$ must orient
+$F$ acyclically.
+
+An acyclic orientation is determined by its indegrees~\cite{MT}.
+Otherwise the edges on which two such orientations differ would form a
+nonempty balanced digraph and hence contain a directed cycle.
+By AM--GM the number of acyclic orientations of $F$ is at most
+$\prod_{v\in V(F)}(d_F(v)+1)\le(2q+1)^f$.
+The prefix fixes $F$, so its orientation is independent of the lists.
+By~\eqref{prefix} and $2^{-q}\le d^{-2}$, the probability
+that a dicolouring from the lists produces this prefix is at most
+\[
+ \e^{-P_m+f}(2q+1)^f 2^{-q(f-u_m)}
+ \le \e^{-L^5-m/d}\left(\frac{\e(2q+1)}{d^2}\right)^f .
+\]
+At most $\binom mf t^f$ prefixes qualify. A union bound over all such
+prefixes gives
+\[
+ \Pr(\text{a dicolouring from the lists exists})
+ \le \e^{-L^5}\sum_{m\ge1}\e^{-m/d}
+ \left(1+\frac{\e(2q+1)t}{d^2}\right)^m
+ \le 2d\,\e^{-L^5}<1/d .
+\]
+Indeed, $\e(2q+1)t\le9\e L^3\le d/2$ for $L>32$, so the sum is at most
+$\sum_{m\ge1}\e^{-m/(2d)}\le2d$. If $\dl(D)\le r$, every $r$-list
+assignment admits a dicolouring. Thus $\Pr(\dl(D)\le r)<1/d$.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{BHL} J.~Bensmail, A.~Harutyunyan and N.~K.~Le,
+List coloring digraphs, \emph{J. Graph Theory} \textbf{87} (2018), 492--508.
+\bibitem{E} P.~Erd\H{o}s, Problems and results in number theory and graph theory,
+in \emph{Proc. Ninth Manitoba Conf. Numerical Mathematics and Computing}
+(Winnipeg, 1979), 3--21.
+\bibitem{HPP} A.~Harutyunyan, L.~Picasarri-Arrieta and G.~Puig i Surroca,
+On the list version of a conjecture of Erd\H{o}s and Neumann-Lara,
+\href{https://arxiv.org/abs/2603.01020}{arXiv:2603.01020} (2026).
+\bibitem{MT} U.~Manber and M.~Tompa,
+The effect of number of Hamiltonian paths on the complexity of a vertex-coloring
+problem, \emph{SIAM J. Comput.} \textbf{13} (1984), 109--115.
+\bibitem{ST} D.~Saxton and A.~Thomason,
+Hypergraph containers, \emph{Invent. Math.} \textbf{201} (2015), 925--992.
+\bibitem{online} D.~Saxton and A.~Thomason,
+Online containers for hypergraphs, with applications to linear equations,
+\emph{J. Combin. Theory Ser. B} \textbf{121} (2016), 248--283.
+\end{thebibliography}
+\end{document}
