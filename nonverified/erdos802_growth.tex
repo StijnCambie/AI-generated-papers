@@ -1,0 +1,286 @@
+\documentclass[12pt,a4paper]{amsart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Independent sets in clique-free graphs},
+ pdfsubject={An elementary proof of the Ajtai--Erdos--Komlos--Szemeredi conjecture (Erdos problem 802)}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\Phi}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\title{Independent sets in clique-free graphs}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+
+\begin{theorem}
+There is an absolute $c>0$ such that every $K_r$-free graph $G$ on $n$
+vertices, with $r\ge3$ and average degree $d\ge2$, satisfies
+\[
+  \alpha(G)\ \ge\ c\,\frac{n\log(rd)}{rd}.
+\]
+\end{theorem}
+
+OpenAI \cite{OAI} proved the conjecture of Ajtai, Erd\H{o}s, Koml\'os and
+Szemer\'edi \cite[(3)]{AEKS} (Erd\H{o}s problem~802) for each fixed $r$.
+Kang \cite{K} obtained the bound with $\log d$ in place of $\log(rd)$
+(the extra $\log r$ follows already from Tur\'an's bound).
+Davies et al.\ \cite{D} proved a stronger local result.
+
+We scale Davies's potential \cite{Dav} and use the vertex splitting of
+\cite{OAI}. A counting argument replaces random walks and coupling:
+grow a set inside a neighbourhood, layer by layer. Unless a cut is
+cheap, so many edges become internal that the set grows too fast.
+
+\section{Few vertices can see much of a small set}
+
+All graphs are finite and simple; logarithms are natural. Give each
+vertex $v$ weight $w_v$ and each edge $uv$ weight $w_uw_v$. Write
+\[
+  w(A)=\sum_{v\in A}w_v,\qquad d_A(v)=w(N(v)\cap A),\qquad
+  M_A(w)=\sum_{uv\in E(G[A])}w_uw_v.
+\]
+Put $W=w(V)$ and omit the subscript $V$ or argument $w$ on edge sums.
+With $0\log 0=0$, set
+\[
+  F_G(w)=\sum_v w_v(1-\log w_v)-rM(w),\qquad
+  \F(G)=\max_{w\ge0}F_G(w).
+\]
+Clipping weights above $1$ to $1$ can only help, so a maximum exists.
+Raising a zero weight to $t$ gains $t(1-\log t-rd_V(v))>0$ for small
+$t>0$. Differentiating at a maximiser gives
+\begin{equation}\label{stat}
+  \log(1/w_v)=r d_V(v),\qquad \F(G)=W+rM.
+\end{equation}
+For $h(t)=t\log t-t+1$, expansion at $w$ cancels the linear terms:
+\begin{equation}\label{change}
+  0\le \F(G)-F_G(w+z)=\sum_v w_v h(1+z_v/w_v)+rM(z)
+  \qquad (w+z\ge0).
+\end{equation}
+
+\begin{lemma}\label{tail}
+At a maximiser on a $K_r$-free graph, if $q\ge \ee$ and $w(B)\le q$, then
+\[
+  w\{v:d_B(v)>4\log q\}\le 1/q .
+\]
+\end{lemma}
+\begin{proof}
+Suppose this set has weight greater than $1/q$. Use Kang's restriction
+\cite[Lemma~5.3]{D}: starting with this set as $A$, replace $A$ by $A\cap N(v)$ whenever
+some $v\in A$ has $d_A(v)>w(A)/q^2$. The chosen vertices form a clique
+joined to all of $A$, so after $r-2$ such steps $A$ would be independent.
+Thus we stop with
+\[
+  a=w(A)>q^{-(2r-3)},\qquad M_A\le a^2/(2q^2).
+\]
+Remove the weights on $B$ and add mass $q^2$ proportionally on $A$:
+set $z_v=w_v(\lambda\ind_A(v)-\ind_B(v))$ with $\lambda=q^2/a$.
+Even if the sets overlap,
+\[
+ M(z)=\lambda^2 M_A+M_B-\lambda\sum_{v\in A}w_v d_B(v)
+       <q^2(1-4\log q).
+\]
+Since $h(1+\lambda-b)\le b+\lambda\log(1+\lambda)$ for $b=0,1$
+and $\lambda<q^{2r-1}$,
+\[
+ \sum_v w_v h(1+z_v/w_v)\le w(B)+\lambda a\log(1+\lambda)
+             \le q+2rq^2\log q.
+\]
+The right side of \eqref{change} is therefore less than
+$q+rq^2(1-2\log q)<0$, a contradiction.
+\end{proof}
+\newpage
+\section{Growing sets inside neighbourhoods}
+
+Let $T$ be the sum of $w_u w_v w_z$ over all triangles $\{u,v,z\}$.
+The same quantity that measures growth inside a neighbourhood will
+also count triangles:
+\begin{equation}\label{book}
+ g(A)=w(A)+M_A,\qquad P=\sum_u w_u g(N(u))=2M+3T .
+\end{equation}
+
+\begin{lemma}\label{tri}
+At a maximiser on a $K_r$-free graph, $T\le CM$ for an absolute $C$.
+\end{lemma}
+\begin{proof}
+We reduce the largest neighbourhood weight while keeping all edges
+and most of $P$. To \emph{split}, first partition every $N(u)$. Replace
+$u$ by one copy of weight $w_u\le 1$ per part and attach each edge to
+the prescribed copies at its two ends. Each original edge has exactly
+one descendant, so $M$ stays fixed. A triangle
+opens precisely when, at some corner, its two neighbours lie in
+different parts.
+
+After any number of splits we still have, for every $y$,
+\begin{equation}\label{local}
+  w\{u\in N(y):d_B(u)>4\log q\}\le 1/q
+  \quad\text{if } w(B)\le q,\ q\ge\ee .
+\end{equation}
+Indeed, projection to the original graph is injective on each
+neighbourhood: no edge was duplicated. So each projected $u$ sees at
+least $d_B(u)$ in the image of $B$, which weighs at most $w(B)$.
+Apply Lemma~\ref{tail} and use injectivity on $N(y)$ to count the centres $u$.
+
+\emph{One scale.}
+Suppose every neighbourhood weighs at most $D=2^x$, for a sufficiently
+large integer $x$. We will split to reduce this bound to $\sqrt D$ while losing
+at most $6P/x$. For each $y$, grow sets in the whole current graph:
+\[
+ B_0(y)=N(y),\qquad B_{i+1}(y)=B_i(y)\cup
+       \{v:d_{B_i(y)}(v)\ge D^{-2}\}.
+\]
+Since $\sum_v w_v d_B(v)\le D w(B)$, each step multiplies the weight
+by at most $1+D^3\le D^4$. Thus for $m=4x^2$,
+\[
+ w(B_m(y))\le q:=D^{1+4m},\qquad
+ 4\log q = 4(1+4m)x\log 2 < 2^{x/2}=\sqrt D .
+\]
+Call $y\in N(u)$ \emph{exceptional at $u$} if $w(N(u)\cap B_m(y))>\sqrt D$.
+As $B_m(y)$ does not depend on $u$, \eqref{local} says that for each
+$y$ the centres $u$ where this happens weigh at most $1/q$ in total.
+
+\emph{Finding a part.}
+At $u$, make the exceptional neighbours singletons. In any nonempty
+remaining set $S\subseteq N(u)$ we claim there is a nonempty $A\subseteq S$ with
+\begin{equation}\label{part}
+  w(A)\le\sqrt D,\qquad e(A,S\setminus A)\le g(A)/x,
+\end{equation}
+where $e$ denotes the total edge weight across the indicated cut.
+
+Pick $y\in S$ and put $A_i=S\cap B_i(y)$ for $0\le i\le m$.
+Since $y$ is not exceptional, $w(A_i)\le\sqrt D$.
+If $\{y\}$ fails \eqref{part}, then $w_y d_S(y)>w_y/x$, so
+$g(A_0)\ge w(A_0)=d_S(y)>1/x$.
+
+Almost the entire cut of $A_i$ becomes internal to $A_{i+1}$.
+Indeed, each $v\in S\setminus A_{i+1}$ has $d_{B_i(y)}(v)<D^{-2}$, so
+\[
+ e(A_i,S\setminus A_{i+1})
+   =\sum_{v\in S\setminus A_{i+1}} w_v d_{A_i}(v)
+   \le D^{-2}w(S)\le 1/D .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \definecolor{ink}{HTML}{143B49}
+  \definecolor{gain}{HTML}{006B66}
+  \definecolor{miss}{HTML}{A14A14}
+  \fill[ink!4,rounded corners=5pt] (0,0) rectangle (9.1,1.9);
+  \fill[gain!10,rounded corners=5pt] (0,0) rectangle (5.8,1.9);
+  \fill[gain!21,rounded corners=5pt] (0,0) rectangle (2.35,1.9);
+  \draw[ink!55,rounded corners=5pt] (0,0) rectangle (9.1,1.9);
+  \draw[gain!55,rounded corners=5pt] (0,0) rectangle (5.8,1.9);
+  \draw[gain!65,rounded corners=5pt] (0,0) rectangle (2.35,1.9);
+  \node at (1.175,1.50) {$A_i$};
+  \node at (4.075,1.50) {$A_{i+1}\setminus A_i$};
+  \node at (7.45,1.50) {$S\setminus A_{i+1}$};
+  \draw[gain,line width=1pt] (1.1,.95) -- (4.65,.78)
+           (1.1,.95) -- (3.15,.54) (1.73,.27) -- (3.15,.54);
+  \draw[miss,dashed,line width=.9pt] (1.73,.27) to[bend right=3] (7.64,.52);
+  \foreach \a/\b in {1.1/.95,1.73/.27,4.65/.78,3.15/.54,7.64/.52}
+     \fill[ink] (\a,\b) circle(1.7pt);
+  \draw[gain,line width=1pt] (9.55,1.33) -- (10.45,1.33);
+  \draw[miss,dashed,line width=.9pt] (9.55,.55) -- (10.45,.55);
+  \node[anchor=west] at (10.55,1.33) {new internal edges};
+  \node[anchor=west] at (10.55,.55) {total weight $\le 1/D$};
+\end{tikzpicture}
+\end{center}
+\noindent
+Thus, if the singleton and $A_i$ both fail \eqref{part}, then $g(A_i)\ge g(A_0)>1/x$ and $D\ge2x^2$ give
+\[
+ g(A_{i+1})-g(A_i)\ge e(A_i,A_{i+1}\setminus A_i)
+       >g(A_i)/x-1/D\ge g(A_i)/(2x).
+\]
+If $\{y\},A_0,\ldots,A_{m-1}$ all failed, $g$ would more than double every $2x$ steps
+by Bernoulli's inequality. Thus
+$g(A_m)>2^{2x}/x>D$, whereas $g(A_m)\le\sqrt D+D/2\le D$.
+\newpage
+\emph{Counting the losses.}
+At each $u$, remove such parts successively until $S$ is empty.
+Their cuts cost at most $g(N(u))/x$, since $g$ is superadditive on
+disjoint sets. Each exceptional singleton $y$ costs at most
+$w_y d_V(y)$, even if we charge it every edge at $y$ in $N(u)$.
+
+Let primes denote quantities after splitting. Multiply these costs
+by $w_u$ and sum over centres. Each lost triangle is counted
+at least once, at a corner where it opens. Reversing the sum for
+exceptional neighbours gives
+\[
+  T-T'\le P/x+\sum_y w_y d_V(y)
+       \sum_{u:\,y\text{ exceptional at }u} w_u
+  \le P/x+2M/q\le 2P/x .
+\]
+Thus $P'\ge(1-6/x)P$ by \eqref{book}, and the new neighbourhoods
+weigh at most $\sqrt D$.
+
+\emph{Iteration.}
+Fix a sufficiently large absolute integer $b$. Start with
+$x=2^k b$ large enough that $2^x$ bounds all neighbourhood weights.
+While $x>b$, split and halve $x$. At least half of $P$ remains, since
+the relative losses sum to at most $\sum_{j\ge1}6/(2^jb)=6/b<1/2$.
+In the final graph each edge has common neighbours of total weight at
+most $2^b$. Summing over edges with their weights gives
+$3T_{\rm end}\le 2^bM$. As $M$ never changed,
+\[
+ 2M+3T\le 2(2M+3T_{\rm end})\le 2(2+2^b)M.\qedhere
+\]
+\end{proof}
+
+\section{Choosing the independent set}
+
+\begin{proof}[Proof of the theorem]
+On each induced subgraph $H$ use its own maximiser. To select $v$,
+delete its closed neighbourhood $A=N_H[v]$. Setting the weights on $A$
+to zero in \eqref{change} bounds the loss:
+\[
+  \Delta_v:=\F(H)-\F(H-A)\le w(A)+rM_A.
+\]
+Separating $v$ and its incident edges from the open neighbourhood gives
+\[
+ w(A)+rM_A=w_v(1+\log(1/w_v))+d_V(v)+rM_{N(v)}
+\]
+by \eqref{stat}. Thus for some absolute $K$,
+\[
+ \sum_v w_v\Delta_v
+ \le \sum_v w_v^2(1+\log(1/w_v))+2M+3rT
+ \le W+2M+3rCM\le K\F(H),
+\]
+using $t(1-\log t)\le1$, Lemma~\ref{tri} and \eqref{stat}.
+
+Fix $0<p<1$ and put $L=\log(1/p)$. We claim that
+\begin{equation}\label{induction}
+ \F(H)\le p|V(H)|+K(1+L)\alpha(H).
+\end{equation}
+Indeed, the tangent bound $t(1-\log t)\le Lt+p$ and \eqref{stat} give
+\[
+ 2\F(H)=W+\sum_v w_v(1-\log w_v)\le (1+L)W+p|V(H)|.
+\]
+If $\F(H)\le p|V(H)|$ there is nothing to prove. Otherwise
+$\F(H)\le(1+L)W$, so by weighted averaging some $v$ has
+$\Delta_v\le K(1+L)$. Now \eqref{induction} follows by induction:
+apply it to $H-N_H[v]$ and add $v$ to a maximum independent set there.
+
+Finally put $t=\tfrac12\log(rd)$ and $p=t/(rd)$, so
+$L=2t-\log t\ge 1+t$. Testing the constant weight $p$ gives
+\[
+ \F(G)\ge np(1+L-t/2)\ge np(1+L/2).
+\]
+By \eqref{induction}, $\alpha(G)\ge npL/(2K(1+L))\ge np/(4K)$.
+This gives $c=1/(8K)$.
+\end{proof}
+
+\begin{thebibliography}{5}
+\bibitem{AEKS} M. Ajtai, P. Erd\H{o}s, J. Koml\'os and E. Szemer\'edi,
+On Tur\'an's theorem for sparse graphs, \emph{Combinatorica} \textbf{1} (1981), 313--317.
+\bibitem{Dav} E. Davies, Random independent sets and local sparsity,
+\href{https://arxiv.org/abs/2609.04654}{arXiv:2609.04654} (2026).
+\bibitem{D} E. Davies, A. Dhawan, A. Methuku, H. Nguyen and J. Seo,
+Fractional colorings of $K_r$-free graphs with local demands,
+\href{https://arxiv.org/abs/2611.04297}{arXiv:2611.04297} (2026).
+\bibitem{K} R. J. Kang, Ode to the Ajtai--Erd\H{o}s--Koml\'os--Szemer\'edi conjecture,
+\href{https://doi.org/10.5281/zenodo.23351325}{doi:10.5281/zenodo.23351325} (2026).
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/A-Logarithmic-Independence-Bound-for-Clique-Free-Graphs-September-25-2026}{A logarithmic independence bound for clique-free graphs},
+25 September 2026.
+\end{thebibliography}
+\end{document}
