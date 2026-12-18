@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=22mm,vmargin=21mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A direct proof of Seymour's second-neighborhood conjecture}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\go}{\rightsquigarrow}
+\newcommand{\dif}{\setminus}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\begin{center}
+  \large\bfseries A direct proof of Seymour's second-neighborhood conjecture
+\end{center}
+\medskip
+
+\noindent
+An oriented graph is a finite simple directed graph without loops or opposite arcs.
+The first and second out-neighbors of a vertex are the vertices at directed
+distance one and two from it, respectively.
+
+\begin{theorem}
+Every nonempty oriented graph has a vertex with at least as many second
+out-neighbors as first out-neighbors.
+\end{theorem}
+
+\noindent
+Write $x\go y$ if $x=y$ or $x\to y$. For a set $S$ of vertices put
+\[
+ F(S)=\{y:x\go y\text{ for some }x\in S\},\qquad b(S)=|F(S)|-|S|.
+\]
+Starting from $S$, the first step adds $b(S)$ vertices and the second
+adds $b(F(S))$. In a counterexample the second step adds fewer vertices
+for every singleton. We first extend this inequality to sets.\footnote{The set reduction and the extremal argument on pairs
+are adapted from OpenAI, \href{https://github.com/openai/math/blob/main/preprints/A-proof-of-Seymours-second-neighborhood-conjecture-September-23-2026/paper.pdf}{\emph{A proof of Seymour's second-neighborhood conjecture}}
+(2026). For a related combinatorial approach, see R.~Bourneuf, P.~Charbit, S.~Coulomb and S.~Thomass\'e,
+\href{https://arxiv.org/abs/2611.32872}{arXiv:2611.32872}.}
+
+\begin{lemma}
+A counterexample with the fewest arcs is strongly connected and satisfies
+\begin{equation}\label{strict}
+ b(F(S))<b(S)\qquad(\varnothing\ne S\subsetneq V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A sink would satisfy the theorem. A proper terminal strong component
+would itself be a counterexample, since no path can leave it. It would
+have fewer arcs, since every outside vertex has an outgoing arc. Thus
+the graph is strongly connected and has at least two vertices.
+
+Fix $S$ as in \eqref{strict} and put $E=F(S)\dif S$, nonempty by strong
+connectivity. Since $F^2(S)=S\cup F(E)$, we need $|F(E)\dif S|<2|E|$.
+We build $E$ in batches, counting only the new vertices reached outside $S$.
+
+Suppose we have built $T\subsetneq E$, initially empty. Temporarily delete
+all arcs from $S$ to $E\dif T$, and write $F'$ for the resulting operator.
+At least one arc disappears, so some vertex $v$ now satisfies the theorem.
+Put $U=F(\{v\})$, $U'=F'(\{v\})$ and $B=U\dif U'$. Comparing the two
+steps at $v$ before and after the deletion gives
+\[
+ |F(U)|<2|U|-1,\qquad |F'(U')|\ge 2|U'|-1.
+\]
+Thus $0\le |F(U)|-|F'(U')|<2|B|$, since $F'(U')\subseteq F(U)$.
+So $v$ lost a neighbor, whence $v\in S$ and $\varnothing\ne B\subseteq E\dif T$.
+
+In the modified graph $U'\subseteq S\cup T$, and a step from $S$ still
+ends in $S\cup T$. Hence $F'(U')\subseteq S\cup F(T)$. As $F(B)\subseteq F(U)$,
+\[
+ |F(B)\dif(S\cup F(T))|\le |F(U)|-|F'(U')|<2|B|.
+\]
+Thus adding $B$ to $T$ increases $|F(T)\dif S|$ by less than $2|B|$.
+Restore the arcs and repeat until $T=E$. Summing proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Suppose the theorem fails and take a counterexample with the fewest arcs.
+We shall apply \eqref{strict} to the columns and rows of $V^2$.
+Write $F_1,F_2$ for steps in the first and second coordinates, respectively:
+\[
+ (p,j)\longmapsto(i,j)\quad(p\go i),\qquad
+ (i,s)\longmapsto(i,j)\quad(s\go j).
+\]
+Let $n=|V|$ and let $\Delta$ be the diagonal. Consider pairs $P,Q\subseteq V^2$
+containing $\Delta$ with $F_1P\cap F_2Q=\Delta$.
+The pair $P=Q=\Delta$ works because opposite arcs are forbidden.
+Call a point outside both images a \emph{hole}. Among all such pairs maximize
+\[
+ m+d,\qquad m=|P|+|Q|,\qquad d=\text{number of holes}.
+\]
+A deletion that uncovers a point cannot decrease this sum.
+
+Every column of $P$ and row of $Q$ is nonempty because of the diagonal.
+Each is proper as well. Indeed, for each $j$ there is an incoming arc
+$w\to j$ by strong connectivity. Then $(w,j)\in F_2\Delta$ excludes
+$(w,j)$ from $P$, and $(j,w)\in F_1\Delta$ excludes $(j,w)$ from $Q$.
+
+\newpage
+\noindent
+The first images have total size $n^2+n-d$, counting the diagonal twice.
+By \eqref{strict}, summed over these columns and rows, the second steps
+add fewer points than the first. Thus
+\[
+ |F_1^2P|+|F_2^2Q|<2(|F_1P|+|F_2Q|)-m=2(n^2+n-d)-m.
+\]
+Take the complement of each second image, exchange their roles and add the diagonal:
+\[
+ R=\Delta\cup(V^2\dif F_2^2Q),\qquad C=\Delta\cup(V^2\dif F_1^2P).
+\]
+Since both second images contain $\Delta$, we have
+\[
+ |R|+|C|=2(n^2+n)-|F_1^2P|-|F_2^2Q|>m+2d.
+\]
+We shall remove all off-diagonal overlaps of $F_1R$ and $F_2C$.
+It suffices to delete at most $d$ entries from $R$ and to create a
+distinct hole for each entry deleted from $C$.
+
+\medskip
+\noindent
+\textbf{The opposite corner.}
+Suppose $(p,j)\in R$ and $(i,s)\in C$ both reach $(i,j)$:
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+ (p,s) && (p,j)\in R\\[-1pt]
+ &&\big\downarrow\ \scriptstyle p\go i\\[-1pt]
+ (i,s)\in C & \xrightarrow{\ \ s\go j\ \ } & (i,j).
+\end{array}
+\]
+If $p\ne j$, there is no walk of length at most two from $p$ to $j$,
+since $(p,j)\notin F_2^2\Delta$. Hence $i\ne j$ and $i\ne s$:
+either equality would give such a walk. The same argument applies
+with the roles reversed, and two diagonal entries meet only on the diagonal.
+
+Hence in every off-diagonal overlap both entries are off the diagonal,
+and $(p,s)$ is an \emph{old hole}. Indeed, $(p,s)\in F_1P$
+would give $(i,s)\in F_1^2P$, and $(p,s)\in F_2Q$ would give
+$(p,j)\in F_2^2Q$.
+
+\medskip
+\noindent
+\textbf{Removing overlaps.}
+Clear each column of off-diagonal overlaps before moving to the next.
+A cleared column stays clear, since we only delete entries.
+
+In row $p$ let $H_p$ record the columns of the old holes and $J_p$
+the columns deleted so far from $R$. Imagine paying for each deletion
+$(p,k)$ with a distinct old hole $(p,s)$ such that $s\go k$.
+For any $A\subseteq H_p$, deletions out of reach of $A$ would have to be
+paid for outside $A$. We maintain just this counting condition:
+\begin{equation}\label{rule}
+ |J_p\dif F(A)|\le |H_p\dif A|\qquad(A\subseteq H_p).
+\end{equation}
+This holds initially, and $A=\varnothing$ gives $|J_p|\le |H_p|$,
+so in total we delete at most $d$ entries from $R$.
+
+At an off-diagonal overlap $(i,j)$ choose $(p,j)$ still in $R$ with $p\go i$.
+If possible, delete $(p,j)$ and add $j$ to $J_p$ while preserving
+\eqref{rule}. Otherwise, for some $A$ with $j\notin F(A)$, equality
+already holds in \eqref{rule}. Set
+\[
+ B=\{s\in H_p\dif A:(i,s)\text{ is still in } C\dif\Delta\}.
+\]
+Every $(i,s)$ reaching $(i,j)$ from $C$ has $s\in B$, by the
+opposite-corner observation and $j\notin F(A)$. In particular $B\ne\varnothing$.
+
+\emph{Apply \eqref{rule} to $A\cup B$.} The right side drops by $|B|$,
+so the left side must drop by at least $|B|$. Thus $B$ reaches at least
+$|B|$ columns $k$ of $J_p\dif F(A)$.
+
+For each such $k$, the deleted entry $(p,k)$ and any surviving $(i,s)\in C$
+with $s\go k$ originally met at $(i,k)$. Since $p\ne k$, this point is off
+the diagonal, $i\ne s$ and $s\in H_p$. Also $s\notin A$, since $k\notin F(A)$.
+Thus \emph{every} surviving witness from $C$ at $(i,k)$ has its column in $B$.
+
+Now delete all $(i,s)$ with $s\in B$. Each of these points $(i,k)$ becomes
+a hole: it was reached from $C$ alone, since $j\notin J_p$ and every column
+in $J_p$ was cleared before column $j$. We have created at least $|B|$
+new holes. They are permanent, so no hole is counted twice.
+
+Each step deletes at least one entry, so the procedure ends with
+only the diagonal common to both images. If the final pair has $m'$ entries and $d'$ holes,
+we deleted at most $d+d'$ entries. Thus
+\[
+ m'+d'>(m+2d)-(d+d')+d'=m+d,
+\]
+contradicting maximality.
+\end{proof}
+\end{document}
