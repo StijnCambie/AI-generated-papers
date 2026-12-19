@@ -1,0 +1,642 @@
+% Standalone source. Run pdflatex twice to resolve cross-references.
+% All figures are drawn here with TikZ. No external files are needed.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A shorter exposition of the proposed solution to Jain's unit-vector flow conjecture},
+  pdfsubject={Graph flows, edge-colourings and Lagrangian intersections},
+  pdfkeywords={Jain, unit-vector flows, bridgeless graphs, Floer theory}
+}
+
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}[conjecture]{Proposition}
+\newtheorem*{criterion}{Intersection criterion}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\HF}{\mathit{HF}}
+\definecolor{flowblue}{RGB}{30,79,128}
+\definecolor{flowred}{RGB}{154,61,40}
+\raggedbottom
+
+\title[Jain's unit-vector flow conjecture]{A shorter exposition of the proposed solution\\
+to Jain's unit-vector flow conjecture}
+\date{}
+\thanks{This exposition was generated with OpenAI's ChatGPT. The contributor to
+\cite{hexagon} reports that no part of the proof in version~3 had been checked and
+understood by a human. The argument in the appendix also awaits independent expert review.}
+
+\begin{document}
+\begin{abstract}
+Kamal Jain asked whether every bridgeless graph admits a flow of unit vectors
+in three dimensions. We explain the proposed proof in the Hexagon preprint
+communicated by Nikolay Ulyanov. Cycles covering the edges supply weights for
+a Lagrangian intersection problem. We shorten the geometric argument
+by grouping discs into orbits of size three and applying a generation
+theorem of Smith.
+We also give an elementary characterisation of three-edge-colourability
+for cubic graphs in terms of the heights of the flow vectors.
+\end{abstract}
+\maketitle
+
+\section{Three vectors at a vertex}\label{sec:local}
+
+Orient the edges of a finite graph $G$, allowing loops and parallel edges.
+An \emph{$S^2$-flow} assigns each edge a unit vector in $\R^3$ so that at
+each vertex the incoming vectors and the outgoing vectors have the same
+sum. Reversing an edge and negating its vector preserves this condition.
+
+If $e$ is a bridge, add the conservation equations over one side of the
+cut. Every internal edge cancels. Only the vector on $e$ remains, so it
+must be zero. Jain's first conjecture asks whether this is the only obstruction.
+
+\begin{conjecture}[Jain \cite{jain}]\label{conj:jain}
+Every finite bridgeless graph admits an $S^2$-flow.
+\end{conjecture}
+
+A graph is \emph{cubic} if every vertex has degree three. At such a vertex,
+point all vectors outwards by negating those on incoming edges. The three
+vectors $u_1,u_2,u_3$ now sum to zero. Since
+$1=\|u_1+u_2\|^2=2+2u_1\cdot u_2$, every pair makes an angle of
+$120^\circ$. Thus the local choice amounts to rotating one fixed triple
+in space.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.86,>=stealth,font=\small]
+ \coordinate (a) at (-3.15,0); \coordinate (b) at (-0.65,0);
+ \draw[flowblue,thick,->,shorten >=1.6pt] (a) .. controls (-2.45,1.02) and (-1.35,1.02) .. (b);
+ \draw[black!80,thick,->,shorten >=1.6pt] (a)--(b);
+ \draw[flowred,thick,->,shorten >=1.6pt] (a) .. controls (-2.45,-1.02) and (-1.35,-1.02) .. (b);
+ \node[above,text=flowblue] at (-1.9,.75) {$e_1$};
+ \node[above] at (-1.9,0) {$e_2$};
+ \node[below,text=flowred] at (-1.9,-.75) {$e_3$};
+ \fill (a) circle (1.7pt) node[left] {$x$}; \fill (b) circle (1.7pt) node[right] {$y$};
+ \begin{scope}[shift={(2.15,0)}]
+ \draw[->,flowblue,thick] (0,0)--(125:1) node[above left] {$u_1$};
+ \draw[->,black!80,thick] (0,0)--(5:1) node[right] {$u_2$};
+ \draw[->,flowred,thick] (0,0)--(245:1) node[below left] {$u_3$};
+ \fill (0,0) circle (1.4pt);
+ \end{scope}
+\end{tikzpicture}
+\caption{Assign $u_i$ to the edge $e_i$ directed from $x$ to $y$.
+The outward triple at $y$ is the negative of the triple at $x$.}\label{fig:theta}
+\end{figure}
+
+\subsection*{Why cubic graphs suffice}
+Loops cancel at their own vertex and may receive arbitrary unit vectors.
+Delete them, discard isolated vertices and work componentwise. Every
+remaining vertex has degree at least two. Replace each vertex of degree
+$d\ne3$ by a $d$-cycle, attaching one old edge at each new vertex. For
+$d=2$ use two parallel edges. Each new edge lies on a cycle, and each old
+cycle lifts by following a path
+around each replacement cycle. Thus the new graph is cubic and bridgeless.
+Summing the flow equations around each replacement cycle cancels its
+internal vectors and gives conservation at the original vertex.
+
+\subsection*{A first construction}
+In a properly three-edge-coloured cubic graph, any two colour classes
+form disjoint even cycles. Orient each cycle and give its edges values
+$+1$ or $-1$ according to agreement with the fixed orientation, with
+zero off the cycles. This gives one scalar flow for each colour pair.
+Use the three flows as coordinates and divide by $\sqrt2$. Every edge
+belongs to two pairs, so every vector has length one.
+
+\clearpage
+\section{Two partitions of the half-edges}\label{sec:graph}
+
+In a loopless cubic graph, a \emph{half-edge} is an incidence of an edge
+with a vertex. There are two ways to partition the set $H$ of half-edges.
+The edges give pairs and the vertices give triples. Give each half-edge
+$h$ its own outward unit vector $u_h$. Inside $M=(S^2)^H$ consider
+\[
+\begin{aligned}
+ L_E&=\{u:\ u_a+u_b=0 \text{ for every pair }\{a,b\}\},\\
+ L_V&=\{u:\ u_a+u_b+u_c=0 \text{ for every triple }\{a,b,c\}\}.
+\end{aligned}
+\]
+It is easy to satisfy either set of equations on its own. A point of
+$L_E\cap L_V$ gives a flow by reading each edge vector at its tail.
+Conversely, a flow determines just such a point.
+
+The proposed proof in \cite{hexagon} introduces a second label at each
+half-edge. These labels belong to a field of characteristic two, where
+$x+x=0$. They give the weights in the geometric argument.
+
+\begin{proposition}[Pairs and triples]\label{prop:test}
+Let a finite nonempty set $H$ be partitioned into pairs and, separately,
+into triples. Suppose that in some algebraically closed field of
+characteristic two there are nonzero weights $q_h$ satisfying
+\[
+ q_a=q_b\quad\text{on each pair},\qquad
+ q_a^{-1}+q_b^{-1}+q_c^{-1}=0\quad\text{on each triple}.
+\]
+Then $L_E\cap L_V\ne\varnothing$.
+\end{proposition}
+
+\subsection*{Why this is equivalent to Jain's conjecture}
+First assume Proposition~\ref{prop:test}. By the cubic reduction we need
+only produce the weights for a nonempty loopless bridgeless cubic graph.
+Choose cycles $C_1,\ldots,C_r$ covering every edge. Such cycles exist
+because every edge lies on a cycle. Give $C_j$ the monomial $t^{j-1}$ in
+a formal variable $t$ and put
+\[
+            f_e=\sum_{j:\,e\in C_j} t^{j-1}\in\F_2[t].
+\]
+Each $f_e$ is a nonempty sum of distinct monomials, hence nonzero.
+At a vertex, each cycle contributes its monomial either twice or zero
+times. Thus the three incident labels sum to zero. In the algebraic
+closure of $\F_2(t)$, give both ends of $e$ the weight $q_e=1/f_e$.
+Proposition~\ref{prop:test} now gives the flow. For instance, the cycles
+$\{e_1,e_2\}$ and $\{e_2,e_3\}$ in Figure~\ref{fig:theta} give the edge
+labels $1,1+t,t$.
+
+Conversely, assume Conjecture~\ref{conj:jain}. Make one vertex for each
+triple and one edge for each pair, joining the triples containing its two
+elements. A pair within one triple would force the third reciprocal
+weight to be zero, so there are no loops. The common reciprocal weight
+on each edge gives a nowhere-zero flow in characteristic two. Summing
+over one side of a cut rules out a bridge. Jain's conjecture gives a
+real unit-vector flow, hence a point of $L_E\cap L_V$.
+
+\subsection*{Where the difficulty lies}
+The equivalence locates the entire existence problem in
+Proposition~\ref{prop:test}. The polynomial labels record which cycles
+cover each edge. They live in characteristic two, so we cannot simply
+substitute a real value for $t$ to recover the flow. We still need a reason
+why the two sets of real vectors intersect.
+
+Here is how the labels enter that argument. At a triple with weights
+$q_1,q_2,q_3$, choose $d$ with $d^2=q_1q_2q_3$ and put $b_i=d/q_i$. Then
+\begin{equation}\label{eq:weights}
+  b_2b_3=q_1,\quad b_3b_1=q_2,\quad b_1b_2=q_3,\qquad
+  b_1+b_2+b_3=d(q_1^{-1}+q_2^{-1}+q_3^{-1})=0.
+\end{equation}
+The products recover the original weights. The sum gives the
+cancellation we need. In Appendix~\ref{app:floer} a symmetry groups
+certain holomorphic discs into orbits of size three. The three discs
+in each orbit have weights $b_1,b_2,b_3$ at a single vertex, so their
+contributions cancel. This is how the conservation law for the edge
+labels enters the proof that $L_E$ and $L_V$ meet.
+
+The next section explores an elementary approach to the same problem.
+It is independent of the appendix.
+
+\clearpage
+\section{How much do the heights determine?}\label{sec:heights}
+
+For an elementary view of the same compatibility problem, fix a connected
+loopless cubic graph and an orientation. Imagine that the vertical
+coordinate $t_e$ of every edge vector is already known. The $t_e$ must
+form a real circulation, meaning that the incoming and outgoing heights
+have the same sum at each vertex. The horizontal projection of edge $e$
+must have length $\rho_e=\sqrt{1-t_e^2}$. The three outward horizontal
+vectors at a vertex must close up when placed head to tail.
+
+\subsection*{One triangle at a time}
+Write $s_1,s_2,s_3$ for the three outward heights at a vertex, changing
+the signs on incoming edges. Then $s_1+s_2+s_3=0$. Consider circulations
+$t$ satisfying
+\begin{equation}\label{eq:heights}
+                  \sum_{e\ni v}t_e^2<\frac32
+                  \qquad\text{at every vertex }v.
+\end{equation}
+This ensures that $|s_i|<1$, since $s_j^2+s_k^2\ge(s_j+s_k)^2/2=s_i^2/2$.
+It also ensures that the three horizontal projections can form a
+nondegenerate triangle. Indeed, the first two projected vectors must have
+dot product $-\tfrac12-s_1s_2$, and
+\[
+  \rho_1^2\rho_2^2-\bigl(\tfrac12+s_1s_2\bigr)^2
+    =\tfrac34-\tfrac12(s_1^2+s_2^2+s_3^2)>0.
+\]
+We can therefore choose two nonparallel vectors $p_1,p_2$ with the
+required lengths and dot product. Their negative sum has squared length
+$1-(s_1+s_2)^2=\rho_3^2$, so it gives $p_3$.
+
+There is no loss in \eqref{eq:heights} when seeking a flow. Given any
+flow, choose a unit vertical axis outside the finitely many planes of
+the vertex triples. If its projection onto one such plane has length
+$a<1$, the three heights there are $a\cos(\theta+2k\pi/3)$ for
+$k=0,1,2$ and some $\theta$. Their squares sum to $3a^2/2$.
+
+\subsection*{Joining the triangles}
+The three lengths determine a labelled triangle up to rotation and
+reflection. At each vertex choose one of the two reflected possibilities,
+and represent its outward horizontal vectors by complex numbers $p_{v,e}$.
+A rotation at $v$ multiplies all three by some $\lambda_v$ of modulus one.
+For an edge $e=vw$, the two rotated vectors must be opposites. Equivalently,
+\[
+ \lambda_w=g_e(v,w)\lambda_v,\qquad
+ g_e(v,w)=-\frac{p_{v,e}}{p_{w,e}}.
+\]
+The ratio has modulus one, and reversing the traversal inverts it.
+
+\begin{proposition}[Cycle criterion]\label{prop:cycle}
+For prescribed heights satisfying \eqref{eq:heights} and the circulation
+equations, the chosen triangles extend to an $S^2$-flow if and only if
+the product of the $g_e$ along every fundamental cycle of a spanning tree
+is one.
+\end{proposition}
+\begin{proof}
+Around a cycle the successive rotations must return to the starting
+value. Conversely, fix one rotation at a root and propagate it along
+the tree. Each remaining edge closes a unique cycle with the tree.
+The product condition says exactly that this edge gives the same
+rotation at its far end as the tree path does.
+\end{proof}
+
+The initial rotation chosen for each triangle is immaterial. Changing
+it multiplies the ratios on entering and leaving that vertex by reciprocal
+factors. In particular, it does not change any cycle product.
+
+There are $|E|-|V|+1$ equations, as many as the dimension of the real
+cycle space. The challenge for an elementary proof is to choose the heights
+and reflections so that all the products equal one simultaneously.
+
+\subsection*{Why the heights matter}
+Try $t_e=0$ on every edge of $K_4$. Each local triangle is equilateral,
+but the triangles cannot be joined. Indeed, one outward vector determines
+the unordered set of all three, since the other two must be its rotations
+by $\pm120^\circ$ in the horizontal plane. Thus if the outward set at a
+vertex is $U$, at every neighbour it is $-U$. Going around a triangle of
+$K_4$ would give $U=-U$, impossible for a three-element set of unit
+vectors. Yet $K_4$ admits a flow by Section~\ref{sec:local}, since its
+three pairs of opposite edges give a proper three-edge-colouring.
+
+\clearpage
+\subsection*{What if one cycle height suffices?}
+A perfect matching $M$ meets each vertex exactly once. Its complement in
+a cubic graph is a union of cycles. If the matching vectors are horizontal,
+conservation makes the height constant along each cyclically oriented
+cycle. Requiring all these constants to have the same absolute value
+has a precise consequence.
+
+\begin{proposition}[Constant heights]\label{prop:constant}
+A loopless cubic graph is three-edge-colourable if and only if it admits
+an $S^2$-flow, a perfect matching $M$ and a vertical axis for which the
+height is zero on $M$ and has one common absolute value on $G-M$.
+\end{proposition}
+\begin{proof}
+Given a three-edge-colouring, take one colour class as $M$. In the
+construction of Section~\ref{sec:local}, use the coordinate corresponding
+to the other two colours as height. Its absolute value is $1/\sqrt2$
+off $M$ and zero on $M$.
+
+Conversely, orient the cycles of $G-M$ cyclically. Their horizontal
+vectors all end on a common circle of radius $r$ centred at the origin.
+At every vertex the incoming and outgoing projections differ by the
+matching vector up to sign, so their endpoints form a unit chord.
+Thus $r\ge1/2$. If $r=1/2$ the endpoints are antipodal, forcing every
+cycle to be even. Colour each cycle alternately and use the third colour
+on $M$.
+
+Suppose $r>1/2$. Form a simple graph whose vertices are the unoriented
+lines spanned by the cycle projections. Join the two lines occurring at
+each vertex of $G$. A unit chord subtends a fixed angle
+$\delta\in(0,\pi)$, so these lines are distinct and each line has at
+most two neighbours, at angles $\pm\delta$ modulo $\pi$. We can therefore
+colour the lines greedily with three colours. Give each cycle edge the
+colour of its line.
+
+\medskip\noindent
+\begin{minipage}{.245\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.02,>=stealth,font=\small]
+  \coordinate (x) at (-.80,.60); \coordinate (y) at (.80,.60);
+  \coordinate (a) at (-.80,-.60); \coordinate (b) at (.80,-.60);
+  \draw[black!60] (0,0) circle (1);
+  \draw[flowred,thick] (x)--(b);
+  \draw[flowblue,thick,densely dashed] (a)--(y);
+  \draw[->,thick,shorten >=1.6pt] (x)--(y);
+  \draw[->,thick,shorten >=1.6pt] (a)--(b);
+  \fill (0,0) circle (1.1pt);
+  \fill (x) circle (1.3pt) node[above left,inner sep=1.7pt] {$u$};
+  \fill (y) circle (1.3pt) node[above right,inner sep=1.7pt] {$v$};
+  \fill (a) circle (1.3pt) node[below left,inner sep=1.7pt] {$-v$};
+  \fill (b) circle (1.3pt) node[below right,inner sep=1.7pt] {$-u$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.74\linewidth}
+At the ends of a matching edge the two chords have the same displacement
+up to sign. Order their endpoints to agree on the displacement. Their
+midpoints lie on the perpendicular diameter, at distance
+$\sqrt{r^2-1/4}$ from the centre. Thus if one chord is $(u,v)$, the
+other is either $(u,v)$ or $(-v,-u)$, as in the drawing. In both cases
+the same two lines occur at the two ends. We can give the matching edge
+the missing colour, completing the colouring.\qedhere
+\end{minipage}
+\end{proof}
+
+\subsection*{Two cycle heights on the Petersen graph}
+The pentagon and star of Mattiolo, Mazzuoccolo, Rajn\'{i}k and
+Tabarelli \cite[Figure~1]{petersen} illustrate how to use two distinct cycle heights.
+With indices modulo five, direct edges from $u_i$ to $u_{i+1}$, from $v_i$
+to $v_{i+2}$ and from $u_i$ to $v_i$.
+
+\begin{center}
+\begin{minipage}{.31\linewidth}
+\centering
+\begin{tikzpicture}[scale=.98,>=stealth]
+  \foreach \i in {0,...,4} {
+    \coordinate (u\i) at ({90-72*\i}:1.55);
+    \coordinate (v\i) at ({90-72*\i}:0.69);
+  }
+  \foreach \i in {0,...,4} {
+    \pgfmathtruncatemacro{\j}{mod(\i+1,5)}
+    \draw[->,flowblue,semithick,shorten <=1.5pt,shorten >=1.5pt]
+      (u\i) -- (u\j);
+    \pgfmathtruncatemacro{\k}{mod(\i+2,5)}
+    \draw[->,flowred,semithick,shorten <=1.5pt,shorten >=1.5pt]
+      (v\i) -- (v\k);
+    \draw[->,black!65,shorten <=1.5pt,shorten >=1.5pt] (u\i) -- (v\i);
+  }
+  \foreach \i in {0,...,4} {
+    \fill (u\i) circle (1.4pt);
+    \fill (v\i) circle (1.4pt);
+    \node at ({90-72*\i}:1.87) {$u_{\i}$};
+    \node[fill=white,inner sep=.5pt] at ({105-72*\i}:0.96) {$v_{\i}$};
+  }
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.66\linewidth}
+Write $\R^3=\mathbb C\times\R$ and $\zeta=\exp(2\pi\mathrm{i}/5)$.
+Assign $(\zeta^i,0)$ to the spoke $u_iv_i$. Give $u_iu_{i+1}$
+and $v_iv_{i+2}$ horizontal projections $A\zeta^i$ and $B\zeta^i$,
+respectively. Conservation at $u_i$ and $v_i$ reduces to
+\[
+ A(1-\zeta^{-1})=-1,\qquad B(1-\zeta^{-2})=1.
+\]
+Hence $|A|=1/(2\sin(\pi/5))$ and $|B|=1/(2\sin(2\pi/5))$.
+Both are below one. Give the outer and inner cycles heights
+$\sqrt{1-|A|^2}$ and $\sqrt{1-|B|^2}$, respectively. All vectors
+now have length one and the heights balance.
+\end{minipage}
+\end{center}
+
+Why must the two absolute heights differ when the spokes are horizontal?
+By Proposition~\ref{prop:constant} it suffices to rule out a three-edge-colouring.
+A perfect matching uses an odd number of spokes, since it must pair off
+the remaining outer vertices. Three would leave two indices adjacent on both
+the pentagon and the star, which is impossible. Five leave two odd cycles.
+With just spoke $0$, up to rotation, the matching on each remaining
+four-vertex path is forced. Its complement contains the pentagon
+$u_0u_1v_1v_4u_4u_0$. Thus every perfect matching leaves an odd cycle,
+whereas deleting one colour class would leave only even cycles.
+
+
+\clearpage
+\appendix
+\section{Why the two sets intersect}\label{app:floer}
+
+We give the geometric argument for Proposition~\ref{prop:test}. The key
+point is that the two equations on the weights do different jobs. The
+pair equation makes the weights consistent on $L_E$. The triple equation
+makes certain discs with boundary on $L_V$ cancel in groups of three.
+
+\subsection*{Counting discs}
+Give each sphere in $M=(S^2)^H$ its usual area form of total area $4\pi$,
+and add these forms to get the symplectic form on $M$. A submanifold $L$
+is \emph{Lagrangian} if its dimension is half that of $M$ and the form
+vanishes on $L$. A disc with boundary on $L$ has a \emph{Maslov index}
+$\mu$, an integer measuring the turning of the tangent spaces of $L$
+along its boundary. We need \emph{monotonicity}, which here means that
+the symplectic area of every such disc is $\pi\mu$. The smallest positive
+index attained by a disc is the \emph{minimal Maslov number}.
+
+Let $K$ be the field in Proposition~\ref{prop:test}. Assigning the weight
+$q_h$ to the factor sphere $S_h$ defines a homomorphism
+$\chi:H_2(M;\Z)\to K^\times$. A \emph{lift} to $L$ is a homomorphism
+$w:H_2(M,L;\Z)\to K^\times$ whose pullback to absolute classes is $\chi$.
+Thus gluing two discs multiplies their weights. The \emph{disc potential}
+$m_0(L)$ is the weighted count of holomorphic discs of index two with
+one boundary marked point mapped to a fixed generic point of $L$.
+Discs are counted up to reparametrisation.
+
+For two such Lagrangians $P,Q$ with equal potential, the Floer cochain
+complex over $K$ has a generator for each intersection point after a
+small transverse perturbation. Write $\HF_\chi(P,Q)$ for its cohomology,
+suppressing the chosen lifts. If $P,Q$ are compact and disjoint, the
+perturbation can keep them disjoint, so this group vanishes. The next
+criterion lets us prove an intersection by studying each set separately.
+It is a special case of \cite[Theorem~3.1]{hexagon}.
+
+\begin{criterion}
+Let $P,Q\subset M$ be compact, connected, oriented spin Lagrangians,
+monotone with minimal Maslov number at least two. Give them lifts of
+the same $\chi$. If
+\[
+ m_0(P)=m_0(Q)=0,\qquad
+ \HF_\chi(P,P)\ne0,\qquad \HF_\chi(Q,Q)\ne0,
+\]
+then $\HF_\chi(P,Q)\ne0$. In particular, $P\cap Q\ne\varnothing$.
+\end{criterion}
+
+We check the hypotheses first. At the end we give a short derivation
+of the criterion using the twisted version of Smith's results.
+
+\subsection*{The pairs}
+For one pair the antidiagonal $A=\{(u,-u):u\in S^2\}$ is Lagrangian
+because the antipodal map reverses area. The class of $A$ is $S_1-S_2$.
+Since $H_1(A;\Z)=0$, the exact sequence of the pair gives
+$H_2(S^2\times S^2,A;\Z)$ with generators $S_1,S_2$ and sole relation
+$S_1=S_2$. Thus the equal weights on a pair give a lift. The common
+generator has area $4\pi$ and index four, since on spheres the Maslov
+index is twice the first Chern number. Taking products gives a lift on
+$L_E$. Areas and indices add, so $L_E$ is monotone and has no discs
+of index two. Hence $m_0(L_E)=0$.
+
+We compute self-Floer cohomology using the pearl complex
+\cite[Section~2.4.1]{bc}. Its generators are the critical points of a Morse
+function. Its differential counts chains of holomorphic discs joined by
+gradient flow lines, including trajectories without discs. We use the
+weighted Piunikhin--Salamon--Schwarz identification with Floer cohomology
+as in \cite[p.~10]{hexagon}. The same weights work in the comparison
+maps since they multiply when configurations are glued.
+
+A sum of height functions on the sphere factors of $L_E$
+has only even-index critical points. The differential changes parity,
+so it is zero and $\HF_\chi(L_E,L_E)\ne0$.
+
+\subsection*{The triples}
+A rotation is determined by the images of two nonparallel vectors.
+Thus one ordered triple of unit vectors summing to zero has rotation
+orbit $\SO(3)\cong\RP^3$, consisting of all such triples. The area form at
+$u$ on the infinitesimal rotations $a\times u,b\times u$ is $u\cdot(a\times b)$.
+Summing over a triple gives zero. This orbit has dimension three in a
+six-dimensional space, so it is Lagrangian. Taking products gives $L_V$.
+All the factors of $L_E$ and $L_V$ are spheres or rotation groups, hence
+compact, connected, orientable and spin.
+
+For one triple, Oakley obtained nonzero pearl homology using the
+three nonzero elements of $\F_4$ as disc weights, as recalled in
+\cite[p.~13]{hexagon}. We treat all triples at once. All we require of
+the disc weights are the identities in \eqref{eq:weights}.
+
+\clearpage
+\subsection*{How the weights on a triple extend to discs}
+Regard each sphere as a complex projective line. At each triple $v$
+number the coordinates $1,2,3$ cyclically. The complex hypersurfaces
+\[
+  D_{v,i}=\{u_j=u_k\},\qquad \{i,j,k\}=\{1,2,3\},
+\]
+are disjoint from $L_V$. Hence a relative class $B\in H_2(M,L_V;\Z)$
+has well-defined intersection numbers $n_{v,i}(B)=B\cdot D_{v,i}$. We claim
+\begin{equation}\label{eq:index}
+ \mu(B)=2\sum_{v,i} n_{v,i}(B),\qquad
+ \operatorname{area}(B)=\pi\mu(B).
+\end{equation}
+Indeed, the sphere in coordinate $i$ meets $D_{v,j}$ and $D_{v,k}$ once
+each and has zero intersection number with all other hypersurfaces in
+the list. This gives index four and area $4\pi$, as required. Checking
+the spheres suffices because $H^1(L_V;\Z)=H^1(L_V;\R)=0$. Thus the map
+from relative to absolute degree-two cohomology is injective over both
+rings. This proves \eqref{eq:index}, including monotonicity and the
+lower bound of two on the positive indices.
+
+Now use the numbers $b_{v,i}$ from \eqref{eq:weights} at each triple $v$
+to define
+\[
+            w(B)=\prod_{v,i} b_{v,i}^{\,n_{v,i}(B)}.
+\]
+The sphere in coordinate $i$ at $v$ has weight $b_{v,j}b_{v,k}=q_{v,i}$
+by \eqref{eq:weights}, so this defines a lift. It remains to use the sum
+in \eqref{eq:weights}.
+
+\subsection*{An order-three symmetry}
+Fix $p\in L_V$. With the product complex structure the disc count
+through $p$ is regular. Indeed, the holomorphic rotation action is
+transitive on $L_V$, so the homogeneous regularity argument of
+\cite[Proposition~3.3.2 and proof]{symmetries} applies and boundary
+evaluation is a submersion. Index-two discs have the least possible
+positive area, $2\pi$, and nonconstant spheres have area at least $4\pi$.
+Thus bubbling cannot occur, and continuation to generic data preserves
+the count modulo two in each relative class.
+
+By positivity of intersections and \eqref{eq:index}, every index-two
+disc meets exactly one $D_{v,i}$, just once. Its weight is $b_{v,i}$.
+At each triple cyclically permute the coordinates, then apply the same
+rotation to all three spheres to return the permuted triple of $p$ to
+its original position. This is a rotation through $120^\circ$ about the
+normal to the plane of the triple. It commutes with the permutation.
+Doing this at every triple defines a holomorphic symmetry of order three
+fixing $p$. It moves the unique
+hypersurface met by the disc, so even up to reparametrisation the disc
+cannot be fixed. Each orbit therefore consists of three discs with
+weights $b_{v,1},b_{v,2},b_{v,3}$ at the same $v$. Their sum is zero.
+This proves $m_0(L_V)=0$.
+
+\subsection*{The same cancellation on boundary loops}
+For a disc $u$ in the count let $\ell_v(u)$ be the class of its boundary
+loop in the $v$th factor, an element of $H_1(\SO(3);\Z)=\Z/2$. View
+this bit as an element of $K$. The symmetry acts within each factor
+and induces the identity on $\Z/2$. Thus $\ell_v(u)$ is constant on
+every orbit, and for each $v$ we have
+\[
+                         \sum_u w([u])\,\ell_v(u)=0.
+\]
+To see why this matters, take the class $a_v\in H^1(L_V;K)$ that evaluates
+a loop by reading its $v$th bit. The first differential in the pearl
+spectral sequence sends $a_v$ into $H^0(L_V;K)=K$. Its value is precisely
+the sum above. Indeed, while one marked point stays at $p$, a second
+marked point traverses the boundary of $u$. This gives the boundary
+class in Biran and Cornea's formula \cite[proof of Proposition~3.3.1,
+Eq.~(17)]{bc}. The identity holds in integral homology, so it retains
+the classes of order two. After reduction modulo two, pairing with $a_v$
+gives $\ell_v(u)$, and each disc contributes with its weight $w([u])$.
+
+\clearpage
+\subsection*{Why degree one suffices}
+Over $K$ we have $H^*(\RP^3;K)=K[a]/(a^4)$ with $|a|=1$. Thus the
+degree-one classes just considered generate $H^*(L_V;K)$. We have just
+shown that the first differential of Oh's spectral sequence vanishes on
+these generators. By the product rule it vanishes everywhere. Each later
+differential $d_r$ has degree $1-2r$ on ordinary cohomology, so for
+$r\ge2$ it vanishes on the generators for degree reasons. Induction
+gives vanishing on every page \cite[Section~4.1]{symmetries}. The argument
+applies with these weights since they multiply under gluing.
+
+Take a sum of perfect Morse functions on the projective factors and
+generic pearl data. The Morse differential over $K$ is zero.
+Write the pearl differential as $\sum_{r\ge1}T^r\partial_r$, where
+$T$ records half the Maslov index. A first nonzero coefficient
+$\partial_r$ would induce a nonzero $d_r$, since all earlier
+coefficients vanish. Thus the differential is still zero at $T=1$,
+and $\HF_\chi(L_V,L_V)\ne0$.
+
+\subsection*{Derivation of the intersection criterion}
+We will show that a single torus generates, up to direct summands,
+the entire part of the Fukaya category with potential zero.
+Take the product of equators in $M$. Give both hemispheres of sphere $h$
+weight $a_h$, where $a_h^2=q_h$. This gives a lift since the hemispheres
+add to the sphere. The index-two discs are the hemispheres in one
+coordinate with the others fixed \cite{chooh}. Recording their boundary
+directions by variables $z_h$ gives the torus potential
+\[
+ W(z)=\sum_{h\in H}a_h(z_h+z_h^{-1}),\qquad
+ \frac{\partial W}{\partial z_h}=a_h z_h^{-2}(z_h-1)^2
+ \quad\text{in characteristic two}.
+\]
+The unique critical point is $z_h=1$ for every $h$, and its value is
+zero. It is isolated, although degenerate. The local Jacobian algebra,
+obtained by setting the derivatives to zero and writing $\varepsilon_h=z_h-1$,
+is
+\[
+        K[\varepsilon_h:h\in H]/(\varepsilon_h^2:h\in H).
+\]
+Its squarefree monomial basis has size $2^{|H|}$.
+
+We use Smith's Theorem~3.6 and
+Proposition~3.7 in the form with ambient weights described in
+\cite[Remark~1.8(iv)]{tori}. Smith leaves the details of this extension
+to the reader. In our case $M$ is simply connected and the required
+lift on the torus is given above.
+
+Theorem~3.6 identifies the local Jacobian algebra with a direct factor
+of the twisted quantum cohomology of $M$. Its corresponding summand
+of the potential-zero Fukaya category is split-generated by the torus.
+The entire quantum cohomology has dimension $2^{|H|}$, since as a vector
+space it is the ordinary cohomology of $M$. Hence the factor is the
+whole algebra. Proposition~3.7 now says that any nonzero object in
+the potential-zero category split-generates it.
+
+In particular, $P$ is nonzero because $\HF_\chi(P,P)\ne0$. Thus $Q$ can
+be built from $P$ using shifts, cones and direct summands. If
+$\HF_\chi(P,Q)$ vanished, the functor $\HF_\chi(-,Q)$ would vanish on
+everything built this way, including $Q$. This contradicts
+$\HF_\chi(Q,Q)\ne0$ and proves the criterion. Applied to $L_E$ and $L_V$ it yields
+Proposition~\ref{prop:test}. By Section~\ref{sec:graph}, this completes
+the proposed proof of Conjecture~\ref{conj:jain}.
+
+\begin{thebibliography}{7}
+\bibitem{hexagon} AI-Slop, \emph{Graph Puzzles II.2-preview:
+$S^2$-flows on bridgeless graphs}, communicated by N. Ulyanov,
+\href{https://hexagonmath.org/2611.01495v3}{Hexagon 2611.01495v3} (2026).
+\href{https://hexagonmath.org/pdf/2611.01495v3}{Full text}
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+\bibitem{bc} P. Biran and O. Cornea, \emph{Lagrangian topology and
+enumerative geometry}, Geom. Topol. \textbf{16} (2012), 963--1052.
+\href{https://doi.org/10.2140/gt.2012.16.963}{doi:10.2140/gt.2012.16.963}.
+\bibitem{chooh} C.-H. Cho and Y.-G. Oh, \emph{Floer cohomology and disc
+instantons of Lagrangian torus fibers in Fano toric manifolds},
+Asian J. Math. \textbf{10} (2006), 773--814.
+\href{https://arxiv.org/abs/math/0308225}{arXiv:math/0308225}.
+\bibitem{jain} K. Jain, \emph{Unit vector flows},
+\href{https://openproblemgarden.org/op/unit_vector_flows}{Open Problem Garden} (2007).
+\bibitem{petersen} D. Mattiolo, G. Mazzuoccolo, J. Rajn\'{i}k and
+G. Tabarelli, \emph{Geometric description of $d$-dimensional flows of a graph},
+Australas. J. Combin. \textbf{94} (2026), 376--384.
+\href{https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p376.pdf}{Journal version}.
+\bibitem{symmetries} J. Smith, \emph{Discrete and continuous symmetries in
+monotone Floer theory}, Selecta Math. (N.S.) \textbf{26} (2020), Art.~47.
+\href{https://doi.org/10.1007/s00029-020-00575-5}{doi:10.1007/s00029-020-00575-5}.
+\href{https://api.repository.cam.ac.uk/server/api/core/bitstreams/0b80ad94-c182-44ac-95cc-e5a38e1317d8/content}{Author's manuscript}.
+\bibitem{tori} J. Smith, \emph{Quantum cohomology and Fukaya summands from
+monotone Lagrangian tori}, J. Éc. polytech. Math. \textbf{12} (2025),
+287--318. \href{https://doi.org/10.5802/jep.290}{doi:10.5802/jep.290}.
+\href{https://api.repository.cam.ac.uk/server/api/core/bitstreams/916a08cf-f313-4475-bdd4-31a9128978af/content}{Author's manuscript}.
+\end{thebibliography}
+\end{document}

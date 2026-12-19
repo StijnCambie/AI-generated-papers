@@ -1,0 +1,585 @@
+% Standalone source. Compile twice with pdflatex.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Isolating a prime by inclusion-exclusion},
+  pdfsubject={Large gaps on both sides of a prime and Erdos problem 968},
+  pdfauthor={ChatGPT (OpenAI), AI-generated exposition}}
+\definecolor{ink}{HTML}{185968}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dt}{\,d\boldsymbol t}
+\newcommand{\dd}{\,d}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Isolating a prime by inclusion--exclusion]{Isolating a prime by inclusion--exclusion}
+\date{18 December 2026}
+\thanks{AI-generated expository note prepared with ChatGPT (OpenAI)}
+\pagestyle{plain}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+For each fixed $C>0$, a positive proportion of primes $p$ have gaps
+larger than $C\log p$ on both sides. We give a short proof of
+this result of Ding, Li and Zhang. The starting point is a product
+that vanishes whenever a neighbouring integer has no small prime factor.
+We cut off its expansion to keep the divisors small. Pairing subsets
+that differ in one element measures exactly what the cutoff costs.
+\end{abstract}
+\maketitle
+
+\section{How often is a prime isolated?}
+
+Write $p_n$ for the $n$th prime. Erd\H{o}s and Prachar
+\cite[p.~256]{EP} asked whether $p_n/n$ increases on a set of indices
+of positive lower density (Erd\H{o}s problem~\href{https://www.erdosproblems.com/968}{\#968}).
+In other words, is there a constant $c>0$ such that at least $cN$
+of the first $N$ steps are increases, for every sufficiently large $N$?
+Clearing denominators gives
+\[
+ \frac{p_n}{n}<\frac{p_{n+1}}{n+1}
+ \quad\Longleftrightarrow\quad p_{n+1}-p_n>\frac{p_n}{n}.
+\]
+By the prime number theorem $p_n/n\sim\log p_n$. This is the scale of
+the mean gap, but a few very long gaps could
+account for a large part of the mean.
+
+OpenAI \cite[Theorem~1.1]{OAI} proved that, for every fixed $C>0$,
+the indices $n$ with $p_{n+1}-p_n>C\log p_n$ have positive lower density.
+Ding, Li and Zhang \cite[Theorem~1.4]{DLZ} proved that both gaps
+at the same prime can be this large with positive frequency.
+We prove the following small-divisor formulation.
+
+\begin{theorem}\label{thm:main}
+Fix $C,\varepsilon>0$. For every sufficiently large real $X$ there are
+at least $cX/\log X$ primes $p\in(X,2X]$ for which every integer in
+\[
+ [p-C\log p,\,p+C\log p]\setminus\{p\}
+\]
+has a prime factor at most $X^\varepsilon$.
+Here $c>0$ depends only on $C$ and $\varepsilon$.
+\end{theorem}
+
+With $\varepsilon=1/10$ all these neighbours are larger than their
+small prime factor, hence composite. Thus both gaps at $p$ exceed
+$C\log p$. To pass to the first $N$ primes, take $X=p_N/2$.
+All the primes counted have index at most $N$, and $X/\log X\sim N/2$.
+
+\begin{corollary}[Ding, Li and Zhang {\cite[Corollary~1.2]{DLZ}}]
+A set of indices $n\ge2$ of positive lower density satisfies
+\[
+ \frac{p_{n-1}}{n-1}<\frac{p_n}{n}<\frac{p_{n+1}}{n+1}.
+\]
+\end{corollary}
+\begin{proof}
+Take $C=2$ above. For large $n$, $2\log p_n$ exceeds both
+$p_{n-1}/(n-1)$ and $p_n/n$. Apply the opening equivalence twice.
+\end{proof}
+
+\topic{The argument.}
+We use the alternating divisor sums of \cite{OAI} and average over
+a central prime as in \cite{DLZ}. The change is to keep each selected
+shift in the sum, even when testing whether it spoils isolation.
+One difference of cutoff values then replaces the separate sieve
+factor in \cite[Lemma~3.1]{DLZ}. The small-divisor formulation exploits
+the fact that a truncated divisor sum cannot distinguish a prime from
+a number with no small prime divisor. A related result for integer
+centres and general sets of shifts is due to Aquila \cite{Aquila}.
+
+Sections~\ref{sec:cut} and~\ref{sec:cost} give the argument assuming
+one averaging lemma. Section~\ref{sec:proof} proves the lemma from
+Bombieri--Vinogradov. We use $U\ll V$ to mean $|U|\le cV$, where $c$
+may depend on fixed parameters, but not on $X$.
+
+\newpage
+\section{Cutting off a product}\label{sec:cut}
+
+Put $\eta=\min(\varepsilon,1/10)$, $Y=X^\eta$ and $L=\log Y$. Let
+\[
+ h=\lceil C\log(2X)\rceil,\qquad I=\{-h,\ldots,-1,1,\ldots,h\},
+ \qquad \frac{|I|}{L}\longrightarrow\lambda:=\frac{2C}{\eta}.
+\]
+Call a prime $p\in(X,2X]$
+\emph{good} if every $p+a$ with $a\in I$ has a prime factor at most $Y$.
+Since $h\ge C\log p$ and $Y\le X^\varepsilon$, it suffices to count
+good primes. Write
+\[
+ \av{F}=\frac1X\sum_{X<p\le2X}(\log p)F(p),
+ \qquad
+ M(n,t)=\sum_{\substack{d\mid n\\ d\le Y^t}}\mu(d),
+\]
+where $\mu$ is the M\"obius function. The prime number theorem says
+$\av{1}\to1$.
+
+\topic{A product with the right zeros.}
+Let $q$ be a smooth probability density supported compactly in $(0,1)$.
+If $p+a$ has no prime factor at most $Y$, then $M(p+a,t)=1$
+throughout the support of $q$. Thus
+\begin{equation}\label{eq:product}
+ \prod_{a\in I}\left(1-\int_0^1 q(t)M(p+a,t)\dd t\right)
+\end{equation}
+vanishes at every bad prime. But expansion can introduce many divisors
+at once. A selected divisor $d_a$ satisfies $\log d_a/\log Y\le t_a$.
+We need a bound on the \emph{sum} of these costs to use a theorem on
+primes in progressions.
+
+For $S\subseteq I$ put $s_S=\sum_{a\in S}t_a$ and write
+\[
+ T_S[B]=\int_{[0,1]^S} B(\boldsymbol t)
+                   \prod_{a\in S}q(t_a)M(p+a,t_a)\dt,
+ \qquad T_\varnothing[B]=B.
+\]
+The product in \eqref{eq:product} expands as
+$\sum_S(-1)^{|S|}T_S[1]$. Choose a smooth nonincreasing cutoff
+$\chi:[0,\infty)\to[0,1]$ with $\chi(0)=1$ and $\chi(s)=0$ for $s\ge1$.
+Replace the product by
+\begin{equation}\label{eq:W}
+ W=\sum_{S\subseteq I}(-1)^{|S|}T_S[\chi(s_S)].
+\end{equation}
+Now every product of selected divisors is at most $Y$. What have we
+lost by inserting $\chi$?
+
+\topic{Pair the subsets.}
+Fix $a\in I$. When $p+a$ has no prime factor at most $Y$, the identity
+$\int q(t)M(p+a,t)\dd t=1$ allows us to insert coordinate $a$ for free.
+For every $S$ containing $a$ this gives
+\[
+ T_{S\setminus\{a\}}[\chi(s_{S\setminus\{a\}})]
+   =T_S[\chi(s_S-t_a)].
+\]
+The two terms indexed by $S$ and $S\setminus\{a\}$ have opposite signs.
+Thus at such a prime $W=W_a$, where for \emph{all} primes we define
+\begin{equation}\label{eq:Wa}
+ W_a=\sum_{\substack{S\subseteq I\\a\in S}}(-1)^{|S|-1}
+      T_S[\chi(s_S-t_a)-\chi(s_S)].
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[x=2.18cm,y=1cm,font=\small]
+ \node[anchor=east] at (-.43,.88) {without $a$};
+ \node[anchor=east] at (-.43,0) {with $a$};
+ \foreach \x in {0,1,2,3}{
+   \draw[ink,semithick] (\x,.65)--(\x,.23);
+   \fill[ink] (\x,.65) circle (1.3pt) (\x,.23) circle (1.3pt);
+ }
+ \node at (0,.88) {$+\ \varnothing$}; \node at (0,0) {$-\ \{a\}$};
+ \node at (1,.88) {$-\ \{b\}$}; \node at (1,0) {$+\ \{a,b\}$};
+ \node at (2,.88) {$-\ \{c\}$}; \node at (2,0) {$+\ \{a,c\}$};
+ \node at (3,.88) {$+\ \{b,c\}$}; \node at (3,0) {$-\ \{a,b,c\}$};
+\end{tikzpicture}
+
+{\small The eight terms for three shifts. Each column gives one cutoff difference.}
+\end{center}
+
+Every bad prime has at least one such $a$. It follows pointwise that
+\begin{equation}\label{eq:lower}
+ \one_{\rm good} W^2\ \ge\ W^2-\sum_{a\in I} W_a^2 .
+\end{equation}
+Only divisor sums remain on the right. No estimate for pairs of primes is needed.
+
+\topic{Two support checks.}
+In $W_a$ we need $s_S-t_a<1$, so $s_S<2$. Thus both $W^4$ and $W_a^2$
+have total cost at most $4$, giving moduli at most $Y^4\le X^{2/5}$.
+As $q$ vanishes below some $\delta>0$, both sums vanish termwise
+for $|S|>K$ with $K=\lceil 2/\delta\rceil$. Pairing before truncating
+ensures \eqref{eq:Wa} has no missing term.
+\section{The cost of deleting one shift}\label{sec:cost}
+
+Here is the arithmetic fact we need. Imagine expanding a product of
+several $T_S$'s. Each occurrence of a shift gets its own variable;
+occurrences of the same shift form a group. We always sum over all
+choices of distinct shifts for the groups.
+
+\begin{lemma}[Averaging over the shifts]\label{lem:average}
+Partition a fixed finite set of coordinates into nonempty groups
+$G_1,\ldots,G_d$. Let $B$ be a fixed smooth function supported compactly
+in the open positive orthant, vanishing when $\sum_\gamma t_\gamma>4$.
+The quantity
+\begin{equation}\label{eq:lemma}
+ \sum_{a_1,\ldots,a_d\in I}^{*}
+ \left\langle \int B(\boldsymbol t)
+     \prod_{i=1}^d\prod_{\gamma\in G_i}M(p+a_i,t_\gamma)\dt\right\rangle_X
+\end{equation}
+is $O(1)$, with the bound allowed to depend on $B$ and the partition.
+The star means that the shifts are ordered and distinct.
+If all groups have size at most two, the limit is obtained as follows:
+\begin{itemize}
+\item If any group has size one, the limit is zero.
+\item If all groups have size two, identify the two variables in each group.
+Writing $i(\gamma)=i$ for $\gamma\in G_i$, the limit is
+\[
+  \lambda^d\int_{(0,\infty)^d}
+     B\big((u_{i(\gamma)})_\gamma\big)\dd u_1\cdots\dd u_d .
+\]
+\end{itemize}
+\end{lemma}
+
+For example, with two coordinates the sum over a single shared shift
+has limit $\lambda\int_0^\infty B(t,t)\dd t$, whereas the sum over
+ordered pairs of distinct shifts tends to zero. In every application
+$B$ includes one factor $q$ per coordinate,
+so its support stays away from all coordinate hyperplanes. The empty
+product has average tending to one.
+
+\topic{Only equal subsets survive a square.}
+In $W^2$ the two subsets $S,S'$ give a group of size one for each
+shift in their symmetric difference. Hence only $S=S'$ survives in
+the limit. The same holds for $\sum_a W_a^2$, where both sets contain
+the distinguished shift $a$. To see why the lemma applies to entire
+sums, fix the two sizes and the intersection size. Labelling the
+common shifts and the shifts in just one set gives the ordered sum
+in \eqref{eq:lemma}, up to the fixed number of labellings. There are
+only finitely many such patterns since both sizes are at most $K$.
+
+On the diagonal, a set of size $j$ has $j!$ labellings. In the error
+sum, each of its $j$ members in turn plays the role of $a$. Writing
+$s=t_1+\cdots+t_j$ and
+\[
+ d\nu_j=\frac{\lambda^j}{j!}\prod_{i=1}^j q(t_i)^2\dt
+ \quad\text{for }j\ge1,\qquad
+ \nu_0\text{ a unit mass at the empty tuple},
+\]
+we obtain the single formula
+\begin{equation}\label{eq:identity}
+ \lim_{X\to\infty}\left\langle W^2-\sum_{a\in I}W_a^2\right\rangle_X
+ =\sum_{j=0}^K\int
+ \left\{\chi(s)^2-\sum_{i=1}^j
+          \bigl(\chi(s-t_i)-\chi(s)\bigr)^2\right\}\,d\nu_j .
+\end{equation}
+For $j=0$ the expression in braces is $1$. For the fourth power we
+only need the bound
+\begin{equation}\label{eq:fourth}
+ \av{W^4}=O(1).
+\end{equation}
+Indeed, fix four subset sizes and specify which occurrences represent
+the same shift. Each of the finitely many patterns gives a bounded
+sum by the lemma, including those with groups of size three or four.
+This bound will prevent the entire weight from
+concentrating on a vanishing fraction of primes.
+
+\topic{A deterministic inequality.}
+Let $D=\|(\chi^2)'\|_\infty$. Since $0\le\chi(s)\le\chi(s-t_i)$,
+\[
+ \bigl(\chi(s-t_i)-\chi(s)\bigr)^2
+ \le \chi(s-t_i)^2-\chi(s)^2\le D t_i .
+\]
+Thus removing coordinate $i$ costs at most $D t_i$, however many
+coordinates there are. As $\chi(s)^2\ge 1-Ds$, the braces in
+\eqref{eq:identity} are at least $1-2Ds$.
+
+\topic{Counting the cost once.}
+Set $E=\int_0^1 t q(t)^2\dd t$ and $Z_k=\sum_{j=0}^k\int d\nu_j$.
+To integrate $s$, mark the coordinate that contributes its $t_i$.
+There are $j$ choices, so $j/j!=1/(j-1)!$. Integrating that
+coordinate gives $E$ and leaves
+\[
+ \int s\,d\nu_j=\lambda E\int d\nu_{j-1}\quad(j\ge1).
+\]
+Consequently the right side of \eqref{eq:identity} is at least
+\begin{equation}\label{eq:cost}
+ Z_K-2D\lambda E Z_{K-1}\ \ge\ (1-2D\lambda E)Z_K .
+\end{equation}
+We only need $E$ small; the size of $\int q^2$ is immaterial.
+
+\topic{Choosing the density.}
+Start with any smooth probability density $f$ supported compactly in
+$(1/2,1)$. Shrinking its scale preserves both its mass and its
+weighted square integral. But \emph{averaging disjoint copies} reduces
+that integral:
+\begin{equation}\label{eq:profile}
+ q(t)=\frac1R\sum_{r=0}^{R-1}2^r f(2^r t),
+ \qquad
+ E=\frac1R\int_0^1 u f(u)^2\dd u .
+\end{equation}
+Indeed the copies lie in the disjoint intervals $(2^{-r-1},2^{-r})$.
+There are $R$ equal contributions, each divided by $R^2$ when we square.
+Take $R$ so large that $2D\lambda E\le1/2$. This fixes $q$ and $K$
+before $X$ tends to infinity. Since $Z_K\ge1$, the limit in
+\eqref{eq:identity} is at least $1/2$.
+
+\topic{From weight to primes.}
+For all sufficiently large $X$, \eqref{eq:lower} and Cauchy--Schwarz give
+\[
+ \tfrac14\le\av{\one_{\rm good} W^2}
+       \le\av{\one_{\rm good}}^{1/2}\av{W^4}^{1/2}.
+\]
+By \eqref{eq:fourth}, $\av{\one_{\rm good}}$ is bounded below by
+a positive constant. Each prime contributes at most $\log(2X)/X$,
+which proves Theorem~\ref{thm:main} subject to Lemma~\ref{lem:average}.
+
+\section{Proof of the averaging lemma}\label{sec:proof}
+
+We give the details to make clear where the arithmetic enters.
+This is the integrated form of the divisor correlations in
+\cite[Section~5]{OAI} and \cite[Section~5]{DLZ}; for the Fourier
+method see also \cite[Appendix~D]{GT}. We average the Euler factors
+as we go. In particular we need no error estimate for an individual
+prime tuple.
+
+\subsection*{From divisors to progressions}
+Suppose $d\ge1$; the empty case is the prime number theorem.
+Write $b_\gamma=a_i$ when $\gamma\in G_i$.
+Opening the sums $M$ in \eqref{eq:lemma} gives the coefficient
+\begin{equation}\label{eq:coefficient}
+ \left(\prod_\gamma\mu(m_\gamma)\right)
+ \int_{t_\gamma\ge (\log m_\gamma)/L\ \text{for all }\gamma}
+                  B(\boldsymbol t)\dt
+\end{equation}
+for the conditions $m_\gamma\mid p+b_\gamma$.
+It is bounded by $\int|B|$ and vanishes unless the least common
+multiple $r$ of the $m_\gamma$ is squarefree and
+\[
+ r\le\prod_\gamma m_\gamma\le Y^4\le X^{2/5}.
+\]
+For each prime $\ell\mid r$, the shifts $b_\gamma$ with
+$\ell\mid m_\gamma$ must all have the same nonzero residue modulo
+$\ell$: they are congruent to $-p$, and $p>X>\ell$. Conversely these
+conditions give one reduced residue class for $p\bmod r$ by the
+Chinese remainder theorem. Call such choices compatible.
+
+The prime average of compatible conditions may be replaced by
+$1/\varphi(r)$, where $\varphi$ is Euler's totient. Here is the error
+check. Let
+\[
+ \mathcal E(r)=\max_{(b,r)=1}
+ \left|\sum_{\substack{X<p\le2X\\p\equiv b\bmod r}}\log p
+                     -\frac X{\varphi(r)}\right|.
+\]
+For every $A>0$, Bombieri--Vinogradov \cite{Bombieri,Vinogradov}
+gives $\sum_{r\le X^{2/5}}\mathcal E(r)\ll_A X(\log X)^{-A}$.
+In the usual von Mangoldt formulation, removing prime powers costs
+$O(X^{1/2}\log^2 X)$ per modulus, which is harmless in this range.
+
+Each $\ell\mid r$ chooses a nonempty subset of the coordinates, so
+there are at most $J^{\omega(r)}$ choices for fixed squarefree $r$,
+where $J$ is fixed and $\omega$ counts distinct prime factors.
+For any fixed $T\ge1$ we have
+\[
+ \mathcal E(r)\ll\frac Xr\bigl(\log X+2^{\omega(r)}\bigr),\qquad
+ \sum_{r\le X^{2/5}}\frac{\mu^2(r)T^{\omega(r)}}r
+ \le\prod_{\ell\le X^{2/5}}(1+T/\ell)\ll(\log X)^{O_T(1)} .
+\]
+The first bound counts integers in a progression and uses
+$r/\varphi(r)\le2^{\omega(r)}$; the second uses
+$\sum_{\ell\le x}1/\ell=O(\log\log x)$, a consequence of the prime
+number theorem by partial summation. Here and below $\ell$ runs over
+primes. Cauchy--Schwarz gives
+\[
+ \left(\sum_{r\le X^{2/5}}\mu^2(r)J^{\omega(r)}\mathcal E(r)\right)^2
+ \le\left(\sum_r\mathcal E(r)\right)
+     \left(\sum_r\mu^2(r)J^{2\omega(r)}\mathcal E(r)\right),
+\]
+with the same range throughout. The second factor is $X$ times at most
+a fixed power of $\log X$. The first supplies any logarithmic saving.
+After division by $X$, the total error is therefore $o(1)$ even after
+summing over the $O((\log X)^d)$ shift tuples.
+
+\subsection*{One local factor for each prime}
+Extend $B$ by zero. Fourier inversion of $e^{\sum t_\gamma}B$ gives
+\[
+ B(\boldsymbol t)=\int\Phi(\boldsymbol u)
+       e^{-\sum_\gamma w_\gamma t_\gamma}\dd\boldsymbol u,
+ \qquad w_\gamma=1+iu_\gamma,\qquad z_\gamma=w_\gamma/L,
+\]
+where $\Phi$ decreases faster than any power. Integrating a coordinate
+in \eqref{eq:coefficient} gives
+\[
+ \int_{(\log m_\gamma)/L}^{\infty}e^{-w_\gamma t}\dd t
+       =m_\gamma^{-z_\gamma}/w_\gamma .
+\]
+The main term for fixed shifts is consequently
+\begin{equation}\label{eq:fourier}
+ \int\frac{\Phi(\boldsymbol u)}{\prod_\gamma w_\gamma}
+                 \prod_\ell P_\ell(\boldsymbol z)\dd\boldsymbol u,\qquad
+ P_\ell(\boldsymbol z)=1+
+   \frac1{\ell-1}\sum_{\substack{\varnothing\ne S\\ S\ {\rm compatible}}}
+                    (-1)^{|S|}\ell^{-z_S},
+\end{equation}
+where $z_S=\sum_{\gamma\in S}z_\gamma$. The sum is over subsets of
+coordinates whose shifts are all equal and nonzero modulo $\ell$.
+Indeed $S$ specifies exactly the divisors containing $\ell$, and
+$1/(\ell-1)$ comes from $1/\varphi(r)$. We may sum over all compatible
+divisors before inversion, since \eqref{eq:coefficient} vanishes beyond
+the budget. After inversion, each nonempty $S$ contributes at most
+$2\ell^{-1-1/L}$ in absolute value, since $\Re z_S\ge 1/L$.
+The absolute divisor series is therefore bounded by
+$\prod_\ell(1+2J\ell^{-1-1/L})$, finite for each $X$ and independent
+of the frequencies. This justifies the interchange.
+
+We want to separate the dependence on the shifts from the part
+that produces the diagonal integral. When $0,a_1,\ldots,a_d$ are
+distinct modulo $\ell$, the eligible subsets are exactly the nonempty
+subsets of single groups $G_i$. Match their first-order terms by putting
+\begin{equation}\label{eq:model}
+ H_\ell(\boldsymbol z)=
+ \prod_{i=1}^{d}\prod_{\varnothing\ne S\subseteq G_i}
+      (1-\ell^{-1-z_S})^{(-1)^{|S|+1}},
+ \qquad R_\ell=P_\ell/H_\ell .
+\end{equation}
+A singleton contributes $1-\ell^{-1-z_1}$ to $H_\ell$.
+A group of two contributes
+\[
+ \frac{(1-\ell^{-1-z_1})(1-\ell^{-1-z_2})}{1-\ell^{-1-z_1-z_2}}.
+\]
+To first order this has two negative singleton terms and one positive
+pair term, just as in \eqref{eq:fourier}. We will average the remaining
+factor $R_\ell$ over shifts, then evaluate the product of the $H_\ell$
+using the zeta function.
+
+\newpage
+\subsection*{Averaging one prime at a time}
+Write $\E_{\boldsymbol a}$ for the uniform average over ordered distinct
+tuples in $I$. We claim that
+\begin{equation}\label{eq:residue}
+ \E_{\boldsymbol a}\prod_\ell R_\ell(\boldsymbol z)\ \longrightarrow\ 1
+ \ \text{for fixed }\boldsymbol u,\qquad
+ \E_{\boldsymbol a}\left|\prod_\ell R_\ell(\boldsymbol z)\right|\ll1
+ \ \text{uniformly in }\boldsymbol u .
+\end{equation}
+First consider any fixed finite set of primes. As $X\to\infty$ the
+exponents $\boldsymbol z$ tend to zero. At zero each group contributes
+$1-1/\ell$ to $H_\ell$, by the binomial theorem. In $P_\ell$ the
+alternating sum is $-1$ for each occupied nonzero residue. Thus
+\[
+ H_\ell(0)=(1-1/\ell)^d,\qquad
+ P_\ell(0)=\frac{\#\{\text{nonzero residues missed by }a_1,\ldots,a_d\}}
+                  {\ell-1}.
+\]
+For independent uniform residues each particular residue is missed
+with probability $(1-1/\ell)^d$. Hence $R_\ell(0)$ has mean one.
+For example, with just one shift, $R_2(0)$ equals $2$ for an even
+shift and $0$ for an odd shift.
+
+The two intervals forming $I$ become equidistributed modulo any fixed
+integer, and excluding repeated shifts removes a proportion $O_d(1/h)$.
+The Chinese remainder theorem now gives limiting mean one for every
+fixed finite product. This is the local counting behind Gallagher's
+singular-series average \cite{Gallagher}.
+
+To pass to all primes, let $\mathcal C_\ell$ be the event that two of
+$0,a_1,\ldots,a_d$ coincide modulo $\ell$. Uniformly in the frequencies,
+\begin{equation}\label{eq:collision}
+ |R_\ell-1|\ll \ell^{-2}+\ell^{-1}\one_{\mathcal C_\ell}.
+\end{equation}
+Indeed, for $\Re z_\gamma\ge0$ all factors $1-\ell^{-1-z_S}$ have
+modulus at least $1-1/\ell$. Away from collisions the first-order
+terms match, since $1/(\ell-1)=1/\ell+O(\ell^{-2})$; at a collision
+both $P_\ell$ and $H_\ell$ are still $1+O(1/\ell)$.
+
+The probability of $\mathcal C_\ell$ is $O_d(1/\ell)$: for $\ell\le2h$
+a given residue has $O(h/\ell)$ representatives in $I$, and for
+$\ell>2h$ a collision is impossible. Hence
+$\E_{\boldsymbol a}|R_\ell-1|\ll \ell^{-2}$.
+For each fixed tuple the product converges absolutely by
+\eqref{eq:collision}, since there are no collisions above $2h$.
+Now telescope in increasing order of primes:
+\[
+ \prod_\ell R_\ell
+ =1+\sum_\ell (R_\ell-1)\prod_{\substack{r<\ell\\r\ {\rm prime}}} R_r .
+\]
+The preceding product may be correlated with $R_\ell-1$.
+Fortunately \eqref{eq:collision} gives a bound for \emph{every} tuple:
+\[
+ \left|\prod_{\substack{r<\ell\\r\ {\rm prime}}}R_r\right|
+ \le \prod_{\substack{r<\ell\\r\ {\rm prime}}}(1+c_1/r)
+ \ll(\log(2\ell))^{B_0}
+\]
+for fixed constants $c_1,B_0$. Multiplying by the mean bound for
+$|R_\ell-1|$ gives
+\[
+ \E_{\boldsymbol a}\left|(R_\ell-1)
+   \prod_{\substack{r<\ell\\r\ {\rm prime}}}R_r\right|
+ \ll \frac{(\log(2\ell))^{B_0}}{\ell^2}.
+\]
+This is summable even over all integers $\ell\ge2$.
+Each fixed increment has limiting mean $1-1=0$ by the finite-product
+calculation. Thus dominated convergence gives the first assertion
+in \eqref{eq:residue}, and the triangle inequality gives the second.
+
+\newpage
+\subsection*{Why equal shifts give a diagonal integral}
+It remains to evaluate the product of the $H_\ell$ in \eqref{eq:model}.
+For $w_S=\sum_{\gamma\in S}w_\gamma$, the Euler product for the
+Riemann zeta function gives
+\[
+ Q_L:=\prod_\ell H_\ell
+   =\prod_i\prod_{\varnothing\ne S\subseteq G_i}
+               \zeta(1+w_S/L)^{(-1)^{|S|}} .
+\]
+A group of size $m$ has $2^{m-1}$ odd subsets and $2^{m-1}-1$
+nonempty even subsets. Thus there is one more reciprocal zeta factor
+than direct factor in each group. Since $\zeta(1+z)\sim1/z$ at zero,
+each group contributes precisely one factor of $L^{-1}$.
+
+For completeness, this count also gives a bound valid at all
+frequencies. For $\Re w\ge1$ and $L\ge1$,
+\[
+ |\zeta(1+w/L)|\ll L,\qquad
+ |1/\zeta(1+w/L)|\ll |w|^2/L .
+\]
+The two absolutely convergent Dirichlet series give $O(L)$ for both.
+For the reciprocal use the sharper $O(|w|/L)$ near the pole,
+$|w|\le c_0 L$ with $c_0$ small; outside that disk $L\ll |w|^2/L$.
+It follows that $L^d|Q_L|$ is bounded by a fixed polynomial in
+$1+\|\boldsymbol u\|$.
+
+There are $(|I|)_d=|I|(|I|-1)\cdots(|I|-d+1)\sim(\lambda L)^d$
+tuples. After summing \eqref{eq:fourier}, the factor multiplying
+$\Phi(\boldsymbol u)/\prod_\gamma w_\gamma$ is therefore
+\[
+ \frac{(|I|)_d}{L^d}\cdot L^d Q_L\cdot
+                 \E_{\boldsymbol a}\prod_\ell R_\ell .
+\]
+The polynomial bound, \eqref{eq:residue} and the rapid decay of $\Phi$
+prove boundedness and justify dominated convergence.
+
+Finally the factors of $L^dQ_L$ for a singleton and a pair tend,
+respectively, to
+\[
+ w_1\qquad\text{and}\qquad \frac{w_1w_2}{w_1+w_2}.
+\]
+After cancellation against the denominators in \eqref{eq:fourier},
+the singleton leaves $1$, so Fourier inversion evaluates that coordinate
+at zero. This kills $B$, whose support lies inside the open orthant.
+The pair leaves
+\[
+              \frac1{w_1+w_2}=\int_0^\infty e^{-w_1 t}e^{-w_2 t}\dd t.
+\]
+The same $t$ occurs twice. Fourier inversion therefore identifies the
+two variables and integrates the common value. These integrations are
+absolute since $\Re(w_1+w_2)=2$. This proves Lemma~\ref{lem:average}
+and completes the proof.\hfill$\square$
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Aquila} W.~Aquila,
+\emph{On Ruzsa's density-one conjecture for additive complements of the primes},
+\href{https://hexagonmath.org/2612.00379v2}{Hexagon 2612.00379v2} (2026).
+\bibitem{Bombieri} E.~Bombieri, \emph{On the large sieve},
+Mathematika \textbf{12} (1965), 201--225.
+\bibitem{DLZ} Y.~Ding, H.~Li and Z.~Zhang,
+\emph{Almost additive complements and cancellation between divisor sums
+of adjacent dimensions}, \arxiv{2612.11137v2} (2026).
+\bibitem{EP} P.~Erd\H{o}s and K.~Prachar,
+\emph{S\"atze und Probleme \"uber $p_k/k$},
+Abh. Math. Sem. Univ. Hamburg \textbf{25} (1962), 251--256.
+\bibitem{Gallagher} P.~X.~Gallagher,
+\emph{On the distribution of primes in short intervals},
+Mathematika \textbf{23} (1976), 4--9.
+\bibitem{GT} B.~Green and T.~Tao,
+\emph{Linear equations in primes},
+Ann. of Math. (2) \textbf{171} (2010), 1753--1850.
+\bibitem{OAI} OpenAI, \emph{Positive lower density of large prime gaps},
+\href{https://github.com/openai/math/tree/main/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026}{OpenAI Math Release, preprint 026} (25 September 2026).
+\bibitem{Vinogradov} A.~I.~Vinogradov,
+\emph{The density hypothesis for Dirichlet $L$-series},
+Izv. Akad. Nauk SSSR Ser. Mat. \textbf{29} (1965), 903--934;
+correction, \textbf{30} (1966), 719--720.
+\end{thebibliography}
+\end{document}

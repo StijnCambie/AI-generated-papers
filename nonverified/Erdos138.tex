@@ -1,0 +1,648 @@
+% Compile twice with pdfLaTeX. Both figures are drawn here with TikZ.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype,tikz}
+\usepackage{hyperref}
+\definecolor{sea}{RGB}{0,92,102}
+\definecolor{rust}{RGB}{160,66,30}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Short returns and van der Waerden numbers},
+ pdfsubject={An elementary proof for Erdos problem 138}}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\linespread{1.055}
+\raggedbottom
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\half}{\tfrac12}
+\newcommand{\term}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\title[Short returns and van der Waerden numbers]{Short returns and van der Waerden numbers\\[.4em]
+  \normalfont\small An elementary proof for Erd\H{o}s problem \#138}
+\date{}
+\begin{document}
+\begin{abstract}
+How long a row of integers can we color red and blue without making
+a monochromatic arithmetic progression of length $k$?
+We give a self-contained proof that more than $k^{ck}$ integers are
+possible for every fixed $0<c<1/8$ and all sufficiently large $k$.
+The key observation is that if two positions must use the same random
+coin, the coincidence also tells us something about the step of the
+progression. An elementary double count puts this information to use.
+\end{abstract}
+\maketitle
+
+\section{Two questions of Erd\H{o}s}
+
+Write $[N]=\{0,\ldots,N-1\}$. The van der Waerden number $W_r(k)$
+is the least $N$ such that every coloring of $[N]$ with at most $r$
+colors contains a monochromatic arithmetic progression of length $k$
+and positive common difference. In 1980, Erd\H{o}s~\cite[p.~90]{Erdos}
+placed two questions side by side. Does $W_2(k)/2^k$ tend to infinity?
+And does even $W_2(k)^{1/k}$ tend to infinity? The distinction is
+substantial: a bound of $k2^k$ would settle the first question and
+leave the second wide open.
+
+The second question is \href{https://www.erdosproblems.com/138}{Erd\H{o}s problem \#138}.
+OpenAI~\cite{OAI} answered it by proving the bound below with
+$c=10^{-5}$. We give an elementary proof of the stronger form developed
+in the subsequent refinements~\cite{refine,days,MP}.
+
+\begin{theorem}
+For every real $0<c<1/8$ there is a $k_0(c)$ such that for all integers
+$k\ge k_0(c)$ and $r\ge2$,
+\[
+                 W_r(k)>k^{ck\lfloor\log_2 r\rfloor}.
+\]
+\end{theorem}
+
+In particular, $W_2(k)^{1/k}>k^c\to\infty$. The two-color case
+contains the whole argument: a simple trick with digits supplies
+the other colors.
+
+Why is the bound surprising? Independent fair coins make a given
+progression monochromatic with probability $2^{1-k}$. On an interval
+of length $k^{ck}$, there are far too many progressions to add these
+probabilities. Instead we arrange for many progressions to share
+the same random choices.
+
+Each integer will have a \emph{label} and an integer \emph{energy}.
+A label is the name of a small box. Each box chooses a preferred color
+by a fair coin. For every pair
+\[
+                        \text{key}=(\text{label},\text{energy})
+\]
+we toss a second coin, biased strongly in favor of keeping the
+preference. For instance, $(A,7)$ and $(A,9)$ have the same preference
+but separate chances to change it. Two occurrences of $(A,7)$ share
+both coins.
+
+There is a reward for reusing a coin. A progression returning quickly to a box
+has a quadratic energy sequence, so three numbers determine all its
+energies. For other progressions we will usually see nearly equal
+numbers of red and blue preferences. To turn the whole progression
+red, roughly half the positions would have to change color. The danger
+is that a single flip might do the work of several.
+
+The proof through Section~\ref{sec:color} already settles the question
+of Erd\H{o}s, with every $c<1/16$. Section~\ref{sec:double} explains
+why reusing coins need not cost the factor of two in the exponent.
+\medskip
+\par\noindent{\small\itshape AI-generated, December 2026.
+Petersen~\cite{MP} proves the same theorem in Lean by a different argument.}
+
+\newpage
+\section{A box and an integer for each point}\label{sec:boxes}
+
+We work on a circle of $N$ integers. The reason is that a coloring
+of a circle can be used one digit at a time.
+
+\term{The digit trick}
+Suppose $\Z/N\Z$ has a red-blue coloring in which every monochromatic
+$k$-term progression has step zero modulo $N$. Color $[N^m]$ by
+the tuple of colors of its $m$ base-$N$ digits, including leading zeros.
+If an ordinary progression with step $d>0$ were monochromatic, take
+the largest $s$ with $N^s\mid d$. Then $s<m$, and its digit in place
+$N^s$ would form a monochromatic progression modulo $N$ of nonzero
+step $d/N^s$: the lower digits are constant. This is impossible.
+Taking $m=\lfloor\log_2 r\rfloor$ uses at most $r$ colors. It therefore
+suffices to color a circle of size $N>k^{ck}$.
+
+\term{The scales}
+Write $\log$ for the natural logarithm. For large $k$ put
+\[
+ H=\lceil\sqrt{k}\rceil,\qquad \lambda=H!,\qquad
+ D=\left\lceil\frac{\sqrt{k}}{(\log k)^2}\right\rceil .
+\]
+Here $H$ is our cutoff for a short return, $\lambda$ makes all gaps
+up to $H$ divisors of a common period, and $D$ is the dimension.
+Choose $q$ with no prime divisor at most $k$ so that
+\begin{equation}\label{eq:size}
+ N=q^D>k^{ck},\qquad \log N=ck\log k+O(D\log k).
+\end{equation}
+For completeness, there is a prime $P$ between $k$ and $2k^2$ for
+large $k$. Indeed, each prime $p$ contributes a power at most $2n$
+to $\binom{2n}{n}$, since each difference
+$\lfloor 2n/p^a\rfloor-2\lfloor n/p^a\rfloor$ in its valuation is
+zero or one. If all prime divisors were at most $k$, taking $n=k^2$
+would give $4^n/(2n+1)\le\binom{2n}{n}\le(2n)^k$, a contradiction.
+Take $q$ to be the first power of $P$ strictly above $k^{ck/D}$.
+
+Hence every progression $n_j=n_0+jd$ in $\Z/N\Z$ with $d\ne0$
+has distinct terms for $0\le j<k$: each possible gap is invertible
+modulo $N$. From now on, \emph{progression} means such a progression.
+
+\term{Coordinates}
+For a residue $n$ define vectors $x(n),y(n)$ by
+\[
+ x_i(n)=\lambda\,\frac{n\bmod q^i}{q^i},\quad
+ y_i(n)=f(x_i(n)),\quad f(u)=u-\lfloor u+\half\rfloor
+ \qquad(1\le i\le D).
+\]
+Thus $x_i$ moves at constant speed modulo $\lambda$ along a progression,
+and $y_i$ is its centered fractional part in $[-1/2,1/2)$. Put $y_0=0$.
+We turn $y$ into an integer vector and measure its squared length:
+\begin{equation}\label{eq:energy}
+       z_i=qy_i-y_{i-1},\qquad E=\norm{z}^2\in\{0,\ldots,Dq^2\}.
+\end{equation}
+Indeed, $qx_i-x_{i-1}\in\lambda\Z$ (take $x_0=0$), and replacing
+$x$ by $y$ changes the coordinates by integers. Also $|z_i|\le q$.
+We can recover $y$ from $z$, one coordinate at a time. Then
+$y_D\equiv\lambda n/N\pmod1$ recovers $n$, since $\gcd(\lambda,N)=1$.
+Thus $z$ is injective.
+
+\term{The boxes}
+Near a jump of $f$ we want narrow cells. Let
+$\rho(u)=\operatorname{dist}(u,\Z+\half)$. Since $q$ is odd,
+$\rho(x_i(n))\ge 1/(2q^i)\ge1/(2N)$. We will partition every unit
+interval in $[0,\lambda)$ in exactly the same way.
+
+Choose a power of two $\eta=2^{-J}<1/(2N)$ with $J=O(\log N)$.
+On each side of the midpoint, split each band of distances $[a,2a]$,
+$a=\eta,2\eta,\ldots,1/4$, into $2k$ equal cells. Keep the two
+innermost intervals of width $\eta$ as separate cells; neither contains
+a coordinate of our points. All cells include their left endpoint only.
+There are $S=4k(J-1)+2=O(k\log N)$ cells per unit interval.
+Every cell has width at most $\delta=1/(4k)$ for large $k$, and
+each occupied cell $C$ satisfies
+\begin{equation}\label{eq:mesh}
+                 |C|\le \rho(u)/(2k)\qquad (u\in C),
+\end{equation}
+since in the band $[a,2a]$ its width is $a/(2k)$.
+
+The \emph{label} of $n$ is the box containing $x(n)$, the product of its
+cells including their unit intervals. The \emph{word}
+$w=(w_0,\ldots,w_{k-1})$ lists a progression's labels in order.
+From now on subscripts denote positions: $x_j=x(n_j)$, $y_j=y(n_j)$,
+$z_j=z(n_j)$ and $E_j=E(n_j)$. Thus $x_{j,i}$ is coordinate $i$ of $x_j$.
+
+\section{What a return remembers}\label{sec:return}
+
+A \emph{return} is a pair $s<t$ with $w_s=w_t$. Its gap is
+$h=t-s$; we call it \emph{short} if $h\le H$. Put
+$u=x_t-x_s=y_t-y_s$; the second equality holds because $f$ has
+slope one on each cell. Thus $\norm{u}_\infty\le\delta$.
+The straight line through the two visits need not pass through
+the other points in the cube. It does satisfy
+\begin{equation}\label{eq:chord}
+                 h(x_j-x_s)-(j-s)u\in\lambda\Z^D,
+\end{equation}
+since the two terms are congruent to the same multiple of the
+modular step.
+
+\begin{lemma}\label{lem:return}
+Fix a word and a return $s<t$ in it.
+There are vectors $C_L$ depending only on the word, the chosen return
+and the label $L$ such that, for every progression with this word,
+\begin{equation}\label{eq:line}
+ h z_j=A+jB+C_{w_j},\qquad A=h z_0,\quad B=z_t-z_s\ne0 .
+\end{equation}
+Consequently each key occurs at most twice. If $h\le H$, the energy
+sequence of the whole progression is a polynomial in $j$ of degree
+at most two.
+\end{lemma}
+
+\begin{proof}
+The vector $h(y_j-y_0)-ju$ is integral: subtract the instance $j=0$
+of~\eqref{eq:chord} and use $y-x\in\Z^D$.
+Let $m_L$ be the center of the image of box $L$ under $f$ applied
+coordinatewise. For $w_j=L$, this integer vector lies within
+\[
+           h\delta+j\delta<\half
+        \quad\text{of}\quad h(m_L-m_{w_0})
+\]
+in every coordinate. Here $h\delta$ allows for the two errors of
+at most $\delta/2$ in replacing $y_j$ and $y_0$ by their box centers.
+There is room for only one integer in each coordinate. The vector
+is therefore determined by $L$, even if we change the progression
+or the occurrence of $L$. Call it $R_L$. We have shown that
+\[
+                 h y_j=h y_0+ju+R_{w_j}.
+\]
+Applying the linear map $y\mapsto z$ in~\eqref{eq:energy}
+gives~\eqref{eq:line}, with $C_L$ the image of $R_L$.
+Injectivity gives $B\ne0$. At visits to $L$, the energy multiplied
+by $h^2$ is $\norm{A+C_L+jB}^2$, a strictly convex quadratic.
+It takes each value at most twice. The assertion is automatic
+for words without a return.
+
+For a short return, $h\mid\lambda$. By~\eqref{eq:chord}, the points
+$x_j$ differ from $x_s+(j-s)u/h$ by integer vectors. The latter line
+avoids every jump in every coordinate, since for the cell $C_i$
+containing $x_{s,i}$ we have
+\[
+  \frac{|j-s|}{h}|u_i|
+       \le\frac{k-1}{h}|C_i| < \rho(x_{s,i})
+\]
+by~\eqref{eq:mesh}. Periodicity now gives $y_j=y_s+(j-s)u/h$.
+Thus $z_j$ is affine throughout and $E_j=\norm{z_j}^2$ is quadratic.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.60cm,y=.48cm,font=\small]
+\draw[->,black!60] (-.45,0)--(8.7,0) node[right] {$j$};
+\draw[->,black!60] (0,-.2)--(0,4.35);
+\draw[sea,thick] (0,1.8)--(8,3.8);
+\draw[rust,thick,dashed] (0,.35)--(8,2.35);
+\foreach \x in {0,3,6}{\fill[sea] (\x,{1.8+.25*\x}) circle(2.4pt);}
+\foreach \x in {1,4,7}{
+\node[rectangle,fill=rust,inner sep=2pt] at (\x,{.35+.25*\x}) {};}
+\node[sea,right] at (8,3.8) {$L$};
+\node[rust,right] at (8,2.35) {$M$};
+\node[align=center] at (4,-.79) {A general return};
+\begin{scope}[xshift=7.1cm]
+\draw[->,black!60] (-.45,0)--(8.7,0) node[right] {$j$};
+\draw[->,black!60] (0,-.2)--(0,4.35);
+\draw[black!65,thick] (0,.65)--(8,3.85);
+\foreach \x in {0,3,6}{\fill[sea] (\x,{.65+.4*\x}) circle(2.4pt);}
+\foreach \x in {1,4,7}{\node[rectangle,fill=rust,inner sep=2pt] at (\x,{.65+.4*\x}) {};}
+\foreach \x in {2,5,8}{\draw[black!85,fill=white] (\x,{.65+.4*\x}) circle(2.05pt);}
+\node at (4,-.79) {A short return};
+\end{scope}
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{.93\linewidth}\small
+\textsc{Figure 1.} One coordinate of $hz_j$ (gaps not to scale).
+Visits to each label follow a line of the same slope; two labels are
+shown on the left. With a short return, all visits lie on a single line.
+\end{minipage}
+\end{center}
+
+\section{Counting words through a box}\label{sec:count}
+
+Many progressions may spell the same word. How many different words
+are there? For words with a return we will need a more precise count:
+how many of them visit \emph{one specified box}?
+
+\begin{lemma}\label{lem:count}
+There are at most $T=\exp(o(k))$ words in all. For each fixed label
+$L$, at most $U=\exp(o(\sqrt{k}))$ words contain $L$ and have a
+repetition somewhere. The repeated label may be different from $L$.
+\end{lemma}
+
+\newpage
+\begin{proof}
+Here is a simple counting rule. The answers to $m$ tests
+$a\ge g_i(v)$, with the $g_i$ affine, have at most $(m+1)^3$
+possible patterns as $a,v$ vary. Indeed, merge identical functions
+and split the $v$-axis at their at most $\binom m2$ crossings.
+Counting the crossing points separately gives at most $m(m-1)+1$
+pieces. On each, the values have a fixed weak order, so the threshold
+$a$ selects one of at most $m+1$ initial segments.
+
+We may count all lines modulo $\lambda$ in each coordinate.
+With origin and step $a,v\in[0,\lambda)$, the unreduced samples
+$a+jv$ lie in $[0,k\lambda)$. Comparing them with cell boundaries
+there takes at most $k^2\lambda S$ tests $a\ge e-jv$. Thus we can take
+\[
+ T=(k^2\lambda S+1)^{3D},\qquad
+ \log T=O(DH\log k)=o(k),
+\]
+since $\log\lambda\le H\log H$ and $S=O(k^2\log k)$.
+
+For the local count, anchor a visit to $L$ at position $j_0$.
+A return somewhere in the word gives a gap $1\le h<k$ and a
+displacement $u$ with $\norm{u}_\infty\le\delta$. Since $hv\equiv u$
+modulo $\lambda$, in vector notation the step has the form
+\[
+              v\equiv(\lambda\tau+u)/h\pmod\lambda,
+              \qquad \tau\in\{0,\ldots,h-1\}^D .
+\]
+Fix $j_0,h,\tau$. In one coordinate, write $a$ for the anchor
+coordinate and $u_i$ for the displacement. At position $j$ the sample
+before reduction is
+\[
+                   a+(j-j_0)(\lambda\tau_i+u_i)/h .
+\]
+The anchor cell has width at most $\delta$, and $|u_i|\le\delta$.
+Thus the sample lies in a fixed interval of length at most
+$\delta+2(k-1)\delta/h<1$. The large term involving $\lambda$
+moves that interval but does not lengthen it.
+
+Each of the $S$ boundary positions modulo one has at most one
+translate in this interval. For example, at most one of the boundaries
+$\ldots,-3/4,1/4,5/4,\ldots$ can lie in it. All other comparisons
+are fixed. The integer boundaries are included, so we know the unit
+interval as well as the cell within it. Thus $kS$ tests in $(a,u_i)$
+suffice for the entire coordinate word. We never needed the
+location of the returning pair, only its restriction on the step.
+We may therefore take
+\[
+ U=k^{D+2}(kS+1)^{3D},\qquad \log U=O(D\log k)=o(\sqrt{k}),
+\]
+where $k\sum_{h<k}h^D\le k^{D+2}$ counts the discrete choices.
+\end{proof}
+
+\section{One random coloring}\label{sec:color}
+
+Choose constants $b,\gamma$ satisfying
+\begin{equation}\label{eq:params}
+ 0<b<\half,\qquad 0<\gamma<\half,\qquad 2c<b\gamma .
+\end{equation}
+This is possible since $c<1/8$. Give each label an independent fair
+red or blue preference. Independently of these choices and of one
+another, the keys flip their preference with probability $p=k^{-b}$.
+All choices for a label form one random block. Different blocks are
+independent.
+
+For each word $w$ realized by a progression, let $A_w$ be the event
+that \emph{some} progression with this word is monochromatic.
+It depends on the blocks of the set $L_w$ of labels in $w$, so on
+at most $k$ blocks. We will show that, for every label $L$,
+\begin{equation}\label{eq:target}
+                   \sum_{w:\,L\in L_w}\Prb(A_w)\le\frac1{4k}.
+\end{equation}
+We explain at the end of the section why this local estimate suffices.
+There are two cases. With a short return, only a few different energy
+sequences are possible. Without one, no label occurs often enough
+to have much influence on the preferred colors.
+
+\newpage
+\term{Words with a short return}
+By Lemma~\ref{lem:return}, the first three energies determine all
+the others: the second differences are constant. The labels are
+already fixed, so at most $(Dq^2+1)^3$ different key sequences
+remain. Two progressions with the same keys have exactly the same
+colors. Each sequence uses at least $k/2$ distinct keys.
+Even after fixing arbitrary preferences, the chance that a key
+receives a prescribed color is at most $1-p$. Hence
+\[
+        \Prb(A_w)\le 2(Dq^2+1)^3(1-p)^{k/2}
+                  \le 2(Dq^2+1)^3 e^{-pk/2}.
+\]
+There are at most $U$ such words through $L$. Their total contribution
+is $o(1/k)$: indeed $\log U=o(\sqrt{k})$,
+$\log q=O(\sqrt{k}\log^3 k)$ by~\eqref{eq:size}, and
+$pk=k^{1-b}$ grows faster than both.
+
+\term{Other words: the preferences}
+Without a short return, successive visits to a label are more than
+$H$ apart. Its multiplicity is therefore at most $H$, since $k\le H^2$.
+Call the preferences \emph{balanced} on a word when each color is
+preferred at least $\gamma k$ times. A label occurring $m$ times
+contributes $m$ copies of the same preference.
+
+Here is the elementary estimate we need. If the multiplicities $m_i$
+are at most $M$, the difference $X$ between the numbers of red and
+blue preferences is a sum of independent random signs weighted by
+$m_i$. For $t>0$,
+\[
+   \Exp e^{tX}=\prod_i\cosh(tm_i)
+      \le \exp\bigl(t^2\textstyle\sum_i m_i^2/2\bigr)
+      \le \exp(t^2Mk/2).
+\]
+The first inequality follows by comparing the series for $\cosh x$
+and $e^{x^2/2}$. With $a=1-2\gamma>0$, Markov's inequality at
+$t=a/M$ and symmetry give
+\[
+           \Prb(|X|>ak)\le 2\exp(-a^2 k/(2M)).
+\]
+For words without repetitions use $M=1$ and the global count $T$.
+For the remaining words use $M=H$ and the local count $U$.
+The total cost of imbalance at $L$ is at most
+\[
+                 2Te^{-a^2k/2}+2Ue^{-a^2k/(2H)}=o(1/k).
+\]
+Here grouping by words matters: however many progressions have
+the same word, their imbalance is one and the same event.
+
+\term{Other words: the flips}
+Fix preferences balanced on the word and a target color, say red.
+Let $I$ be the positions preferring blue, and set $m=|I|\ge\gamma k$.
+All the keys seen on $I$ must flip.
+
+There is already a quick proof of the Erd\H{o}s limit. Each such
+progression needs at least $m/2$ different flips, since no key occurs
+three times. Each progression belongs to just one word, so summing
+over fewer than $N^2$ progressions and two targets costs at most
+$2N^2p^{\gamma k/2}$. Its logarithm is at most
+\[
+                     (2c-b\gamma/2+o(1))k\log k .
+\]
+For $c<1/16$, choose $b,\gamma$ sufficiently close to $1/2$ to
+make this negative by a fixed margin. This completes the estimate
+in that range, without Section~\ref{sec:double}.
+
+For the full range we use the following sharper fact, proved in
+Section~\ref{sec:double}. It holds for arbitrary fixed preferences.
+\begin{lemma}\label{lem:flips}
+For a fixed word and any set $I$ of $m$ positions, the probability
+that some progression with this word flips every key seen on $I$
+is at most
+\[
+                     e^{o(k\log k)}\,N p^{m/2},
+\]
+uniformly in the word and $I$.
+\end{lemma}
+
+The bound applies for every balanced choice of preferences, so it
+also bounds the probability of balance \emph{and} the required flips.
+Summing over at most $T$ words and two targets costs at most
+\[
+       2T e^{o(k\log k)} Np^{\gamma k/2}
+         =\exp\bigl((c-b\gamma/2+o(1))k\log k\bigr)=o(1/k)
+\]
+by~\eqref{eq:params}. Together with the preceding estimates this
+proves~\eqref{eq:target} for large $k$.
+
+\newpage
+\term{Why the local bound suffices}
+For a set $S$ of labels, let $F(S)$ be the probability that none
+of the events $A_w$ with $L_w\subseteq S$ occurs. Put
+$\beta=1-1/(2k)$. We prove by induction on $|S|$ that adding one
+label loses at most a fraction $1-\beta$ of the probability:
+\[
+                 F(S)\ge\beta F(S\setminus\{L\})\qquad (L\in S).
+\]
+An outcome lost on adding $L$ belongs to some $A_w$ with
+$L\in L_w\subseteq S$. It still avoids every event supported in
+$S\setminus L_w$, a condition independent of $A_w$ because the
+blocks are disjoint. Thus
+\[
+  F(S)\ge F(S\setminus\{L\})
+       -\sum_{L\in L_w\subseteq S}\Prb(A_w)\,F(S\setminus L_w).
+\]
+To compare the two probabilities on the right, start with
+$S\setminus L_w$ and add back the at most $k-1$ labels other than
+$L$ in $L_w$. All these sets are smaller than $S$, so induction gives
+\[
+ F(S\setminus\{L\})\ge\beta^{k-1}F(S\setminus L_w)
+                    \ge \tfrac12 F(S\setminus L_w),
+\]
+using $(1-1/(2k))^{k-1}\ge1-(k-1)/(2k)$. By~\eqref{eq:target}
+the sum we subtract is at most $2F(S\setminus\{L\})/(4k)$,
+as required. Since $F(\varnothing)=1$, the probability of avoiding
+all the bad events is positive. This gives the desired coloring
+of the circle and hence the theorem by the digit trick.
+
+\section{Two counts for the same flips}\label{sec:double}
+
+We prove Lemma~\ref{lem:flips}. Imagine that $m$ positions need to
+flip, and that $s$ keys occur twice among these positions. Counting
+all required flips gives $m-s$ coins. Counting just the repeated
+ones gives $s$ coins. We will use \emph{both} counts. Their exponents
+add to $m$; the point is to make the two counting factors fit together
+just as well.
+
+If there are no repeated labels, the union bound gives $N^2p^m$.
+The probability is also at most one, so it is at most the geometric
+mean $Np^{m/2}$. Otherwise fix a return in the word once and for all.
+By~\eqref{eq:line}, at positions with label $L$ we have
+\begin{equation}\label{eq:parabola}
+                  h^2 E_j=\norm{A+C_L+jB}^2 .
+\end{equation}
+The offsets $C_L$ are fixed. The integer vectors $A,B$ vary with the
+progression, and together determine it: they give $z_0,z_1$, hence
+$n_0,n_1$ by injectivity, and the step is $n_1-n_0$.
+
+\term{Group the progressions}
+Record the three integers
+\[
+               \norm A^2,\qquad \ip AB,\qquad \norm B^2
+\]
+and the subset $J\subseteq I$ consisting of positions whose key
+occurs twice on $I$. This partitions the progressions with our word
+into at most
+\[
+             2^k\,(2Dk^2q^2+1)^3=\exp(o(k\log k))
+\]
+groups, since $A,B\in[-kq,kq]^D$ and $\log q=o(k\log k)$.
+Fix a nonempty group $\mathcal G$ and put $s=|J|/2$.
+The first count is immediate: the probability $P$ that a progression
+in this group flips all the required keys satisfies
+\begin{equation}\label{eq:full}
+                          P\le|\mathcal G|\,p^{m-s}.
+\end{equation}
+
+\term{What a repeated key reveals}
+Fix a label $L$ appearing in $J$. We recorded the positions in $J$,
+but did not record their partners. Can we recover a pair?
+All the marked visits to $L$ lie on the same parabola~\eqref{eq:parabola}.
+Every one has a partner at the same height, so reflection about the
+axis permutes these visits. It must exchange the first and the last.
+
+\begin{center}
+\begin{minipage}{.43\linewidth}\centering
+\begin{tikzpicture}[x=.79cm,y=.48cm,font=\small]
+\draw[->,black!55] (-3.82,0)--(3.83,0);
+\draw[black!60,dashed] (0,-.08)--(0,4.52);
+\draw[sea,thick,domain=-3.48:3.48,samples=60] plot (\x,{.55+.31*\x*\x});
+\foreach \z in {1,3}{
+  \draw[rust,semithick,dashed] (-\z,{.55+.31*\z*\z})--(\z,{.55+.31*\z*\z});
+  \foreach \x in {-\z,\z}{
+    \fill[rust] (\x,{.55+.31*\x*\x}) circle(2.5pt);
+  }
+}
+\node[below] at (-3,0) {$i$};
+\node[below] at (3,0) {$j$};
+\node[above,fill=white,inner sep=1pt] at (0,3.54) {$(i+j)/2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.53\linewidth}\small
+\textsc{Figure 2.} Four visits to one label.
+The outer two share a key, as do the inner two. Suppose $I$
+also contains three positions with three new keys.
+The first count needs five flips. The second will ask only for
+the two indicated here.
+\end{minipage}
+\end{center}
+
+Let $i<j$ be the two extreme marked visits to $L$.
+Subtracting their energies in~\eqref{eq:parabola} and dividing by
+$j-i$ yields
+\[
+           2\ip{C_L}B=-2\ip AB-(i+j)\norm B^2.
+\]
+Every quantity on the right is fixed in the group. In other words,
+if we set
+\[
+      \Phi(X)=\bigl(\ip{C_L}X\bigr)_{L\text{ appearing in }J},
+\]
+then $\Phi(B)$ is fixed. What would it take to determine the repeated
+energies as well? For any such position $j$ with label $L$, expand:
+\[
+ h^2E_j=\norm A^2+2j\ip AB+j^2\norm B^2
+        +\norm{C_L}^2+2j\ip{C_L}B+2\ip{C_L}A .
+\]
+All but the last term are already fixed. Thus $\Phi(A)$ determines
+\emph{all} the repeated keys.
+
+Let $\mathcal S$ be the set of possible values of $\Phi(A)$ in the
+group. Each value specifies the $s$ repeated keys, and all must flip.
+Ignoring the other requirements gives the second count
+\begin{equation}\label{eq:part}
+                            P\le|\mathcal S|\,p^s .
+\end{equation}
+When $J$ is empty, the only value is the empty list and this just
+says $P\le1$.
+
+\term{The saving}
+There may be many lists $\Phi(A)$. But the more lists there are, the
+less room there is for the step $B$: its own list is fixed. We can
+make that trade exact by adding two vectors.
+
+For each $\sigma\in\mathcal S$ choose one representative $A_\sigma$
+with $\Phi(A_\sigma)=\sigma$. The map
+\[
+ \mathcal G\times\mathcal S\longrightarrow
+       ([-2kq,2kq]\cap\Z)^{2D},\qquad
+       ((A,B),\sigma)\longmapsto (A,B+A_\sigma)
+\]
+is injective. Indeed, applying $\Phi$ to the second vector gives
+the fixed list $\Phi(B)$ plus $\sigma$. We recover $\sigma$, hence
+$A_\sigma$, and then $B$ by subtraction. Thus
+$|\mathcal G||\mathcal S|\le(4kq+1)^{2D}$.
+
+Multiplying~\eqref{eq:full} and~\eqref{eq:part} now gives
+\[
+ P^2\le |\mathcal G||\mathcal S|\,p^{\,m-s+s}
+         \le(4kq+1)^{2D}p^m .
+\]
+In Figure~2 the exponent is $5+2=7$: the second count restores
+precisely what the first count lost. Both inequalities bound the
+same probability, so multiplying them requires no independence.
+
+Take square roots and sum over the groups. As
+$(4kq+1)^D=N\exp(O(D\log k))$, the result is
+$N p^{m/2}\exp(o(k\log k))$, as claimed in Lemma~\ref{lem:flips}.
+\hfill$\square$
+
+\medskip
+\noindent\textit{Sources.}
+The box construction and sparse changes of color come from
+OpenAI~\cite{OAI}. For the refinement, the idea of counting repeated
+keys separately appears in~\cite{cover}; complementary counts via
+digit rank and the range $c<1/8$ are developed in~\cite{refine,days}.
+Petersen's Lean proof~\cite{MP} also counts words through a fixed box
+and uses a single local lemma. Here the integer coordinates
+in~\eqref{eq:energy} let us pair the two counts by addition in place
+of a rank calculation. For short returns the same coordinates give
+a single quadratic for the entire progression.
+
+\begin{thebibliography}{9}
+\bibitem{refine} R. Arun and contributors,
+\href{https://github.com/rohanarun/van-der-waerden-refinement}{\emph{Van der Waerden refinement}},
+2026. See in particular the
+\href{https://github.com/rohanarun/van-der-waerden-refinement/blob/main/digit-rank-proof.md}{digit-rank argument}.
+\bibitem{days} DaysSky,
+\href{https://github.com/DaysSky/van-der-waerden-refinement/blob/987c96cfda59b65728ae4dcd5adc8a64ff95bab2/README.md}{\emph{Van der Waerden refinement}},
+2026, short-period runs.
+\bibitem{Erdos} P. Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1980-03.pdf}{\emph{A survey of problems in combinatorial number theory}},
+Ann. Discrete Math. \textbf{6} (1980), 89--115.
+\bibitem{cover} A. Krohn-Grimberghe,
+\href{https://github.com/rohanarun/van-der-waerden-refinement/pull/4}{\emph{A conditional repeated-key certificate cover}}, 2026.
+\bibitem{OAI} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf}{\emph{Quantitative superexponential bounds for van der Waerden numbers}},
+preprint, September 23, 2026.
+\bibitem{MP} M. Petersen,
+\href{https://github.com/mvp593/math/blob/main/van-der-waerden/README.md}{\emph{Uniform van der Waerden lower bounds below one eighth}},
+2026. See
+\href{https://github.com/mvp593/math/blob/main/van-der-waerden/Submission/Record/FixedCoefficient.lean}{\texttt{FixedCoefficient.lean}}.
+\end{thebibliography}
+\end{document}
