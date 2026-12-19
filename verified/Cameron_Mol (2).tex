@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=24mm,top=22mm,bottom=23mm,footskip=11mm]{geometry}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{link}{HTML}{B54518}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+pdftitle={When every new edge decreases the mean subtree order}]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip\noindent\ignorespaces}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\D}{\mathcal D}
+\newcommand{\treepic}{%
+\begin{tikzpicture}[scale=1.02, every node/.style={font=\small}, 
+  line/.style={draw=ink,line width=.68pt}, ringedge/.style={draw=link,line width=1.35pt}]
+  \foreach \i/\ang in {0/0,1/-120,2/-240}{
+    \begin{scope}[rotate=\ang]
+      \coordinate (a\i) at (-1.13,1.52);
+      \coordinate (b\i) at ( 1.13,1.52);
+      \coordinate (c\i) at (0,2.29);
+      \coordinate (d\i) at (0,.75);
+      \coordinate (u\i) at (-.35,1.52);
+      \draw[line] (c\i)--(u\i)--(d\i)--cycle;
+      \foreach \p in {a,b}{
+        \draw[line] (c\i)--(\p\i)--(d\i);
+        \draw[line,preaction={draw=white,line width=2.7pt}] (\p\i)--(u\i);
+      }
+    \end{scope}
+  }
+  \foreach \i/\j in {0/1,1/2,2/0}{\draw[ringedge](b\i)--(a\j);}
+  \foreach \i in {0,1,2}{
+    \foreach \p in {a,b}{\fill[link] (\p\i) circle (2.65pt);}
+    \foreach \p in {c,d,u}{\fill[ink] (\p\i) circle (2.4pt);}
+  }
+  \foreach \p/\i/\pos in {a/0/above left,b/0/above right,c/0/above,
+      a/1/right,b/1/below,c/1/below right,a/2/below,b/2/left,c/2/below left}{
+    \node[\pos,inner sep=2.4pt] at (\p\i) {$\p_{\i}$};}
+\end{tikzpicture}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} When every new edge decreases\\[3pt]
+the mean subtree order}
+\end{center}
+\noindent
+A subtree is a nonempty tree subgraph, with single vertices allowed. Different edge sets
+on the same vertices give different subtrees. Let $\mu(G)$ be their mean number of vertices.
+Cameron and Mol\footnote{B. Cameron and L. Mol, On the mean subtree order of graphs under edge addition,
+\emph{J. Graph Theory} \textbf{96} (2021), 403--413. See \href{https://arxiv.org/abs/1911.05794}{arXiv:1911.05794}, Conjecture~1.2.}
+conjectured that every connected noncomplete simple graph has a missing edge
+whose addition increases $\mu$. This is also Conjecture~1.6(ii) of Cambie, Jooken and
+Wagner.\footnote{S. Cambie, J. Jooken and S. Wagner, On the extrema of the mean subtree
+order of graphs, \href{https://arxiv.org/abs/2508.20593v2}{arXiv:2508.20593v2}.}
+
+\head{1. A counterexample on fifteen vertices}
+Take three disjoint copies of $K_5$. In copy $i$, delete $a_i b_i$ and denote one of the
+other three vertices by $c_i$. Add the three edges $b_i a_{i+1}$, with indices modulo three.
+The resulting graph $G$ is simple, connected and 4-regular.
+
+\topic{Theorem 1}
+\emph{For every one of the 75 nonedges $e$ of $G$, we have $\mu(G+e)<\mu(G)$.}
+
+\begin{proof}
+Write $N,R$ for the number of subtrees of $G$ and the sum of their orders.
+Let $N_e,R_e$ be the corresponding numbers for the new subtrees, precisely
+those containing $e$. We obtain
+\[
+ (N,R)=(7\,831\,428,\ 106\,725\,798).
+\]
+Rotations, reflections and permutations of the three ordinary vertices within each
+copy reduce the nonedges to six types. A reflection interchanges the roles of $a$ and $b$.
+
+\smallskip
+\noindent\begin{minipage}[c]{.385\linewidth}
+\centering\treepic
+\end{minipage}\hfill%
+\begin{minipage}[c]{.61\linewidth}
+\centering
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$e$ & Number & $N_e$ & $R_e$\\
+\midrule
+$a_0b_0$& 3 & $4\,914\,432$&$66\,649\,680$\\
+$a_0a_1$& 6 & $10\,001\,736$&$134\,906\,120$\\
+$a_0b_1$& 3 & $11\,587\,640$&$155\,796\,410$\\
+$a_0c_1$&18 & $11\,679\,610$&$157\,762\,002$\\
+$b_0c_1$&18 & $9\,005\,088$&$122\,554\,310$\\
+$c_0c_1$&27 & $11\,137\,275$&$151\,445\,534$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\smallskip
+
+Here is a recurrence for the counts. Section~2 gives a second calculation by hand.
+For nonempty $S\subseteq V(G)$ let $\tau(S)$ count spanning trees of $G[S]$. Start with
+$\tau(\{x\})=1$. For distinct
+$x,y\in S$, cut the first edge on the $x$--$y$ path and let $B$ be the vertex set of the component
+containing $y$. We can rejoin the trees at any neighbour of $x$ in $B$. Thus
+\[
+ \tau(S)=\sum_{y\in B\subseteq S\setminus\{x\}}
+ |N_G(x)\cap B|\,\tau(B)\tau(S\setminus B).
+\]
+Now sum $\tau(S)(1,|S|)$ to get $(N,R)$. Cutting the new edge $uv$ instead
+gives two disjoint trees, one through each endpoint, so
+\[
+ (N_{uv},R_{uv})=\sum_{\substack{A,B\subseteq V(G),\ A\cap B=\varnothing\\u\in A,\ v\in B}}
+ \tau(A)\tau(B)\,(1,|A|+|B|).
+\]
+In particular, $R_e/N_e\le 122\,554\,310/9\,005\,088<13.61<13.62<R/N$.
+Taking the weighted average gives $\mu(G+e)=(R+R_e)/(N+N_e)<\mu(G)$.
+\end{proof}
+
+\newpage
+\head{2. Checking the counts by hand}
+Only five vertices at a time are needed. Give a forest of order $k$ weight $z^k$.
+For any sum $P$ of weights, keep the pair $[P]=(P(1),P'(1))$. Products use
+$(p,p')(q,q')=(pq,p'q+pq')$.
+
+\topic{One copy}
+In $H=K_m-ab$, call $a,b$ the terminals and let $c$ be an ordinary vertex.
+Write $T$ for the weight of all subtrees of $H$. A string such as $ac$ denotes
+the weight of trees containing the indicated vertices. A bar separates components,
+so $ac\mid b$ counts forests of exactly two trees, one containing $a,c$ and the
+other containing $b$. Unlisted vertices are optional. Put $L=a$, $C=ab$ and $D=a\mid b$.
+Thus $C$ requires both terminals in one tree. The case $m=4$ is for Section~3.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}c|rrrrrr@{}}
+\toprule
+$m$ & $[T]$ & $[L]$ & $[C]$ & $[D]$ & $[c]$ & $[ac]$ \\
+\midrule
+4 & $(25,70)$ & $(16,52)$ & $(10,38)$ & $(13,46)$ & $(19,60)$ & $(13,46)$\\
+5 & $(169,694)$ & $(131,578)$ & $(102,480)$ & $(81,366)$ & $(144,624)$ & $(115,526)$\\
+\bottomrule
+\end{tabular}\\[5pt]
+\begin{tabular}{@{}c|rrrrr@{}}
+\toprule
+$m$ & $[abc]$ & $[a\mid c]$ & $[ac\mid b]$ & $[ab\mid c]$ & $[a\mid b\mid c]$\\
+\midrule
+4 & $(9,35)$ & $(9,31)$ & $(5,19)$ & $(1,4)$ & $(4,15)$\\
+5 & $(92,442)$ & $(59,264)$ & $(34,160)$ & $(12,58)$ & $(22,102)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To obtain an entry, assign each optional vertex to one of the displayed components
+or omit it. A singleton has one tree. On a given set of $k\ge2$ vertices there are
+$k^{k-2}$ trees by Cayley's formula, with a factor $1-2/k$ if the set contains
+both terminals. Indeed, any given edge occurs in a fraction $(k-1)/\binom{k}{2}=2/k$
+of the labelled trees. For $T$ sum the same counts over all nonempty sets.
+
+\topic{The original graph and an internal edge}
+Let $A$ count the subtrees of $G$. According as they use zero, one, two or three of
+the joining edges, we get
+\[
+ A=3(T+L^2+L^2C+DC^2).
+\]
+In the last term exactly one copy must separate its terminals. If $a_0b_0$ is
+added and used, cutting it inside its copy gives a forest counted by $D$.
+The other two copies cannot connect $a_0$ to $b_0$. This gives
+$D(1+2L+2LC+L^2+2DC)$ for the new subtrees.
+
+\topic{An edge between copies}
+For $e$ between copies 0 and 1, combine them into one graph $X$ with the
+original link $b_0a_1$ and the new edge $e$. Use $a_0,b_1$ as its terminals.
+Define $T_X,C_X,D_X$ as above, now requiring $e$ throughout. Let $L_X^\Sigma$
+be the sum of the two rooted tree weights, so a tree using $e$ and containing both
+terminals counts twice. Using zero, one or two links to copy 2 gives the total
+\[
+ T_X+L_X^\Sigma L+C_XD+D_XC.
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$e$ & $[T_X]$ & $[L_X^\Sigma]$ & $[C_X]$ & $[D_X]$ \\
+\midrule
+$a_0a_1$ & $(27772,246200)$&$(49396,444248)$&$(21624,198048)$&$(17172,154056)$\\
+$a_0b_1$ & $(33685,303860)$&$(67370,607720)$&$(33685,303860)$&$(0,0)$\\
+$a_0c_1$ & $(34197,304920)$&$(61406,554086)$&$(27209,249166)$&$(13699,124144)$\\
+$b_0c_1$ & $(26593,233662)$&$(41797,378538)$&$(16422,153168)$&$(21303,195402)$\\
+$c_0c_1$ & $(34306,302500)$&$(54556,494272)$&$(21689,201756)$&$(21562,198332)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each entry take $e$ alone or both links in $X$. In each copy partition the
+distinct link ends and any required terminals into local components. Multiply the weights from the first two tables, retaining exactly the partitions for which the links
+give the requested forest. For instance, for $b_0c_1$ we get
+$T_X=L\big(c+(a\mid c)\big)$ since using both links forces $a_1,c_1$ apart.
+For the same edge, $C_X=C\big(ac+(ac\mid b)+(ab\mid c)\big)$, by also requiring the two
+outer terminals. Here we used the symmetry of $a,b$ in the second copy.
+
+\newpage
+\head{3. Two infinite families}
+Let $G_{m,r}$ consist of $r$ copies of $K_m-a_i b_i$, with the joining edges
+$b_i a_{i+1}$ taken cyclically. The graph is $(m-1)$-regular and has a Hamilton
+cycle obtained by traversing each copy from $a_i$ to $b_i$. For $m=4$ it is also
+planar, since each diamond can be drawn with both terminals on its outer face.
+
+\topic{Theorem 2}
+\emph{Every missing edge of $G_{m,r}$ strictly decreases the mean subtree
+order upon addition whenever $m=4$ and $r\ge5$, or $m=5$ and $r\ge3$.}
+
+\begin{proof}
+Our aim is to reduce the comparison for arbitrary $r$ to the same small forests
+as before. We first remove the factor $C$ contributed by each copy traversed
+from one terminal to the other.
+
+\topic{The reference mean}
+Write $A_r$ for the subtree polynomial of $G_{m,r}$. The joining edges used
+by a subtree form an empty set, a nonempty proper run or the entire cycle. A run
+with $j$ intermediate copies contributes $L^2 C^j$ for each starting position.
+With all links used, one copy must split. Consequently
+\[
+ \frac{A_r}{r}=T+L^2\sum_{j=0}^{r-2}C^j+DC^{r-1},
+ \qquad \frac{A_r}{rC^r}=V+C^{1-r}J,
+\]
+where
+\[
+ U=\frac L{C-1},\qquad V=\frac{D+LU}{C},\qquad J=\frac{T-LU}{C}.
+\]
+Set $\lambda=V'(1)/V(1)$. Direct substitution gives
+\[
+\begin{array}{c|cc}
+ m &[J]&\lambda\\ \hline
+ 4&(-31/90,\ 7411/4050)&-18913/16785\\
+ 5&(-46/5151,\ 556453/8844267)&-10655443/21756107.
+\end{array}
+\]
+Here $J(1)<0$ and $J'(1)-\lambda J(1)>0$. Since $C'(1)>0$, the logarithmic
+derivative of $A_r/C^r$ at 1 exceeds $\lambda$. Let $B$ count the trees using a given
+new edge, again dividing by $C^r$. The division subtracts the same $rC'(1)/C(1)$
+from both means. Hence it suffices to show
+\begin{equation}\label{score}
+ \D(B):=\lambda B(1)-B'(1)>0.
+\end{equation}
+
+\topic{An arc of the ring}
+Between two marked copies, consider an arc with $s$ intermediate copies.
+Count only the intermediate vertices and divide its weights by $C^s$.
+If the arc connects its ends, it has weight 1. Otherwise only two disjoint
+trees attached to its ends can occur, either of them possibly empty. Index the rows
+and columns by whether the first and last joining edges are used, with 1 for use.
+The matrix of these four weights is
+\begin{equation}\label{arc}
+ Q_s=\begin{pmatrix}q&U(1-q)\\ U(1-q)&sV-U^2(1-q)\end{pmatrix},
+ \qquad q=C^{-s}.
+\end{equation}
+Indeed, before division, one nonempty end contributes $L\sum_{j=0}^{s-1} C^j$.
+Two nonempty ends either meet in a split copy or occupy disjoint runs, giving
+\[
+ sDC^{s-1}+L^2\sum_{j=0}^{s-2}(j+1)C^j.
+\]
+In the sum, $j$ traversed copies can be divided between the runs in $j+1$ ways.
+For $s=0$ the two possibilities are simply to use or omit the single joining edge.
+
+\topic{An internal nonedge}
+If the new edge is $a_i b_i$, the arc around the rest of the ring cannot connect
+its ends. Cutting the new edge within its copy gives precisely
+\begin{equation}\label{internal}
+ B=\frac DC \sum_{i,j=0}^1 Q_{r-1}(i,j).
+\end{equation}
+
+\newpage
+\topic{A nonedge between copies}
+Let $xy$ join two distinct marked copies. Label their terminals locally by 0 and 1
+so that one arc joins the two 0's and the other joins the two 1's.
+Let $s,t$ denote their respective numbers of intermediate copies, with $s+t=r-2$.
+Each endpoint has type 0 or 1 if it is that terminal and type 2 otherwise.
+
+Write $w_s$ for the column of weights of the states $00,01,10,11,*$. The first
+four entries come from $Q_s$ in row order. The connecting state $*$ has weight 1. For states $i,j$ of the two arcs, let
+$M_{xy}(i,j)$ be the weight in the two marked copies, found by the following rule.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\topsep}{3pt}
+\item Require $x,y$ and the terminals indicated by the two states. The first
+bit refers to the copy containing $x$, the second to the copy containing $y$.
+A state $*$ requires both ends. Count any repeated vertex only once.
+\item In each marked copy partition the required vertices into components.
+Give each partition the weight from Section~2. Every component must contain a
+required vertex, since it must connect to the rest of the tree.
+\item Contract each component to a vertex. Keep the product of the two partition
+weights exactly when $xy$ and one link per connecting arc give a tree on the
+contracted vertices. Parallel links form a cycle. Sum all kept products.
+\end{enumerate}
+This construction is reversible. Broken arcs only attach trees, so they require
+no edge in the contraction. We obtain the bilinear formula
+\begin{equation}\label{two}
+ B=C^{-2}\, w_s^{\mathsf T} M_{xy} w_t .
+\end{equation}
+For instance, if both arcs connect, the two marked copies must have four local
+components in total. If both have two components, they must isolate different
+links among the three to avoid a parallel pair.
+
+\topic{A finite sign check}
+We explain how to verify~\eqref{score} for unbounded lengths. Work with
+value--derivative pairs throughout. Put $c_*=C(1)$ and define $W(s,q)$ by the
+formula for $w_s$, replacing the pair for $C^{-s}$ by
+\[
+ \left(q,-s q\,C'(1)/c_*\right).
+\]
+This is affine in $s$ and in $q$ separately. For any integer $k\ge1$ form four vectors
+\begin{equation}\label{test}
+ \mathcal W_k=\big\{ W(k,q),\ W(k+1,q)-W(k,q)\ :\ q\in\{0,c_*^{-k}\}\big\}.
+\end{equation}
+Every $[w_s]$ with $s\ge k$ is a nonnegative linear combination of these four
+vectors. Indeed, for fixed $q$ add $s-k$ times the difference in~\eqref{test} to
+$W(k,q)$, then interpolate between $q=0$ and $q=c_*^{-k}$ at $q=c_*^{-s}$.
+
+Let $h=5$ for $m=4$ and $h=3$ for $m=5$. The table gives strict lower bounds
+on $\D(B)$ for the indicated test vectors, rounded down to hundredths.
+For an internal nonedge use the first four coordinates in~\eqref{internal}.
+For adjacent copies take $s=0$ in~\eqref{two} and omit the existing edge of
+type $00$. In the last row for each $m$ test all $4\cdot4$ pairs independently.
+\begin{center}
+\small\setlength{\tabcolsep}{6.5pt}
+\begin{tabular}{@{}clcrrrrrr@{}}
+\toprule
+$m$ & Test vectors & Internal & $00$ & $01$ & $02$ & $11$ & $12$ & $22$\\
+\midrule
+4 & $\mathcal W_{h-1}$ & 1.40 \\
+4 & $[w_0],\mathcal W_{h-2}$ & & --- & 5.05 & 0.22 & 14.48 & 7.75 & 3.11\\
+4 & $\mathcal W_1,\mathcal W_1$ & & 6.64 & 14.25 & 9.08 & 6.64 & 9.08 & 7.18\\
+\midrule
+5 & $\mathcal W_{h-1}$ & 0.30 \\
+5 & $[w_0],\mathcal W_{h-2}$ & & --- & 1.29 & 0.15 & 1.97 & 1.32 & 0.31\\
+5 & $\mathcal W_1,\mathcal W_1$ & & 2.31 & 2.96 & 2.13 & 2.31 & 2.13 & 1.44\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in the adjacent case $02$ with $m=5$, the minimum over the four
+vectors in $\mathcal W_1$ equals $180422847082259/1154500915131414$ before rounding.
+Exchanging the marked copies preserves the test sets, so unordered types suffice.
+By linearity in each vector, the strict inequalities hold for all the required lengths.
+\end{proof}
+
+\end{document}

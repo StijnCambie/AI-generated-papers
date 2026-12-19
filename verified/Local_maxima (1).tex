@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=21mm,bottom=22mm,footskip=11mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153D50}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Strict local maxima of the mean subtree order}]{hyperref}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip\noindent\ignorespaces}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\m}{\mathfrak m}
+\setlength{\parindent}{1.2em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Strict local maxima of the mean subtree order}
+\end{center}
+\noindent
+For a graph $G$, let $\mu(G)$ be the mean order of a uniformly chosen nonempty tree subgraph,
+including singletons. Write $G\triangle e$ for toggling a pair of distinct vertices and set
+\[
+  \delta_\mu(G)=\min_{e\in\binom{V(G)}{2}}\bigl(\mu(G)-\mu(G\triangle e)\bigr).
+\]
+Cameron and Mol asked whether some edge addition always increases $\mu$ in a connected
+noncomplete graph.\footnote{B. Cameron and L. Mol, \emph{On the mean subtree order of graphs under edge addition},
+\href{https://arxiv.org/abs/1911.05794}{Conjecture 1.2}. See also S. Cambie, J. Jooken and S. Wagner,
+\emph{On the extrema of the mean subtree order of graphs},
+\href{https://arxiv.org/abs/2508.20593}{Conjecture 1.6(ii)}. The latter paper gives the complete graph comparison used below.}
+We show that every single-edge change can decrease $\mu$ by an amount bounded away from zero, even in cubic planar graphs.
+
+\topic{Theorem}
+\emph{Take $r$ disjoint copies of $K_m-a_i b_i$ and add the links $b_i a_{i+1}$ cyclically.
+The resulting graph $G_{m,r}$ satisfies $\delta_\mu(G_{m,r})>1/250$ for $m=4$, $r\ge5$
+and for $m=5$, $r\ge3$. With $n=mr$ we have}
+\[
+\begin{array}{c|cc}
+  m&\mu(G_{m,r})&\displaystyle\lim_{r\to\infty}\delta_\mu(G_{m,r})\\ \hline
+  4&19n/20+O(1)&1/20\\
+  5&16n/17+O(1)&13/476
+\end{array}
+\]
+\emph{In both families, for all sufficiently large $r$ the best single change is to delete an
+edge within a copy incident with one of its terminals $a_i,b_i$.}
+
+\smallskip
+Traversing each copy from $a_i$ to $b_i$ gives a Hamilton cycle. Each vertex has degree $m-1$. For $m=4$ the graph is cubic and planar, since
+each diamond has a drawing with both terminals on its outer face. As $\mu(K_n)=n-1/e+o(1)$,
+these strict local maxima lie $n/20+O(1)$ and $n/17+O(1)$ below the global maximum, respectively.
+
+\head{1. Counting subtrees on the ring}
+In one copy give each forest of order $k$ weight $z^k$. Let $T,L,C$ count respectively all
+trees, trees containing $a$, and trees containing both terminals. Let $D$ count forests of two
+trees separating $a$ and $b$, one in each tree. Vertices outside the forest are allowed.
+Write $[P]=(P(1),P'(1))$ and $\m(P)=P'(1)/P(1)$.
+\[
+\begin{array}{c|rrrr}
+m &[T]&[L]&[C]&[D]\\ \hline
+4 &(25,70)&(16,52)&(10,38)&(13,46)\\
+5 &(169,694)&(131,578)&(102,480)&(81,366)
+\end{array}
+\]
+These counts follow by enumerating the forests in one copy. The links of a subtree form
+a run, unless all links are used, when exactly one copy must separate its terminals.
+With $y$ marking links, the subtree polynomial $A_r$ therefore satisfies
+\[
+  A_r(z,y)/r=T+\sum_{k=1}^{r-1}y^k L^2 C^{k-1}+y^r DC^{r-1}.
+\]
+Put $U=L/(C-1)$, $V=(D+LU)/C$, $J=(T-LU)/C$. Summing gives
+\[
+ A_r(z,1)/(r C^r)=V+C^{1-r}J,\qquad
+ \mu(G_{m,r})=r\m(C)+\lambda+o(1),\qquad \lambda=\m(V).
+\]
+This gives the stated means. Also $J(1)<0$ and $J'(1)-\lambda J(1)>0$ in both cases,
+so the mean strictly exceeds $r\m(C)+\lambda$ even for finite $r$.
+
+\smallskip
+The coefficient $19/20$ has a simple interpretation. Apart from a bounded expected
+number of copies, a uniform subtree traverses each diamond from one terminal to the other.
+Indeed the weights of runs decay geometrically with the number of omitted copies.
+Of the ten trees through both terminals, two have order three and eight have order four.
+Thus a traversed diamond contributes $19/5$ vertices on average.
+
+\newpage
+\head{2. Why every deletion decreases the mean}
+Let $X$ be the order of a uniform subtree. If $Y$ counts its edges in a transitive
+edge class of size $d$, then for each edge $e$ in the class,
+\[
+ \mu(G)-\mu(G-e)=\frac{\Cov(X,Y)}{d-\E Y}.
+ \tag{1}
+\]
+Indeed, conditioning on the absence of $e$ gives the uniform law on subtrees of $G-e$.
+Sum the covariance with the indicator of each edge in the class and use symmetry.
+
+\topic{Links}
+Write $K$ for the number of links. From the terms of $A_r$, the conditional mean of $X$
+given $K=k$ increases at each step by more than $1/3$. The three possible increments are
+\[
+  2\m(L)-\m(T),\qquad \m(C),\qquad \m(D)+\m(C)-2\m(L).
+\]
+Thus $\Cov(X,K)\ge \Var(K)/3$ by the covariance inequality for increasing functions
+of one variable. For $H=r-K$, Cauchy--Schwarz gives
+$\Var(H)\ge\Prb(H=0)\E[H^2]\ge\Prb(H=0)\E H$. Since
+$\Prb(K=r)>D(1)/(C(1)V(1))>3/10$, (1) gives a loss greater than $1/10$.
+
+\topic{Edges inside a copy}
+Rotations, reflections and permutations of the ordinary vertices give two transitive classes of internal edges. Write $Y$ for the number of edges incident with a terminal
+within copies, and $Z$ for the number joining two ordinary vertices. Group the last two
+terms of $A_r(z,1)/r$ by putting $Q=L^2+DC$. The resulting groups, in order, are
+\[
+ T,\quad L^2,\quad L^2 C,\quad\ldots,\quad L^2 C^{r-3},\quad QC^{r-2}.
+ \tag{2}
+\]
+For $r=3$ the middle list consists of $L^2$ alone. The following table gives
+$\sum(1,X)$, $\sum(Y,XY)$ and $\sum(Z,XZ)$ over the objects in each local family.
+For $Q$, add the counts of the disjoint alternatives, using independent copies in each product.
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$m$ & Family & $\sum(1,X)$ & $\sum(Y,XY)$ & $\sum(Z,XZ)$\\ \midrule
+4 & $T$ & $(25,70)$ & $(36,124)$ & $(9,30)$\\
+  & $L$ & $(16,52)$ & $(30,108)$ & $(6,22)$\\
+  & $C$ & $(10,38)$ & $(24,92)$ & $(4,16)$\\
+  & $Q$ & $(386,2618)$ & $(1432,10084)$ & $(284,2032)$\\ \midrule
+5 & $T$ & $(169,694)$ & $(354,1584)$ & $(171,750)$\\
+  & $L$ & $(131,578)$ & $(315,1446)$ & $(132,612)$\\
+  & $C$ & $(102,480)$ & $(276,1308)$ & $(102,498)$\\
+  & $Q$ & $(25423,227648)$ & $(118350,1075740)$ & $(50190,460662)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $\nu_F=\E_F(X,Y,Z)$. The table gives $\nu_T<2\nu_L$ and
+$2\nu_L<\nu_Q+\nu_C$ coordinatewise. Hence all three conditional means increase
+along (2). In each row both covariances with $X$ are at least $2/25$ per copy
+(count $Q$ twice). They add over independent factors. The last group has probability
+greater than $Q(1)/(C(1)^2 V(1))>9/10$. By total covariance, each of $\Cov(X,Y)$
+and $\Cov(X,Z)$ is at least $(9/10)(2/25)r$. Since $d\le6r$, the loss exceeds $1/100$.
+
+\smallskip
+To compute the limits, mark either edge class throughout by an extra variable $u$.
+The identity for $A_r/(rC^r)$ still holds. Its logarithm and first and mixed derivatives
+at $(z,u)=(1,1)$ are bounded as $r$ grows, since $C(1,1)>1$ and $V(1,1)>0$.
+The first $u$-derivative of $\log A_r$ gives $\E W$ and its mixed $z,u$-derivative gives
+$\Cov(X,W)$ at $(1,1)$. Both therefore equal $r$ times their counterparts for $C$, up to $O(1)$.
+Thus for $W=Y,Z$ the loss tends to $\Cov_C(X,W)/(d/r-\E_C W)$ by (1).
+The table gives respectively $1/20,2/15$ for $m=4$ and $13/476,3/34$ for $m=5$.
+
+\newpage
+\head{3. A uniform bound for additions}
+We reduce all possible lengths of the two arcs cut out by a new edge to four test vectors per arc.
+Let $B$ be the polynomial of trees using the new edge, divided by $C^r$. By the weighted
+average formula and Section~1, a sufficient condition for a loss greater than $\epsilon>0$ is
+\[
+ \lambda B(1)-B'(1)>\epsilon\bigl(r V(1)+B(1)\bigr).
+ \tag{3}
+\]
+Indeed the actual numerator uses $\mu(G)-r\m(C)>\lambda$ in place of $\lambda$,
+and the actual denominator uses $A_r(1,1)/C(1)^r<rV(1)$ in place of $rV(1)$.
+
+\topic{Arcs}
+On an arc of $s$ intermediate copies divide the weight by $C^s$, counting only
+intermediate vertices. The states are $00,01,10,11$ for a broken arc, the bits
+indicating use of the first and last links, and $*$ for a connecting arc. Their weights are
+\[
+ w_s=\bigl(q,\, U(1-q),\,U(1-q),\,sV-U^2(1-q),\,1\bigr)^{\mathsf T},
+ \qquad q=C^{-s}.
+\]
+In fact, a broken arc consists of two disjoint runs from its ends, either possibly empty.
+Before division the $11$ term is $sDC^{s-1}+L^2\sum_{j=0}^{s-2}(j+1)C^j$,
+according as the runs meet in a split copy or occupy distinct copies.
+For $s=0$ the single link is absent or present.
+
+For the internal nonedge $ab$, cutting it gives $B=(D/C)\sum_{i\ne *}w_{r-1}(i)$.
+Otherwise let the new edge $xy$ join two copies, with arcs of lengths $s,t$ in intermediate
+copies, where $s+t=r-2$. In each marked copy label the terminal on the first arc $0$,
+the other $1$, and an ordinary vertex $2$. Then
+\[
+ B=C^{-2}w_s^{\mathsf T} M_{xy}w_t .
+\]
+To obtain $M_{xy}(i,j)$, require $x,y$ and the terminals used by states $i,j$,
+with $*$ using both ends. In each marked copy enumerate forests in which every component
+meets the required set and every required vertex occurs. Contract the components and
+retain the product of their weights precisely when $xy$ and one link for each $*$ form
+a tree on the contracted vertices. Parallel links form a cycle. Broken arcs only attach
+trees, so this counts each possibility once.
+
+\topic{Finite verification}
+Use value--derivative pairs. In $[w_s]$ replace $[q]$ by
+$(q,-s q\m(C))$ and append coordinates $(s,1)$ to obtain $W(s,q)$. For $s\ge k\ge1$
+it suffices to test
+\[
+ W(k,q),\quad W(k+1,q)-W(k,q), \qquad q\in\{0,C(1)^{-k}\}.
+\]
+Indeed $W$ is separately affine. Extrapolate in $s$ by adding $s-k$ times the difference,
+then interpolate in $q$ at $C(1)^{-s}$. This gives a nonnegative combination, since $s-k\ge0$ and $0\le C(1)^{-s}\le C(1)^{-k}$.
+For appended coordinates $(a,b)$ use $r=a+b$ in (3) for the internal edge.
+With a second pair $(c,d)$ use $r=ad+bc+2bd$. This makes (3) linear or bilinear, and recovers $s+1$ or $s+t+2$ on the actual vectors.
+
+The entries below are the minima of $10^4(\lambda B(1)-B'(1))/(rV(1)+B(1))$
+on these tests, rounded down. All test denominators are positive.
+For $r\ge h$ take $k=h-1$ internally, $W(0,1)$ and $k=h-2$ for adjacent copies
+(exclude $xy=00$), and $k=1$ on both arcs otherwise. Test all endpoint types.
+\[
+\begin{array}{cc|rrr}
+m&h&\text{Internal}&\text{Adjacent}&\text{Nonadjacent}\\\hline
+4&5&396&43&1131\\
+4&10&966&609&1131\\
+5&3&253&98&737\\
+5&6&555&327&737
+\end{array}
+\]
+Hence every addition costs more than $1/250$. Eventually all additions cost more than
+$0.06$ for $m=4$ and $0.03$ for $m=5$. Together with Section~2 this proves the theorem.
+\hfill$\square$
+
+\smallskip
+\noindent\textit{Verification.} The accompanying \texttt{Local\_maxima\_check.py} reproduces the tables
+using rational arithmetic and enumerates forests only within one copy at a time.
+\end{document}
