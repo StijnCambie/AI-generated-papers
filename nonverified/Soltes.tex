@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{ink}{HTML}{15364B}
+\definecolor{sea}{HTML}{006961}
+\definecolor{rust}{HTML}{A33C17}
+\definecolor{fog}{HTML}{EEF5F4}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={When every vertex deletion increases the Wiener index},
+ pdfsubject={Cubic negative-Soltes graphs and the two longest gaps},
+ pdfauthor={AI-generated research note}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus .6pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{Cubic negative-\v{S}olt\'es graphs}
+\fancyhead[L]{\small\itshape\color{ink}\running}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{sea!50}\hrule width\headwidth height\headrulewidth\vskip-\headrulewidth}}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\color{ink}\thepage}}
+\newcommand{\sol}{\v{S}olt\'es}
+\newcommand{\lead}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\hd}[2]{\par\phantomsection\pdfbookmark[1]{#1. #2}{hd#1}{\color{ink}\Large\bfseries #1\quad #2\par}\medskip}
+\newcommand{\sid}[1]{\par\medskip{\large\color{ink}\bfseries #1\par}\smallskip}
+\newcommand{\statement}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\g}{\mathcal G}
+\newcommand{\y}{\mathcal Y}
+\newcommand{\app}[1]{\hyperlink{hd#1.1}{Appendix~#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+\fontsize{11}{13.55}\selectfont
+\thispagestyle{first}
+\pdfbookmark[1]{When every vertex deletion increases the Wiener index}{title}
+{\centering\color{ink}\fontsize{21}{24}\selectfont\bfseries
+When every vertex deletion\\[2pt] increases the Wiener index\par}
+\medskip
+{\centering\small\itshape AI-generated research note\quad $\cdot$\quad December 2026\par}
+\bigskip
+\begin{quote}\small
+\textbf{Abstract.}
+Deleting a vertex removes all distances from it. Can the detours between the remaining vertices more than compensate, whichever vertex is deleted? We answer a question of Cambie by constructing cubic bipartite Cayley graphs in which the increase is of order $N\log N$ at every vertex. There are superpolynomially many examples of the same order with the same two Wiener indices. The proof reduces the sign to a strict inequality for ties between the two longest runs in a string of fair bits. Adding one perfect matching reverses the sign.
+\end{quote}
+
+\sid{1\quad A question about the sign}
+For a connected graph $G$, let $W(G)=\sum_{\{x,y\}\subseteq V(G)}d_G(x,y)$ be its Wiener index. For a vertex $v$ whose deletion leaves a connected graph, put
+\[
+  \Delta_G(v)=W(G)-W(G-v).
+\]
+When the difference is independent of $v$, we write $\Delta(G)$. The cycle $C_{11}$ has $\Delta_G(v)=0$ for every $v$. \sol{} \cite{S} asked whether there is another such graph. One relaxation keeps equality at many vertices, as in Dobrynin's $4$-regular example with fraction $4/5$ \cite{D}. Here we keep the requirement at \emph{every} vertex and ask about the sign.
+
+Following Cambie \cite{C}, a graph is negative-\sol{} if the difference is constant and nonpositive. Large cycles qualify. Are there infinitely many examples other than cycles \cite[Question~13 and introduction]{C}? Among cubic vertex-transitive graphs of order at most $1280$, the examples reported in \cite{C} are all arc-graphs and hence contain triangles. The following examples are bipartite.
+
+\statement{\textbf{Theorem 1.} For infinitely many $N$ there are at least $N^{c\log\log N}$ pairwise nonisomorphic cubic bipartite Cayley graphs $G$ of order $N$, for an absolute $c>0$, with the same two integers
+\[
+                W(G)=w_N,\qquad W(G-v)=w_N+q_N \quad(v\in V(G)),
+               \qquad q_N=\Theta(N\log N).
+\]
+For each $G$ there is a perfect matching of nonedges whose addition gives a quartic Cayley graph $Y$ with $\Delta_Y(v)=\Theta(N\log N)$ at every vertex.}
+
+The integers $q_N$ grow with $N$. The question of attaining a prescribed difference, in particular zero, remains. The construction already gives a simple infinite family without the counting argument. The table gives exact differences for the binary graphs defined in Section 2.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $9$ & $10$ & $11$ & $12$ & $13$\\
+\midrule
+$N=2n\,2^n$ & $9\,216$ & $20\,480$ & $45\,056$ & $98\,304$ & $212\,992$\\
+$\Delta(G_n)$ & $808$ & $-13\,608$ & $-66\,062$ & $-221\,876$ & $-653\,180$\\
+$\Delta(Y_n)$ & $21\,382$ & $42\,180$ & $83\,839$ & $156\,708$ & $305\,052$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip
+{\small\itshape Sections 2--3 give the construction and the sign argument. Sections 4--5 give multiplicity. The appendices supply the proofs of the estimates and two further consequences. No theorem in this paper depends on computations.}
+\newpage
+\hd{2}{A long route and a short detour}
+For $n\ge3$ use the vertex set $\Z_{2n}\times\F^n$. Think of a vertex as a position on a cycle carrying an $n$-bit word. Join equal words at consecutive positions. When crossing the position edge $2i,2i+1$ one may also flip bit $i$. Call this edge a \emph{switch} and the intervening edges \emph{fixed}. This defines $G_n$. Each switch consists of disjoint squares, one for each setting of the other bits. Adding both diagonals in each square gives $Y_n$ and adds exactly one edge per vertex.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \a/\b in {0/0,8.15/1}{
+\begin{scope}[xshift=\a cm]
+\foreach \yy/\v in {0/{u+e_i},1.06/u}{
+ \node[left] at (-.58,\yy) {$\v$};
+ \node[right] at (2.68,\yy) {$\v$};
+ \draw[gray] (-.54,\yy)--(0,\yy) (2.1,\yy)--(2.64,\yy);
+}
+\draw[ink,thick] (0,0)--(2.1,0) (0,1.06)--(2.1,1.06) (0,0)--(2.1,1.06) (0,1.06)--(2.1,0);
+\ifnum\b=1\draw[rust,very thick] (0,0)--(0,1.06) (2.1,0)--(2.1,1.06);\fi
+\foreach \x in {0,2.1}\foreach \yy in {0,1.06}\fill[ink] (\x,\yy) circle(2pt);
+\ifnum\b=1\node[below,text=rust] at (1.05,-.10) {$Y_n$ adds the two diagonals};
+\else\node[below] at (1.05,-.10) {a switch square of $G_n$};\fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+One circuit suffices to set every bit. Rotations by two positions and reflection $j\mapsto1-j$ permute the switches and act regularly on positions. Relabelling the bits accordingly and allowing all word translations gives a regular action on vertices, so both graphs are Cayley. Position parity bipartitions $G_n$.
+
+\lead{Reverse the averaging.} In a vertex-transitive graph of order $N$ fix $x$ and take $y$ uniform, allowing $y=x$. Set
+\[
+ D=d(x,y),\qquad S=\sum_{z\notin\{x,y\}}\big(d_{G-z}(x,y)-D\big).
+ \qquad\boxed{\displaystyle\frac{\Delta(G)}{N}=\E D-\tfrac12\E S.}\tag{1}
+\]
+Indeed the lost transmission is $\Tr(x)=N\E D$. Summing the detours over all sources, targets and deleted vertices counts each surviving pair twice. Transitivity makes each source total equal, and likewise each deletion total. Such a graph has no cut vertex since any leaf of a spanning tree can be deleted.
+
+\lead{Which part of the cycle can we omit?} Start with word zero. Write $a=2n-b$ and $b$ for the long and short arc lengths to the target position. Mark switches whose target bit is one. On the short arc the marks leave gaps of unmarked edges, including any end gaps. Write $g\ge h$ for the two largest lengths, with ties counted. Typically the longest gaps have size $O(\log n)$. The edges used oddly form one arc. Apart from one gap the other arc must be covered twice, so it pays to double the shorter one. A typical shortest route traverses the \emph{long} arc once and visits the short arc from its two ends, omitting a gap of length $g$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\draw[gray,dashed,rounded corners=3pt] (0,.05)--(0,.69)--(13,.69)--(13,.05);
+\node[fill=white,inner sep=2pt] at (6.5,.69){omitted gap $g$};
+\foreach \p/\q in {0/3,10/13}{
+\draw[ink,thick,->] (\p,.065)--(\q,.065);
+\draw[ink,thick,<-] (\p,-.065)--(\q,-.065);}
+\draw[sea,very thick,->] (3,0)--(10,0);
+\foreach \p in {0,3,10,13}\fill[ink] (\p,0) circle(1.7pt);
+\node[above] at (3,.04) {$x$};\node[above] at (10,.04) {$y$};
+\node[below] at (1.5,-.06) {twice};\node[below,text=sea] at (6.5,-.02) {long arc $a$, once};\node[below] at (11.5,-.06) {twice};
+\end{tikzpicture}
+\end{center}
+\lead{Two ways around a deleted vertex.} Omitting the runner-up instead costs $2(g-h)$. A mark between the gaps is then changed in the other excursion, so the two words differ along the entire long arc. Alternatively one can go round a single fixed edge locally. This costs six extra steps in $G_n$ and four in $Y_n$. A local bypass crosses the fixed edge three times. The two turns, one on either side, cost two steps each in a square and one each in a clique. At all but a bounded number of positions on the long arc the cheaper alternative is optimal, as proved in \app{A}.
+
+Thus, for a typical pair, writing $L=6$ in $G_n$ and $L=4$ in $Y_n$,
+\[
+ D=a+2(b-g)+O(1),\qquad S=a\min\{L,2(g-h)\}+O(1). \tag{2}
+\]
+Here and below, typical means with probability $1-o(1)$ as $n\to\infty$.
+\newpage
+\hd{3}{How often is the longest run unique?}
+Fix the target position. The marks on the short arc are independent fair bits. An interior run of $u$ zeros between successive ones gives a gap of $2u+1$ edges, because switches alternate with fixed edges. An end run gives at most that many. The two longest runs are typically interior. The sign of (1) is decided by how often they tie.
+
+\lead{A geometric identity.} Let $U_1,\ldots,U_m$ be independent with $\Prb(U_i\ge j)=2^{-j}$ for integers $j\ge0$. For $m\ge2$ write $Q$ for the multiplicity of the maximum, $p_m=\Prb(Q=1)$, and $R$ for the largest value minus the second largest. For $j\ge1$,
+\[
+ \Prb(R\ge j)=2^{-j}\E Q,\qquad
+ \Prb(R\ge2)=\tfrac12 p_m. \tag{3}
+\]
+Condition on all values except $U_i$. Beating their maximum by at least $j$ is $2^{-j}$ times as likely as matching or beating it. Sum over the possible winners.
+
+\statement{\textbf{The strict inequality.} There is an absolute $\gamma>0$ such that, for all large $m$,
+\[
+             \frac23+\gamma\le p_m\le\frac34.
+\]
+Indeed, $2p_m=\E Q\ge 2-p_m+\Prb(Q=3)$. For $k=\lfloor\log_2 m\rfloor$, the event that exactly three values equal $k$ and all the rest are smaller has probability
+\[
+       \binom m3 2^{-3(k+1)}(1-2^{-k})^{m-3}=\Omega(1).
+\]
+It is the possibility of a \emph{three-way tie} that pushes the lower bound past $2/3$.}
+
+For the upper bound, $p_2=2/3$. Condition on the number $B$ of positive values, which is binomial with parameters $m,1/2$. For $B=0,1,2$ the conditional probabilities of uniqueness are $0,1,2/3$. For $B\ge3$ they are $p_B$ by memorylessness. Induct, moving the term $B=m$ to the left. The correction to the bound $3/4$, multiplied by $2^m$, is
+$-3/4+m/4-\binom m2/12<0$.
+
+\sid{The two signs}
+The successive zero runs before ones in an infinite bit string have precisely the law above. For $b$ and $n-b$ both large on the scale of $n$, the two largest gaps have difference $2R$ up to an event of probability $o(1)$, for a sample of size $m\sim b/4$ (\app{B}). The mean cost in (2) is therefore
+\[
+ \begin{array}{ll}
+ G_n: &4\Prb(R\ge1)+2\Prb(R\ge2)=5p_m,\\
+ Y_n: &4\Prb(R\ge1)=4p_m,
+ \end{array}
+ \qquad\text{up to }o(1).
+\]
+Since $\E b=n/2$, $\E a=3n/2$ and $g$ is typically $O(\log n)$, we have $2\E D=5n+o(n)$. To compensate for this loss the required cost per position on the long arc is $5n/(3n/2)=10/3$. The cubic cost exceeds it by at least $5\gamma-o(1)$, and the quartic cost is at most $3+o(1)$. The uniform estimates in \app{B} justify the averaging. This proves
+\[
+             \Delta(G_n)=-\Theta(nN),\qquad \Delta(Y_n)=\Theta(nN).
+\]
+The ratios to the transmission are close to $-0.082021$ and $0.134383$ for large $n$. Neither ratio converges. The very small oscillation is computed in \app{C}.
+
+\newpage
+\hd{4}{Many graphs from the same cycle}
+In the binary graph the flips commute. We now make the order matter for certain pairs of switches far apart. For a typical target only a small fraction of the gaps on the short arc will work. The gaps that survive still have the same competition between the two longest runs.
+
+\lead{The group.} Fix a small constant $\eta>0$. For large even $n$ put
+\[
+ t=\left\lfloor\tfrac14\log_2 n\right\rfloor,\qquad
+ d=\left\lceil(\tfrac12-\tfrac\eta4)n\right\rceil,\qquad Z=\F^t.
+\]
+Write $\rho(i,j)$ for cyclic distance in $\Z_n$. Choose a list $\mathbf c=(c_1,\ldots,c_{n/2})$ in $Z$ as follows, with $f_1,\ldots,f_t$ its standard basis.
+\[
+ \underbrace{0,\ldots,0}_{d-1},\
+ \underbrace{f_1,\ldots,f_t}_{t},\
+ \underbrace{*,\ldots,*}_{n/2-d+1-t}\ . \tag{4}
+\]
+Each star is an arbitrary element of $Z$. Use a central copy of $Z$ and involutions $s_0,\dots,s_{n-1}$ with $[s_i,s_j]=c_{\rho(i,j)}$ for $i\ne j$. Explicitly the product on $\F^n\times Z$ is
+\[
+ (u,z)(v,z')=\left(u+v,z+z'+\sum_{i>j}u_i v_j c_{\rho(i,j)}\right). \tag{5}
+\]
+Bilinearity gives associativity. The elements $s_i=(e_i,0)$ generate the group since their commutators contain a basis of $Z$. These relations suffice, as collecting the generators in increasing order gives at most $2^{n+t}$ forms.
+
+\lead{The graphs.} Replace words by group elements, and a flip at switch $i$ by right multiplication by $s_i$. Denote the cubic and completed graphs by $\g(\mathbf c)$ and $\y(\mathbf c)$. The dihedral permutations of the switches respect the relations. Together with left translations they act regularly on the $N=2n\,2^{n+t}$ vertices. The graphs are connected since a switch can be crossed and recrossed to apply its generator alone. The binary construction is the same rule with $Z=0$.
+
+\lead{Which gaps work?} Write $(u,z)$ for the target label, starting at the identity. Mark switches according to $u$. Orient the cycle along the long arc from start to finish. For each gap $I$ in the short arc cut the cycle there and multiply the marked generators in order along the resulting line. Call $I$ \emph{admissible} if the product is the target. For
+\[
+                       \eta n\le b\le(1-\eta)n \tag{6}
+\]
+a walk of competitive length cannot use two noncommuting switches out of order. Such a reversal would require at least $2d-1$ backward steps, but only $b+O(1)$ are available. Thus for a typical pair (2) holds with the two largest \emph{admissible} gaps (\app{A}).
+
+\statement{\textbf{The key independence.} Conditional on the short-arc bits, the admissibility tests for all gaps containing at least $t$ unmarked switches are independent, each succeeding with probability $2^{-t}$.}
+
+Moving the cut past a mark changes the product by its commutators with the marks on the long arc. The basis in (4) gives successive tests distinct pivot bits on that arc. The rank argument is in \app{B}. A run reaches length $t$ with probability $2^{-t}$. Once retained, its excess over $t$ is again geometric. There are still of order $n\,2^{-2t}\ge\sqrt n$ retained runs in (6). Thus the sign argument of Section 3 survives all choices of the stars. The omitted positions cost $O(\eta n)$ in (1), so a fixed sufficiently small $\eta$ works.
+\newpage
+\hd{5}{What counting can and cannot give}
+\lead{Recovering the list.} We show that distinct choices in (4) give nonisomorphic cubic graphs. A fixed edge belongs to no square. Indeed a square using a fixed edge would have to alternate fixed and switch edges and therefore move in one direction around all four steps. The switch squares, and hence the fixed edges, are intrinsic.
+
+Contract the fixed edges. Orient the remaining edges from the even to the odd class of the original bipartition. This gives the arcs
+\[
+                  (i,g)\longrightarrow(i+1,g),\ (i+1,gs_i). \tag{7}
+\]
+Reversing the choice of bipartition reverses all arcs. The layer indices are determined up to a common shift, since every arc advances by one and the graph is connected. Composing with a reflection and rotation in the target if necessary, we may assume that an isomorphism preserves all layers.
+
+Delete the arcs from layer $i$ to $i+1$ and ignore orientation. There are exactly two components, distinguished by bit $i$. Indeed the remaining layers form a path along which one can move without changing the label. Crossing a surviving switch and returning permits any $s_j$ with $j\ne i$. These generators give every other bit and all of $Z$, since each basis distance still occurs between two surviving indices.
+
+Thus each bit is preserved up to complementation. In (7) the first arc preserves that bit and the second changes it. The isomorphism must have the form $(i,g)\mapsto(i,F(g))$ with the \emph{same} $F$ in every layer, and $F(gs_i)=F(g)s'_i$. Iterating this identity along a word shows that every relation in the labelled generators is preserved in both directions. The commutators at distances $d,\ldots,d+t-1$ are a named basis, so the coordinates of every other commutator are recovered. This proves the claim.
+
+\lead{A common pair of indices.} We have constructed
+\[
+       2^{\,t(n/2-d+1-t)}=2^{\Theta(n\log n)}
+           =N^{\Theta(\log\log N)}
+\]
+graphs. Both Wiener indices are nonnegative integers below $N^3$. Pigeonholing the pair loses a factor of at most $N^6$. This proves Theorem 1.\hfill$\square$
+
+\sid{Exponential in which parameter?}
+Even with $t=1$, (4) gives $2^{\Theta(n)}$ nonisomorphic negative examples. With one central bit there are at most $2^{\lfloor n/2\rfloor}$ commutator lists altogether, hence only $O(\sqrt{N/n})$ in terms of the order. Under a heuristic assigning each list probability $O(1/N)$ of hitting a prescribed integer, the expected number of hits at level $n$ would be $O(2^{-n/2}/n)$. This is a summable scale. Independence would not be needed for this expectation, but the assumed point probabilities have no justification here.
+
+With $t$ growing, the number of graphs exceeds every fixed power of $N$. Yet (4) produces only large negative differences. Counting forces high multiplicity somewhere and gives no control over a prescribed integer. For comparison, the number of cubic Cayley graphs of order at most $N$ without a sign condition is $N^{\Theta(\log N)}$ \cite{PSV}.
+
+\lead{How close can one come to zero?} One can also change the sign while keeping the graph cubic, even by replacing just $1/(3n)$ of its edges. Varying the cycle length while keeping the word length $k$ fixed gives a transition near $1.0676k$ switches. Adjacent choices bracket zero with $|\Delta|=O(N)$ for each, a factor $O(1/\log N)$ of its transmission. \app{D} gives both arguments. A natural next question is whether a bounded difference is attainable at arbitrarily large orders in cubic vertex-transitive graphs.
+
+\newpage
+\renewcommand{\running}{Appendices\quad$\cdot$\quad The cost of a detour}
+\hd{A}{Distances and detours}
+This appendix proves (2) simultaneously for the binary graphs and their extensions. We use $t=0$ for the binary case and omit conditions on $d$ in that case. Put $\delta=0$ in the cubic graph and $\delta=1$ after completing the squares.
+
+\lead{Uniform bounds.} In either graph $D\le11n$. From the identity at position zero, one circuit sets the ordinary bits. Any remaining central correction has the form $[s_0,h]$ where $h$ is the product, in increasing order, of a subset of $s_d,\ldots,s_{d+t-1}$. Each of the four factors of the commutator can be executed in one circuit, reversing direction for $h^{-1}$. Reaching the final position needs at most $n$ more steps.
+
+Also $S\le9D$. Only internal vertices of a fixed geodesic can contribute. Two incident switch edges lie on a square. A fixed edge and either neighbouring switch edge lie on a $12$-cycle. Indeed, let $p,q$ be the generators at its two ends. They commute, so use four copies of the fixed edge in cyclic order with labels $w,wp,wpq,wq$. Join consecutive copies on the side of the changed generator by crossing its switch and returning. Either common switch neighbour can be used at each join. Thus a two-edge segment in the cubic graph admits a bypass of length at most ten. In the completed graph two clique edges shortcut directly. For a fixed edge followed by a diagonal, bypass the deleted vertex to a common switch neighbour and take one last edge to the intended endpoint.
+
+\sid{A.1\quad Cutting at the omitted gap}
+Suppose $0<b<n$. Let $g_A$ be the largest unmarked gap on the long arc $A$. Let $g\ge h$ be the two largest \emph{admissible} gaps on the short arc $B$. Suppose both can be chosen interior, and
+\[
+                 a-b-2g_A\ge8,\qquad b+3<2d-1 \quad(t>0\text{ for the second condition}). \tag{8}
+\]
+We claim that
+\[
+     D=a+2(b-g)-2\delta,\qquad
+     S=a\min\{6-2\delta,2(g-h)\}+O(1). \tag{9}
+\]
+The constants are absolute. For an interior gap, the route of Section 2 turns at a marked switch on either side. Start with the excursion from $x$, take $A$, then make the excursion from $y$. Apply each marked generator once when moving forward in the order obtained by cutting at that gap. This visits the marks in line order. At a turn, crossing the switch and returning can be replaced by its diagonal if $\delta=1$. This attains the claimed length for an admissible gap of size $g$.
+
+\lead{What can any competing walk omit?} In its projection expand each diagonal into a crossing of its switch and an immediate return. The edges traversed oddly form precisely one arc by parity. Edges missed by the expanded projection lie in a single unmarked gap of the other arc, since the used edges form a connected set containing every mark.
+
+An odd edge costs at least one step. A used even edge costs at least two, except that it might be used only by diagonals. At most two edges have this exception. Indeed a switch reached only by a diagonal lies on the boundary of the interval covered by ordinary movement, unless that movement already covers a spanning path, in which case at most one edge remains. The possible discount is thus at most $2\delta$.
+
+If the odd arc is $B$, the length is at least $b+2(a-g_A)-2\delta$, at least eight above the proposed distance. If the odd arc is $A$ and nothing is missed, the lower bound is $a+2b-2\delta$. It remains to analyse a walk omitting an edge of $B$.
+\newpage
+\hd{A.2}{Why three edges have to be repeated}
+Cut at an omitted edge in a gap $I$, using the orientation from $x$ to $y$ along $A$. A walk of length at most the proposed distance plus six has displacement $a$, and hence at most $b+3$ backward steps. Operations at noncommuting switches in reverse order would require at least $2d-1$ backward steps between them, even if performed at the nearer endpoints. This is impossible by (8).
+
+Consequently every prefix has the product given by its flip parities in line order. To see this, sort the operations stably by switch position. Each inverted pair commutes, and two occurrences of the same generator cancel. In particular $I$ is admissible. The walk costs at least $a+2(b-|I|)-2\delta$. This proves the distance formula, and gives a penalty of at least $2(g-h)$ if the walk misses an edge in a gap different from the chosen longest one.
+
+\lead{A fixed edge on the long arc.} Take a fixed edge $e$ flanked by two switches of $A$. On the chosen route its label $w$ is the ordered product of the marked generators to its left. This is independent of where the cut is made within the longest gap, since all its switches are unmarked. Delete either endpoint of this copy of $e$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \p/\name in {0/{$P$},3/{$U$},6/{$V$},9/{$Q$}}{
+ \fill[ink] (\p,0) circle(2pt);\node[above=1pt] at (\p,0){\name};}
+\draw[sea,very thick] (0,0)--(3,0) (6,0)--(9,0);
+\draw[very thick,rust] (3,0)--(6,0);
+\node[below] at (1.5,0) {switch $p$};
+\node[below,rust] at (4.5,0) {fixed $e$};
+\node[below] at (7.5,0) {switch $q$};
+\draw[->,ink,thick] (3,.70)--node[above]{$wp$}(6,.70);
+\draw[->,ink,thick] (6,1.22)--node[above]{$wpq$}(3,1.22);
+\draw[->,ink,thick] (3,1.74)--node[above]{$wq$}(6,1.74);
+\draw[sea,->] (6.1,.70) to[out=0,in=0] (6.1,1.22);
+\draw[sea,->] (2.9,1.22) to[out=180,in=180] (2.9,1.74);
+\node[right,sea] at (6.45,.96){flip $q$};
+\node[left,sea] at (2.55,1.48){flip $p$};
+\end{tikzpicture}
+\end{center}
+{\small\itshape The bypass, read from bottom to top. It crosses the fixed edge three times, always with a label different from $w$. Each turn costs two steps in the cubic graph and one after completion.}
+
+Suppose the competing walk also omits an edge in this longest gap. At its first crossing of $e$ the bits to the right are still zero. Some bit to the left must be wrong, for otherwise the prefix rule would give exactly $w$. To correct it the walk must return across $e$ and either cross the preceding switch or use its diagonal. At the last crossing the left bits are correct, so a right bit must already have changed. This requires an earlier visit to the following switch.
+
+Thus $e$ costs at least three. Each flanking switch costs at least three in the cubic graph, by odd parity, and at least two in the completed graph. These are extra costs on $A$, disjoint from the bound for $B$. The resulting penalty is at least $6-2\delta$. To attain this penalty, start at $P$ with the original word. Choose the output $wp$ instead of $w$ at the first switch. After the three crossings shown above, the input $wq$ at the last switch allows the original word at $Q$. Each indicated flip at a turn is made by crossing and returning, or by the diagonal. This replaces three steps by nine or seven.
+
+Using the second gap instead avoids the same deletion at cost $2(g-h)$, since a separating marked bit is different throughout $A$. Neither excursion of this alternative route enters the interior of $A$. If $g=h$, all these deletions therefore cost zero.
+
+\lead{Summing.} The flanked fixed edges cover $a+O(1)$ distinct internal positions. On an excursion, toggle the first switch on both visits. Its bit is constant between the two visits. Toggling changes every intervening word and preserves the final product, since all switches of $B$ commute. The two excursions are disjoint, and at most a bounded number of vertices near their bases remain to consider, including any very short excursions. The uniform local bound handles these vertices. This proves (9).\hfill$\square$
+\newpage
+\renewcommand{\running}{Appendices\quad$\cdot$\quad Random gaps}
+\hd{B}{Independent tests and random runs}
+\lead{Proof of the independence in Section 4.} Condition on the target position satisfying (6). In cycle order number the switches of $B$ by $0,\ldots,\ell-1$, where $\ell=b/2+O(1)<d$. Condition also on their bits. This reindexing need not preserve the central coordinate in (5), but the latter is uniform conditional on all ordinary bits in any chosen order.
+
+For each gap $I$, let $r_I\in Z$ be the central discrepancy between its ordered product and the target. It is zero exactly for an admissible gap. List the gaps containing at least $t$ unmarked switches in order on $B$. For consecutive listed gaps $I,J$ let $T$ be the nonempty set of marked indices between them. Moving the cut moves these factors from one end of the product to the other. The switches within $B$ commute, so
+\[
+             r_J-r_I=\sum_{i\in T}\sum_{j=\ell}^{n-1}u_j c_{\rho(i,j)}. \tag{10}
+\]
+The first discrepancy is uniform independently of all ordinary bits, since the central target is uniform. It suffices to show that the map from the remaining fair bits to the successive differences in (10) has full row rank.
+
+Suppose a nonzero linear combination vanishes. Assign to each block $T$ its coefficient functional $\lambda_T\in Z^*$. In the first block with $\lambda_T\ne0$, let $i=\min T$ and let $q$ be least with $\lambda_T(f_{q+1})=1$. Consider the bit at
+\[
+                        j=i+d+q.
+\]
+We have $\ell\le j<n$ and $d+q\le n/2$. The term from $i$ has coefficient one. Every later index in the same block sees a distance less than $d+q$, hence coefficient zero by minimality of $q$. Every subsequent block starts at least $t+1$ indices after $i$, and therefore sees distance less than $d$. This contradicts vanishing. The successive differences are independent uniform vectors, proving the assertion. For $t=0$ all gaps are admissible.
+
+\sid{B.1\quad Passing from a finite word to a fixed sample}
+Extend the $\ell$ bits to an infinite fair string. Write $U_i$ for the number of zeros before the $i$th one since the preceding one, allowing initial and empty runs. Put
+\[
+            m_\pm=\left\lfloor \ell/2\pm\ell^{2/3}\right\rfloor .
+\]
+By Chebyshev's inequality, with probability $1-o(1)$ there are at least $m_-$ and fewer than $m_+$ ones in the observed string. For the distribution of admissible long gaps, (10) permits us to use independent coins with success probability $2^{-t}$, independent of the string. Attach one to each run, including the possibly truncated last run.
+
+Among the first $m_+$ complete runs in the extension retain those with $U_i\ge t$ whose coin succeeds. Their number $K$ is binomial with mean $m_+2^{-2t}=\Omega(\sqrt n)$ for fixed $\eta$. Conditional on $K$, the excess lengths are independent with the geometric law of Section 3. Break ties at random. We have $K\to\infty$ in probability. By exchangeability the probability that either of the two winners falls outside $[2,m_-]$, given $K\ge2$, is at most $2(m_+-m_-+1)/m_+=o(1)$. No independence between this event and the number of observed ones is needed.
+
+Both winners are then complete interior runs. A truncated run can only shorten, and a gap with fewer than $t$ unmarked switches cannot beat either winner. Hence $g-h=2R$ with probability $1-o(1)$ in this coupling. All errors are uniform in (6) and in the stars in (4).
+\newpage
+\hd{B.2}{Averaging with explicit error bounds}
+A union bound gives $g_A,g=O(\log n)$ with probability $1-o(1)$, uniformly in (6). Thus (8) holds with probability $1-o(1)$. For clarity, $g_A$ uses all gaps, and $g$ can only be smaller than or equal to the largest gap without a test. With the uniform bounds in Appendix A, equations (3) and (9) give, conditional on any position satisfying (6),
+\begin{align*}
+ \E D &= 2n+b+o(n),\\
+ \E S_{\rm cubic} &= 5a\,\E p_K+o(n),\\
+ \E S_{\rm quartic} &= 4a\,\E p_K+o(n).
+\end{align*}
+Set $p_K=0$ when $K<2$, a negligible event. These estimates require only the joint law of the tested long gaps. Atypical behaviour of the remaining bits is covered by the uniform bound.
+
+The shorter displacement $b$ has mass $1/n$ at $1,\ldots,n-1$ and mass $1/(2n)$ at $0,n$. In the binary case (6) can be used for every fixed $\eta>0$. First letting $n\to\infty$ and then $\eta\downarrow0$ proves the assertions of Section 3.
+
+For the extensions the construction depends on $\eta$, so choose it \emph{once}. From Section 3, for large samples $2/3+\gamma\le p_K\le3/4$. The exceptional positions have total mass at most $2\eta+O(1/n)$. Since $|D-S/2|\le 40n$, comparison with the full averages of $2n+b-\tfrac52 a(2/3+\gamma)$ and $2n+b-\tfrac32a$ gives
+\[
+ \begin{split}
+ \frac{\Delta(\g(\mathbf c))}{nN} &\le -\tfrac{15}{4}\gamma+90\eta+o(1),\\
+ \frac{\Delta(\y(\mathbf c))}{nN} &\ge \phantom{-}\tfrac14-90\eta-o(1).
+ \end{split} \tag{11}
+\]
+Here one may take $\gamma=1/500$. Indeed, putting $\lambda=m2^{-\lfloor\log_2 m\rfloor}\in[1,2)$, the displayed three-way tie probability in Section 3 is $\lambda^3 e^{-\lambda}/48+o(1)\ge1/(48e)+o(1)$. Thus $\eta=10^{-5}$ suffices. The two signs are uniform for all large even $n$. This completes the estimates used in Theorem~1.\hfill$\square$
+
+\sid{An example of the rank argument}
+Take $n=24$, $d=9$, $t=2$ to illustrate (10), independently of the asymptotic parameter choice. Put $c_9=f_1$, $c_{10}=f_2$ and let $c_{11},c_{12}$ be arbitrary. The short-arc string $00100100$ has three long gaps. Write $D_1,D_2$ for the successive differences of the three discrepancies. The separating marks are at indices $2$ and $5$, so
+\begin{align*}
+ D_1 &= f_1(u_{11}+u_{17})+f_2(u_{12}+u_{16})
+       + c_{11}(u_{13}+u_{15}) + c_{12}u_{14},\\
+ D_2 &= f_1(u_{14}+u_{20})+f_2(u_{15}+u_{19})
+       + c_{11}(u_{16}+u_{18}) + c_{12}u_{17}.
+\end{align*}
+Use $u_{14},u_{15}$ to prescribe $D_2$, then $u_{11},u_{12}$ to prescribe $D_1$. The last step cannot disturb $D_2$. This is precisely where the length condition on intervening gaps enters.
+
+\sid{Why the two scales in (4) are different}
+The number of forced basis entries is logarithmic so that two losses of a factor $2^t$, one for the length of a run and one for the central test, still leave many samples. The initial stretch of zero commutators is linear so that a short walk cannot change the central coordinate by rearranging its operations. Between those requirements there remain linearly many free entries.
+
+In fact the same argument works with any $t=t(n)$ satisfying $n\,2^{-2t}\to\infty$ and $t\ge1$. For fixed $t$ it gives $2^{\Theta(n)}$ negative examples. Taking $t$ of order $\log n$ is what makes the count superpolynomial in the graph order.
+
+\newpage
+\renewcommand{\running}{Appendices\quad$\cdot$\quad An oscillation in the leading term}
+\hd{C}{An oscillation too small to see in the table}
+Uniqueness of the maximum of a geometric sample has a classical logarithmically periodic asymptotic \cite{BO}. We include the short argument to show why the oscillation survives averaging over the target position. Define the continuous $1$-periodic functions
+\[
+ P(s)=\frac12\sum_{j\in\Z}2^{s-j}\exp(-2^{s-j}),\qquad
+ I(s)=\int_0^1(2-x)P(s+\log_2 x)\,dx .
+\]
+\statement{\textbf{Proposition 2.} In the binary pair, as $n\to\infty$,
+\[
+ \frac{\Delta(G_n)}{\Tr_{G_n}(v)}=1-I(\log_2 n)+o(1),\qquad
+ \frac{\Delta(Y_n)}{\Tr_{Y_n}(v)}=1-\tfrac45 I(\log_2 n)+o(1).
+\]
+The function $I$ is nonconstant and $\big|I(s)-3/(4\ln 2)\big|<10^{-6}$ for every real $s$.}
+
+\lead{The sample size.} Conditioning on the winning value gives
+\[
+ p_m=\frac m2\sum_{j\ge0}2^{-j}(1-2^{-j})^{m-1}
+      =P(\log_2m)+o(1).
+\]
+For the last equality put $u=m2^{-j}$. On any compact subinterval of $(0,\infty)$ the approximation $(1-u/m)^{m-1}=e^{-u}+o(1)$ is uniform. Both tails are uniformly negligible by summing $u e^{-u/2}$ over dyadically spaced $u$ outside that interval, for $m\ge2$.
+
+For $b$ in (6) the binary sample size in Appendix B is $m_+=b/4+o(n)$. The factor $1/4$ disappears by periodicity. Averaging $a\,p_{m_+}/n$ over the positions thus gives $I(\log_2 n)+o(1)$, by Riemann sums with $x=b/n$. The error is uniform in the phase on $[\eta,1-\eta]$ by uniform continuity, and the discarded ends contribute $O(\eta)$. Now let $\eta\downarrow0$ and use (1) with $\E D\sim5n/2$ and the mean costs $5p_{m_+},4p_{m_+}$.
+
+\lead{The Fourier coefficients.} For $k\in\Z$ set $\tau=2\pi k/\ln 2$. With the convention $\widehat P(k)=\int_0^1 P(s)e^{-2\pi i k s}\,ds$, substitution $u=2^{s-j}$ gives
+\[
+ \widehat P(k)=\frac{\Gamma(1-i\tau)}{2\ln 2},\qquad
+ \widehat I(k)=\widehat P(k)
+ \left(\frac{2}{1+i\tau}-\frac1{2+i\tau}\right).
+\]
+In particular $\widehat I(0)=3/(4\ln2)$ and $\widehat I(1)\ne0$. All phases occur as subsequential limits by taking $n=\lfloor 2^{j+s}\rfloor$, which proves nonconvergence.
+
+For the numerical bounds, Euler's reflection formula gives $|\Gamma(1-i\tau)|^2=\pi|\tau|/\sinh(\pi|\tau|)$. For $k\ge1$ this yields
+\[
+ |\Gamma(1-i\tau)|\le 5.2\cdot10^{-6}\sqrt k\,(10^{-6})^{k-1},
+ \qquad
+ \left|\frac{3+i\tau}{(1+i\tau)(2+i\tau)}\right|<0.114 ,
+\]
+using $2\pi^2/\ln 2>28.47$ and $2\pi/\ln2>9.06$. Summing the nonzero coefficients gives $\|P-1/(2\ln2)\|_\infty<8\cdot10^{-6}$ and the stated bound for $I$. The finite-$n$ error terms are separate from these bounds.\hfill$\square$
+\newpage
+\renewcommand{\running}{Appendices\quad$\cdot$\quad Keeping the degree three}
+\hd{D}{Changing the sign within cubic graphs}
+For $3\le k\le r$ define $X(r,k)$ on $2r$ positions carrying $k$-bit words. Fixed edges keep the word. At a switch the choices are
+\[
+ (2i,a_1\ldots a_k)\ \sim\ (2i+1,a_2\ldots a_k c),\qquad c\in\{0,1\}.
+\]
+This is the split Praeger--Xu construction \cite[Section 5]{PTV}, extended here to $k=r$. It is connected since $k$ successive switches allow any word. Regard a word at $2i-1,2i$ as a window on indices $i,\ldots,i+k-1$. Adding the corresponding windows of any $r$-periodic binary sequence acts transitively within each position. Rotating by two positions and reflecting the cycle while reversing words give transitivity on positions. The graphs are cubic and bipartite.
+
+\lead{A single change.} Reading the bits cyclically gives $G_n\cong X(n,n)$. In $G_n$ replace the identity matching at the last switch by $(2n-2,u)\sim(2n-1,u+\mathbf1)$, keeping its other matching. Call the result $H_n$. Exactly $2^n$ of the $3n\,2^n$ edges have been replaced.
+
+The last bit now changes precisely at the last switch. It doubles the position cycle to length $4n$. The optional changes on the other $n-1$ bits are the $n-1$ unit vectors followed by their sum, repeated twice. Identify these $n$ vectors with $e_i+e_{i+1}$, $i\in\Z_n$, in the even-weight subspace of $\F^n$. In either list the only nontrivial relation is the sum of all the vectors. Before switch $i$, omit coordinate $i$ and read the rest starting at $i+1$. The old omitted bit is determined by even parity. The switch drops the first displayed bit and can set the new last bit either way, giving $H_n\cong X(2n,n-1)$. The doubled cycle model admits the same regular action as in Section 2, using the induced permutations of its switch vectors.
+
+\statement{\textbf{Proposition 3.} The graph $H_n$ satisfies $\Delta(H_n)=\Theta(nN)$. For all sufficiently large $k$ there are $\Omega(k)$ choices of $r\in[k,3k/2]$ giving each strict sign for $X(r,k)$. At the first change from negative to nonnegative, the two differences are $O(N)$ in absolute value, with $N$ the respective graph orders.}
+
+\sid{D.1\quad Lifting the position walk}
+Lift the cycle to the integer line starting at zero. The signed target lifts occupy one residue class modulo $2r$. On the line label the bits of a window by their indices modulo $k$. A switch at $2i$ now permits changing just bit $i\bmod k$. For any prescribed target lift the relabelled target is uniform, though words of different lifts may be dependent.
+
+Write $m$ for the absolute displacement, retaining its direction implicitly, and $T=2k$. For $0<m<T$ mark the switches in one period of length $T$. Let $g\ge h$ be the two largest unmarked gaps in the arc complementary to the displacement, padding by zeros. Put
+\[
+ (d_m,s_m)=
+ \begin{cases}
+ (2T-m-2g,\ m\min\{6,2(g-h)\}) &0<m<T,\\
+ (m,0)&m\ge T .
+ \end{cases} \tag{12}
+\]
+Here $d_m$ is the exact minimum length for that lift. A walk of range $R$ costs at least $2R-m$, attained by visiting the extreme on the starting side first and then the other extreme. For $m<T$ the least possible range is $T-g$, since the walk must cross every marked switch modulo $T$. For $m\ge T$ the direct walk suffices.
+\newpage
+\hd{D.2}{A bounded change per additional switch}
+For $0<m<2r$ and $|m-T|>4$, if $D=d_m$ then $S\le s_m+O(1)$. If every other lift costs at least $d_m+6$, then $S=s_m+O(1)$.
+
+Indeed for $m<T-4$ the proof in Appendix A applies to this lift. A range of length at least $T$ pays at least $2g$ extra, and a shorter range uses each switch label at most once as a position in the range. The two excursions never overlap on the actual cycle, since $T\le2r$ and $g>0$. End gaps cause no problem in the cubic graph, where there is no turn discount. When $h=0$ we have $g\ge3$ by alternation, so the local bypass suffices. The lower bound uses the same fixed edge in the prescribed lift. A walk of range less than $T$ that cuts the chosen gap crosses this edge at its actual position on the line. The unchanged and already determined bits at its first and last crossings give the six extra steps of Appendix A.
+
+For $m>T+4$ take a direct path. Between its first and last switches each internal position lies between two occurrences of a common switch label, by pairing every switch with the one $T$ steps later whenever it exists. These intervals start two steps apart, the first beginning at the first switch and the last ending at the last switch. Changing the two choices avoids that vertex at no cost. In all cases the local bound $S\le8D$ holds.
+
+\lead{The rewired graph.} For $H_n$ we have $k=n-1$ and $r=2k+2$. The short lift $b\le r$ is optimal, since for $b<T$ any other costs at least $2r-b>2T-b$. A union bound gives $\E g=O(\log k)$. Hence $\E D\ge4k-r/2-O(\log k)$. From (12) and Section 3, $\E S\le (15/4)\,r/2+o(k)$, discarding $|b-T|\le\sqrt k$ and $b=0$ at cost $o(k)$. This gives the first assertion by (1).
+
+\lead{The long lift.} For $k\le r\le3k/2$, set $m=2r-b$. Except with probability $O(1/k)$, every other lift costs at least $d_m+6$. We can omit $b=0,r$. With subscripts indicating the lift, the short lift costs an additional
+\[
+ d_b-d_m=\begin{cases}
+ 2(r-b)+2(g_m-g_b)& m<T,\\
+ 4k-2r-2g_b & m\ge T .
+ \end{cases}
+\]
+For $r-b>k/4$, failure requires $g_b=\Omega(k)$, exponentially unlikely. Otherwise $m<T$ and both complementary arcs have $\Theta(k)$ switches. For either such gap,
+\[
+ \Prb(|g-2\log_2 k|>u)\le C2^{-u/2}\qquad(u\ge0). \tag{13}
+\]
+The upper tail follows by a union bound. For the lower tail count occurrences of $10^j$ in $\ell=\Theta(k)$ fair bits. Their mean is $(\ell-j)2^{-j-1}$, and their variance is at most the mean since overlapping occurrences are incompatible. Each occurrence gives at least $2j-1$ unmarked edges. Chebyshev's inequality with $j=\lceil\log_2 k-u/2+1\rceil$ gives (13) whenever the lower tail is nonempty. Failure has probability $O(2^{-(r-b)/4})$, summable over $b$.
+
+The remaining lifts cost at least $2r+b$. Their excess is at least $2b$ if $m\ge T$, and at least $4(r-k)+2g_m$ otherwise. In the latter case $\Prb(g_m<3)$ decays exponentially in $T-m$, by testing disjoint pairs of switches for two zeros. These probabilities also sum to $O(1)$, proving the claim after division by $r$.
+
+Let $F_k(m)$ be the mean of $d_m-s_m/2$ over a fair word and both directions. It is $O(k)$ and independent of $r$ for $k\le m\le3k$. In all the ranges considered $D,S=O(k)$, by (12), the local bound and the option of a full circuit. Thus a bounded number of exceptional positions and the failure event above contribute $O(1)$ to the mean. Consequently
+\[
+ \frac{\Delta(X(r,k))}{2r\,2^k}=\frac1r\sum_{m=r+1}^{2r-1} F_k(m)+O(1). \tag{14}
+\]
+A unit step in $r$ drops one summand and adds two. Thus the left side changes by $O(1)$.
+
+\newpage
+\hd{D.3}{Locating the change of sign}
+At $r=k$ the left hand side of (14) is $-\Theta(k)$ by Section 3. At $r=\lfloor3k/2\rfloor$ we have $\E D\ge3r/2-O(1)$ and $\E S\le 3(4k^2-r^2)/r+O(1)$ by summing $6m$ for $m<T$. Thus (1) gives a positive value of order $k$. The bounded steps preserve each sign for $\Omega(k)$ indices from its end, and yield two bounded values at the first crossing. This proves Proposition~3.\hfill$\square$
+
+\lead{A quantitative consequence.} Let $r_k$ be the first $r\ge k$ with $\Delta(X(r,k))\ge0$. For all sufficiently large $k$,
+\[
+                         1.06759< r_k/k < 1.06761 .
+\]
+Indeed, put $\lambda=r/k$ and $\theta=\log_2 k$. Dividing (14) by $k$ and using Appendix C on the complementary interval of length $2k-m$ gives, uniformly in $1\le\lambda\le3/2$,
+\[
+ \frac{\Delta(X(r,k))}{k\,|V(X(r,k))|}
+ =\frac{1}{\lambda}
+ \left[4-4\lambda+\tfrac52\lambda^2
+ -\tfrac52\int_\lambda^2 xP(\theta+\log_2(2-x))\,dx\right]+o(1).
+\]
+Here the distance term integrates $4-x$ from $\lambda$ to $2$ and $x$ from $2$ to $2\lambda$. For the detours discard a strip of width $\eps$ at $x=2$, apply the uniform Riemann sum estimate on the rest and let $\eps\downarrow0$. The bracket is strictly increasing in $\lambda$, since its derivative is $-4+5\lambda+\tfrac52\lambda P(\theta+\log_2(2-\lambda))>0$. Replacing $P$ by the bounds $1/(2\ln2)\pm8\cdot10^{-6}$ from Appendix C bounds the bracket by the two quadratics
+\[
+           4-4\lambda+\tfrac52\lambda^2
+            -\tfrac54(4-\lambda^2)\left(\frac1{2\ln2}\pm8\cdot10^{-6}\right).
+\]
+Both are negative at $1.06759$ and positive at $1.06761$, with absolute values greater than $3\cdot10^{-6}$ there. This yields the assertion, allowing for rounding $r$ to an integer.
+
+\sid{Finite examples}
+These small instances illustrate the jump over zero. In each row $r$ is the last index before the first nonnegative difference for that $k$. The asymptotic estimate gives no error bound at these sizes.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $r$ & $|V(X(r,k))|$ & $\Delta(X(r,k))$ & $\Delta(X(r+1,k))$\\
+\midrule
+10 & 11 & $22\,528$ & $-15\,004$ & $69\,490$\\
+11 & 12 & $49\,152$ & $-85\,040$ & $118\,888$\\
+12 & 13 & $106\,496$ & $-273\,820$ & $146\,242$\\
+13 & 14 & $229\,376$ & $-816\,012$ & $131\,232$\\
+14 & 16 & $524\,288$ & $-200\,782$ & $1\,987\,380$\\
+15 & 17 & $1\,114\,112$ & $-1\,298\,456$ & $3\,204\,478$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two graphs in a row have different orders. For a comparison at fixed order, replacing the single matching in $G_{10}$ changes $\Delta$ from $-13\,608$ to $77\,396$ on the same $20\,480$ vertices.
+\newpage
+\renewcommand{\running}{Computations and references}
+\hd{E}{Checking the examples}
+The numerical examples can be reproduced from the accompanying source files. For transparency, here is the distance calculation used for the larger graphs. It works for any vertex-transitive graph satisfying the connectivity assumption of (1).
+
+\lead{One source suffices.} Run breadth-first search from $x$, obtaining distances $d(u)$. Direct every edge with unequal endpoint distances towards its more distant endpoint. In this acyclic digraph let $A(u)$ be the vertices common to every directed path from $x$ to $u$. In increasing distance order,
+\[
+ A(x)=\{x\},\qquad A(u)=\{u\}\cup\bigcap_{w\to u} A(w).
+\]
+Hence the sets $A(u)$ are ancestor sets in a rooted tree, the dominator tree. The parent of $u$ is the lowest common ancestor of its predecessors. The targets whose distance increases when $z\ne x$ is deleted are exactly the proper descendants of $z$.
+
+\lead{Recomputing the affected distances.} A shortest surviving path to a descendant enters this subtree for the last time along a boundary edge. Outside the subtree its initial part can be replaced by an old shortest path avoiding $z$. Inside, give a directed traversal $w\to u$ the cost $1+d(w)-d(u)\in\{0,1,2\}$, now allowing both directions. The costs telescope to the increase over the old distance. Start with the possible boundary entries and use a shortest-path calculation within the descendants, skipping $z$. Summing the resulting labels over all deletions gives $\sum_y S(x,y)$ in (1).
+
+The file \texttt{checks/examples.cpp} builds the graphs of Sections 2 and 4 and the rewired graphs of Appendix D. The file \texttt{checks/shifts.cpp} independently constructs the sliding windows. The two descriptions agree for $G_n$ and $Y_n$ when $r=k=n$. \par
+A second implementation, \texttt{checks/verify.py}, sums all distances directly before and after deletion on ten test graphs. For example, on $G_{10}$ it gives
+\[
+          W(G_{10})=3\,888\,988\,160,\qquad
+          W(G_{10}-v)=3\,889\,001\,768 .
+\]
+It also checks the rank in (10) on every short-arc word for $n=32$, $d=13$, $\ell=12$, $1\le t\le3$ and every possible suffix in (4). These examples test the identities independently of the asymptotic parameter choices.
+
+The optional supplement records the finite bound for the binary quartic completion and two earlier experiments. Its one-bit quotient imposes an additional product relation, so its counts are separate from Theorem~1.
+
+\sid{References}
+\begingroup\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{BO} F.~T. Bruss and C.~A. O'Cinneide.
+\doi{10.2307/3214544}{On the maximum and its uniqueness for geometric random samples}.
+\emph{J. Appl. Probab.} \textbf{27} (1990), 598--610.
+\bibitem{C} S. Cambie.
+\doi{10.1016/j.amc.2025.129621}{Towards the essence of \sol' problem}.
+\emph{Appl. Math. Comput.} \textbf{508} (2026), 129621.
+\mbox{\href{https://arxiv.org/abs/2406.03451}{arXiv:2406.03451}}.
+\bibitem{D} A.~A. Dobrynin.
+\href{https://arxiv.org/abs/2611.09416}{A 4-regular graph with 4/5 of its vertices satisfying the \sol{} property}.
+\mbox{arXiv:2611.09416} (2026).
+\bibitem{PSV} P. Poto\v{c}nik, P. Spiga and G. Verret.
+\doi{10.1016/j.jctb.2016.06.002}{Asymptotic enumeration of vertex-transitive graphs of fixed valency}.
+\emph{J. Combin. Theory Ser. B} \textbf{122} (2017), 221--240.
+\bibitem{PTV} P. Poto\v{c}nik, M. Toledo and G. Verret.
+\doi{10.1016/j.jctb.2024.01.001}{On orders of automorphisms of vertex-transitive graphs}.
+\emph{J. Combin. Theory Ser. B} \textbf{166} (2024), 123--153.
+\bibitem{S} \v L. \sol.
+\href{https://dml.cz/handle/10338.dmlcz/132387}{Transmission in graphs: A bound and vertex removing}.
+\emph{Math. Slovaca} \textbf{41} (1991), 11--16.
+\end{thebibliography}
+\endgroup
+\medskip
+{\small\itshape This note and the accompanying programs were generated with OpenAI's ChatGPT in a mathematical discussion with Stijn Cambie. The arguments are presented for independent checking.}
+\end{document}
