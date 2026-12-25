@@ -1,0 +1,1578 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=25mm,top=23mm,bottom=24mm,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{ink}{HTML}{143C53}
+\definecolor{sea}{HTML}{087A79}
+\definecolor{brick}{HTML}{B14824}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\W}{W_{\max}}
+\newcommand{\gr}{P_m\square P_n}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{U}
+
+\setlength{\emergencystretch}{1.2em}
+
+\newcommand{\Wmin}{W_{\min}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Lavg}{\lambda}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\key}[1]{\smallskip\noindent\emph{#1}}
+\newcommand{\head}[1]{\subsection{#1}}
+\colorlet{teal}{sea}
+\hypersetup{pdftitle={Wiener indices of orientations. Forced paths, products and grids},
+ pdfsubject={Extremal graph theory and Section 4 of Selected topics on Wiener index},
+ pdfkeywords={Wiener index, graph orientations, Cartesian product, directed grid}}
+\title[Wiener indices of orientations]{Wiener indices of orientations\\
+Forced paths, products and grids}
+\date{Research draft, 24 December 2026}
+\begin{document}
+\begin{abstract}
+We study the extremal sums of directed distances when an unreachable pair contributes zero. For a connected graph of Wiener index $t$, the maximum over orientations lies between $4t/9$ and $t^{3/2}/2+O(t)$. Both leading constants are sharp. For a Cartesian product, the best universal multiplier of the sum of the two order-normalized maxima grows linearly with the smaller order. We also obtain strict finite inequalities. For $N=mn$ and $2\le m\le n$, the maximum for the rectangular grid falls short of the directed cycle by $\Theta(N^{8/3}+N^3/m)$. A winding argument shows that every maximizer fails to be strong for sufficiently large $m$. We give an exact search that takes subexponential time whenever $m$ tends to infinity. For every integer $k\ge2$ we construct a three-chromatic graph on $12k+1$ vertices in which every minimizing orientation contains a directed path of length $k$. We relate these results to the questions on orientations in the survey of Knor, \v Skrekovski and Tepeh.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro}
+For a finite simple graph $G$, let $W(G)$ be the sum of undirected distances over unordered pairs. For an orientation $D$, put
+\[
+ W(D)=\sum_{u,v\in V(G)} d_D(u,v),\qquad
+ \Wmin(G)=\min_D W(D),\quad \W(G)=\max_D W(D),
+\]
+where $d_D(u,v)$ is the length of a shortest directed path, with value zero when $v$ is unreachable from $u$. We take $G$ connected unless stated otherwise. The directed quantities add over components. We call an orientation strong if every vertex can reach every other vertex, and a strong component is a maximal set of mutually reachable vertices. We write $|G|=|V(G)|$ and $e(G)=|E(G)|$.
+
+The zero convention gives a reason to destroy reachability even at a maximum. Making a single vertex a sink can preserve long distances between many other pairs. A minimum can exhibit the opposite behaviour. Some directed paths must be present because breaking them creates too many new reachable pairs. Both effects occur even under restrictive assumptions on the underlying graph.
+
+\subsection{The main results}
+We use the numbering of Section~4 of the arXiv version of the survey \cite{KST}. In the journal version, entry $j$ is numbered $4.(j-13)$, so Problems~23 and~26 are Problems~4.10 and~4.13. Here are the main quantitative conclusions.
+
+\smallskip\noindent\emph{Comparison with the undirected index.}
+For every connected graph,
+\[
+ \W(G)\ge \tfrac49 W(G).
+\]
+The coefficient is sharp even on trees. The proof uses a single random cut controlling both a weighted metric and the expected weight opposite each point. Counting pairs of incident arcs on four vertices gives the complementary bound $\W(G)\le W(G)^{3/2}/2+O(W(G))$, with a sharp leading constant.
+
+\smallskip\noindent\emph{Products.}
+Put $w(G)=\W(G)/|G|^2$. For all $g,h\ge2$,
+\[
+ \inf_{|G|=g,\ |H|=h}\frac{w(G\square H)}{w(G)+w(H)}
+   =\Theta(\min\{g,h\}),
+\]
+where the factors are connected. The gain over the sum of the normalized maxima therefore diverges when both orders grow. We prove $w(G\square H)>w(G)+w(H)$ when both factors have Hamiltonian paths, or when a factor with the larger $w$ has a strong maximizer. The second proof assigns one entrance to each subtree of a depth-first tree.
+
+\smallskip\noindent\emph{Grids.}
+Let $G_{m,n}=P_m\square P_n$, $2\le m\le n$, $N=mn$, $M=\min\{m,N^{1/3}\}$ and $U(N)=N\binom N2$. Then
+\[
+ U(N)-\W(G_{m,n})=\Theta(N^3/M).
+\]
+Every strong orientation has deficit $\Omega(N^3)$. A long directed geodesic supplies circular coordinates. A return path forces a closed walk of winding number one, whereas all grid squares have winding number zero. The same geometry leads to an algorithm returning an exact optimizer in time $2^{O(N/M^{1/12})}$. For bounded width we also give a separate exact construction by matrix multiplication and a practical search for small grids.
+
+\begin{table}[ht]
+\centering
+\caption{The orientation questions in \cite{KST}. Entries 17 and 22 are theorems. References to sections are internal.}\label{overview}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}l p{.41\linewidth} p{.43\linewidth}@{}}
+\toprule
+Entry & Conclusion & Source or further result \\
+\midrule
+14--15 & Both optimizations are NP-hard. & Dankelmann \cite{D}, Okechukwu \cite{O}, \S\ref{known}.\\
+16 & An acyclic minimizer need not exist. & Okechukwu \cite{O}, even at chromatic number three.\\
+17 & Two longest branches in a theta graph can form a directed cycle at a maximum. & Li and Wu \cite{LW}. A short proof and exact values appear in \S\ref{theta}.\\
+18 & The chordal conjecture is false. & Manuscript \cite{C18}. A 24-vertex example is given in \S\ref{chord}.\\
+19--20 & Both conjectures hold. & Pomirleanu \cite{P}, also \cite{O}. A linear construction appears in \S\ref{force}.\\
+21 & A maximizing tree orientation can require a zigzag. & Li and Wu \cite{LW}, Dankelmann \cite{D}.\\
+22--23 & Sharp order of the multiplier and strict finite bounds in several classes. & \S\ref{prod}. The full finite question remains.\\
+24 & Sharp lower and upper leading constants. & \S\ref{comparison}.\\
+25 & $1/2$ as both sides grow, $1/3$ uniformly including ladders. & \S\ref{grids} and the ladder theorem \cite{KSS}.\\
+26 & Exact algorithms and finite optima. & \S\ref{exact} and Appendix~\ref{app}. An explicit pattern for all sizes remains open.\\
+27 & No maximizer is strong once the shorter side is sufficiently large. & \S\ref{wind}.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sections on the different families can be read independently. The grid proofs use the following elementary observation throughout. The distinct positive distances from a vertex are consecutive integers beginning at one, whenever there are any. In the sorted list of all $N$ distances the $i$th entry is at most $i-1$. Consequently $W(D)\le U(N)$, with equality for the directed cycle.
+
+\section{General optimization and established results}\label{known}
+\subsection{Problems 14 and 15}
+Dankelmann \cite{D} proved NP-hardness for maximization. For minimization, Okechukwu \cite[Theorem~6.1 and Corollary~6.2]{O} proved NP-completeness of the threshold problem, even for three-colourable graphs of arbitrarily large prescribed girth. If $G$ is obtained from a simple graph $H$ by replacing every edge with an internally disjoint path of odd length at least three, his formula is
+\[
+ \Wmin(G)=e(G)+2\big(e(H)-\operatorname{MaxCut}(H)\big).
+\]
+Here a path whose original ends have the same source or sink designation needs one break in alternation. That break creates a pair at distance two. An orientation together with breadth-first search certifies either threshold problem in polynomial time.
+
+Here is a common exact integer program for a graph on $N$ vertices. Choose one direction per edge. For each root $u$ use integer labels $d_v\in[0,N]$, with $d_u=0$ and all others positive. On a chosen arc $xy$ impose $d_y\le d_x+1$. Every $v\ne u$ with $d_v<N$ must have an entering arc $xv$ with $d_x=d_v-1$. Binary indicators encode these implications and the choice of a predecessor. The decreasing chain certifies a path for every finite label, and the arc inequalities certify optimality of the distances. Thus $N$ labels exactly the unreachable vertices. Sum $d_v-N\mathbf{1}_{\{d_v=N\}}$ over the labels for all roots and maximize or minimize. This uses $O(N^2+Ne(G))$ variables and constraints.
+
+\subsection{Conjectures 16 and 21}
+Okechukwu \cite[Theorem~1.1]{O} embeds any prescribed orientation of a graph with at least one edge as an induced, distance-preserving restriction of a minimum orientation. The only other minimum is its reversal. Prescribing a directed even cycle gives a three-chromatic graph with no acyclic minimum. The gap to other orientations can be prescribed in advance.
+
+Li and Wu \cite{LW} refuted Conjecture~21 on trees. Dankelmann \cite{D} independently gave an infinite family. In the latter examples every maximizing orientation has a path with two changes of direction. Hence no vertex is comparable by a directed path with every other vertex.
+
+\section{Theorem 17. A short proof for theta graphs}\label{theta}
+We revisit the theta-graph theorem of Li and Wu \cite{LW}. Our proof covers the full range $b\ge1$ of the survey, including $b=1$, and supplies a bound used for prisms in Section~\ref{prod}. The useful quantity is the total contribution of pairs in different strong components.
+
+\begin{lemma}\label{transfers}
+Let $D$ have $n$ vertices and strong components $C_i$ of orders $n_i$. Then
+\[
+ W(D)-\sum_i W(D[C_i])\le \binom{n+1}{3}-\sum_i\binom{n_i+1}{3}.
+\]
+\end{lemma}
+\begin{proof}
+Order the components topologically, each occupying consecutive positions in $[n]$. If $C$ can reach a distinct component $C'$ and their orders are $a,b$, let $k$ be the number of positions strictly between the two intervals. Fix a route leaving the first at $x$ and entering the second at $y$, of length at most $k+1$. The mean distances to $x$ in $C$ and from $y$ in $C'$ are at most $(a-1)/2$ and $(b-1)/2$. The mean distance from $C$ to $C'$ is thus at most $k+(a+b)/2$, the mean difference between their positions. Sum over component pairs, using that the sum of all positive position differences in $[n]$ is $\binom{n+1}3$.
+\end{proof}
+
+\begin{theorem}[Theorem 17 of {\cite{KST}}, attributed there to Li and Wu]\label{thetaT}
+Let $r\ge s\ge t\ge1$ with $s\ge2$. Suppose a graph consists of three internally disjoint paths of lengths $r,s,t$ with common endpoints. Some maximizing orientation directs the paths of lengths $r,s$ as a cycle.
+\end{theorem}
+\begin{proof}
+The parameters of the survey are $(a,b,c)=(r-1,s-1,t-1)$. Write $L=r+s$, $n=L+t-1$ and
+\[
+ F(k)=\binom{n+1}{3}+\sum_{j=1}^{k-1} j^2.
+\]
+Any nonsingleton strong component contains a cycle, hence both branch vertices. In a nonstrong orientation there is therefore at most one such component and it is a directed cycle on two complete branches. Indeed an internal vertex in it needs an entering and a leaving arc within the component, which forces the entire branch. If the cycle has order $k$, Lemma~\ref{transfers} gives $W(D)\le F(k)$, using $U(k)-\binom{k+1}3=\sum_{j<k} j^2$. The acyclic case gives $F(1)$.
+
+Direct the $r$-path from $x$ to $y$ and the $s$-path back to $x$. If $t=1$, direct the edge $y\to x$. It saves $s-1$ on precisely $\binom{r+1}2$ pairs, namely the pairs on the $r$-path in reverse order. A nonstrong orientation has cycle order at most $r+1$, and
+\[
+ F(L)-F(r+1)=\sum_{j=r+1}^{L-1}j^2\ge(s-1)\binom{r+1}2.
+\]
+Thus a strong orientation suffices when $t=1$.
+
+\smallskip\noindent\emph{The best nonstrong value for $t\ge2$.}
+We show it is
+\begin{equation}\label{thetaN}
+ F(L)-\begin{cases}
+ rs, & t=2,\\
+ r+s(t-2), & t\ge3 .
+ \end{cases}
+\end{equation}
+The subtracted term is at most $rs<(L-1)^2$, so a shorter cycle, or no cycle, cannot compete once we attain this value. It remains to study changes of direction at internal vertices of the $t$-path with the other two paths directed as above.
+
+With one change, reverse the orientation and rename endpoints if necessary to make the turning vertex a source, at distance $i$ from $x$ on the $t$-path. Place it first in the order of Lemma~\ref{transfers}. Its budget to the cycle in that proof is $(t-1)L+\binom L2$. The actual sum is
+\[
+ ir+(t-i)s+\binom r2+\binom s2,
+\]
+since the $r$ consecutive vertices starting at $x$ are reached through $x$, and the other $s$ through $y$. This loses at least $rs$, with equality throughout when $t=2$.
+
+If a vertex of the $t$-path is strictly between the first and last changes, it is incomparable with the cycle. This alone loses at least $L(L+1)/2$ in the position bound. The only remaining nonstrong case is two adjacent changes. The $t-1$ internal vertices form a path of $u$ vertices entering the cycle and a path of $v$ vertices leaving it, with $u+v=t-1$, $u,v\ge1$. There is also one arc from the source of the incoming path to the sink of the outgoing one. Let $d$ be the directed distance on the cycle from the entrance to the exit, either $r$ or $s$.
+
+Ignoring the extra arc, every position bound is attained except on the $uv$ pairs from the incoming to the outgoing path. Each such pair loses $L-1-d$ because a traversal between the first and last cycle positions is replaced by $d$ steps. The extra arc shortens only the source--sink pair, saving $t+d-2$. The total loss
+\[
+ uv(L-1-d)+t+d-2
+\]
+is minimized by $d=r$ and $u=1$, giving $r+s(t-2)$. This proves \eqref{thetaN}.
+
+\smallskip\noindent\emph{The strong competitors.}
+In a strong orientation every branch is directed. Write $a$ for the length of the branch going one way and $b\ge c$ for those going the other way, using local variables. Its index is
+\begin{align*}
+ S(a,b,c)={}&U(a+b)-(b-c)\binom{a+1}2+\binom{c-1}2(a+c)\\
+ &+(c-1)\big[(a+1)(a+c)+(b-1)(2a+b+c)\big].
+\end{align*}
+Indeed the shorter parallel branch saves $b-c$ on reverse pairs of the $a$-path. A pair involving an internal vertex of the $c$-path has round-trip distance $a+c$, except when the other vertex is internal to the $b$-path, when it is $2a+b+c$. Subtracting gives
+\[
+ S(s,r,t)-S(t,r,s)=\tfrac12(r-1)(r-2)(s-t)\ge0.
+\]
+Thus even when the shortest branch was the one going its own way, we may use the middle branch instead. The maximum is the larger of $S(r,s,t)$ and $S(s,r,t)$, also compared with \eqref{thetaN} when $t\ge2$.
+\end{proof}
+
+\begin{remark}
+The discussion preceding Theorem~17 of \cite{KST} suggests that $c\ge1$ rules out a strong maximizer. In fact, for the graph $\Theta_{3,2,1}$ in Figure~5 of that survey, the branch lengths are $(4,3,2)$. The strong maximum is $193$, whereas \eqref{thetaN} gives only $163$ for nonstrong orientations. For a family exhibiting both possibilities, take branch lengths $(j,j,2)$ with $j\ge2$. The strong maximum minus the nonstrong maximum is
+\[
+ S(j,j,2)-\big(F(2j)-j^2\big)=\frac j2(-j^2+7j+4).
+\]
+Thus every maximizer is strong for $2\le j\le7$ and none is strong for $j\ge8$. Both regimes agree with Theorem~\ref{thetaT}.
+\end{remark}
+
+\section{Conjecture 18. Two cliques and a sink}\label{chord}
+The conjecture asks whether every 2-connected chordal graph admits a strong maximizing orientation. The manuscript \cite{C18} gives a counterexample of order $27\,001$. Its universal sink and shortest-path estimate also work on a much smaller graph after accounting for a further saving on clique edges.
+
+\key{Construction.} Take disjoint cliques $L$ and $R$ of order $k$. Add a vertex $z$
+adjacent to exactly two vertices in each clique, then add a universal vertex $x$.
+Call the resulting graph $G_k$. It is 2-connected since $G_k-x$ is connected and $x$ is universal.
+Any induced cycle of length at least four would avoid $x$ and lie on one
+side of $z$, which is impossible since the two neighbours of $z$ there are adjacent.
+Thus $G_k$ is chordal.
+
+\begin{theorem} For every $k\ge 11$, the graph $G_k$ is a counterexample.
+In particular, $G_{11}$ has 24 vertices and satisfies
+\[
+  \max_{D\ \mathrm{strong}} W(D)\ \le\ 3740
+  \quad<\quad 3761\ \le\ \max_D W(D).
+\]
+
+\end{theorem}
+\head{An orientation with long distances in both directions}
+In each clique label the vertices $v_1,\ldots,v_k$, with $v_1,v_k$ adjacent to $z$.
+Orient $z\to v_1\to\cdots\to v_k\to z$ and direct all other clique edges
+towards the smaller index. Make $x$ a sink. Denote this orientation by $D_0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,vertex/.style={circle,fill=ink,inner sep=1.85pt},
+  patharc/.style={->,teal,line width=.91pt,shorten >=.45pt}]
+\node[vertex,fill=teal,inner sep=2.3pt,label=above:$z$] (z) at (0,0) {};
+\foreach \sgn/\side/\letter in {-1/L/a,1/R/b}{
+  \begin{scope}[xscale=\sgn]
+  \draw[rounded corners=5pt,fill=ink!4,draw=ink!20]
+       (.70,-.31) rectangle (6.67,.66);
+  \node[text=ink,font=\small] at (3.68,.37) {$\side\cong K_{11}$};
+  \foreach \i in {1,...,11}{
+    \node[vertex] (\letter\i) at ({1.04+.53*(\i-1)},0) {};
+    \ifnum\i=1
+      \draw[patharc] (z)--(\letter\i);
+    \else
+      \pgfmathtruncatemacro{\prev}{\i-1}
+      \draw[patharc] (\letter\prev)--(\letter\i);
+    \fi
+  }
+  \node[above,font=\small] at (1.04,.04) {$\letter_1$};
+  \node[above,font=\small] at (6.34,.04) {$\letter_{11}$};
+  \draw[patharc] (\letter11) .. controls (6.12,-1.34) and (.66,-1.34) .. (z);
+  \end{scope}
+}
+\end{tikzpicture}\par
+\caption{The two directed cycles in $D_0$ for $k=11$. The remaining clique arcs and the sink are omitted.}
+\end{figure}
+
+An arc inside a clique increases the index by at most one. Hence
+$d(z,v_i)=i$ and $d(v_i,z)=k+1-i$. Every pair in opposite cliques has round-trip
+distance $2(k+1)$, since both directions must pass through $z$.
+Inside a clique, for $i<j$, the forward distance is $j-i$ and the reverse
+distance is one, except that it is two when $j=i+1$. Thus, writing $m=2k+1$,
+\[
+  W(D_0)=2\left[\binom{k+1}{3}+\binom{k}{2}+k-1\right]
+              +2k(k+1)^2+m
+         =\frac{7k^3+15k^2+14k-3}{3}.
+\]
+
+\head{Bounding distances through the universal vertex}
+Fix a strong orientation $D$. Put $A=N^+(x)$ and $B=N^-(x)$. For $v\ne x$
+call the distance opposite the arc between $v$ and $x$ its \emph{height} $h(v)$.
+For each ordered pair avoiding $x$, bound its distance by the length of the walk
+through $x$. Including the pairs incident with $x$ counts each distance to or from
+$x$ exactly $m$ times. Thus
+\[
+ W(D)\le m\sum_{v\ne x}\bigl(d(x,v)+d(v,x)\bigr)
+       =m^2+m\sum_{v\ne x}h(v).
+\]
+\key{Shortest paths.} For $v\in B$ take a shortest path $x=u_0,u_1,\ldots,u_h=v$ of length $h=h(v)$.
+For $i\ge 2$, the arc $x\to u_i$ would shorten the path. Thus $u_i\in B$
+and $h(u_i)=i$, since every prefix is shortest.
+For $2\le i<h$, the suffix from $u_i$ to $v$ saves $(1+h)-(h-i)=i+1$ over the walk through $x$.
+For $i=1$ it saves at least three, since $d(u_1,x)\ge2$. For $v\in A$ use
+the same argument in the reverse orientation, omitting $i=1$ to avoid double counting.
+This counts distinct ordered pairs in $B\times B$, $A\times B$ and $A\times A$.
+The total saving for $v$ is at least $\binom{h+1}{2}-3\ind{v\in A}$.
+
+\head{A further saving from the clique edges}
+Order a clique lying entirely in $A$ or entirely in $B$ by
+nondecreasing $h$, with values $h_1,\ldots,h_q$. Work in $D$ for $B$ and
+in its reverse for $A$. For each $j$, \emph{at most one} of the edges to earlier
+vertices has already been used in its own direction. Indeed, a shortest-path
+suffix of length one must be the last arc of the chosen path, and the height
+increases along it. Every other edge $ij$ with $i<j$ saves at least $h_i$ in
+its own direction, since the walk through $x$ costs at least $1+h_i$.
+Dropping the largest of the $j-1$ lower bounds for each $j$ gives an extra saving of at least
+\[
+  \sum_{j=2}^q\sum_{i=1}^{j-2} h_i
+    =\sum_{i=1}^q(q-i-1)_+h_i, \qquad y_+=\max\{y,0\}.
+\]
+If a group in $A$ or $B$ has $s$ vertices forming a clique apart from $e\in\{0,1\}$ exceptions,
+we may use $q=s-e$ and the sorted heights of the whole group, since these can
+only be smaller at each rank. If its $i$th height is at most $p+i$, define
+\[
+ F_e(s,p)=\sum_{i=1}^s\left[\bigl(m-(s-e-i-1)_+\bigr)(p+i)
+                               -\binom{p+i+1}{2}\right].
+\]
+After both savings, this group contributes at most $F_e(s,p)$ plus three per vertex
+in $A$ to the bound beyond $m^2$. Indeed, we may replace each height by $p+i$,
+since $ct-\binom{t+1}{2}$ is nondecreasing for integers $t\le c$ and
+$p+i\le m-(s-e-i-1)_+$ whenever $p+s\le m$.
+
+\head{Where the paths enter the cliques}
+Reverse $D$ if necessary so that $z\in B$. Name the sides so that a shortest
+$x$--$z$ path enters $z$ from $L$. Put $a=|A\cap L|$ and $b=|A\cap R|$, so
+$1\le a\le k$ and $0\le b\le k$.
+
+In each of $A\cap L$, $A\cap R$ and $B\cap(L\cup\{z\})$, the $i$th smallest
+height is at most $1+i$. Indeed, a shortest path from a vertex of $A$ to $x$
+cannot cross to the other clique, since $z\to x$. For a vertex of $B$ on the
+left, a shortest path from $x$ can stay on the left by using the fixed prefix
+to $z$ if it visits $z$. Thus, reading from $x$ in the appropriate orientation,
+all vertices after step one lie in the same group, with strictly increasing
+heights. At rank $i$ there are at most $i$ such vertices.
+
+For $B\cap R$ a shortest path from $x$ either stays on the right or enters it
+through $z$, with $h(z)\le k+1$. Counting the strictly increasing heights on the
+right gives the bound $k+1+i$. Applying the four bounds yields
+\[
+\begin{aligned}
+ W(D)&\le m^2+P(a)+Q(b),\\
+ P(a)&=3a+F_0(a,1)+F_1(k+1-a,1),\\
+ Q(b)&=3b+F_0(b,1)+F_0(k-b,k+1).
+\end{aligned}
+\]
+Summing the quadratics (with empty sums zero) gives, for $k\ge11$,
+\[
+\begin{aligned}
+ P(1)-P(a)&=\tfrac12(a-1)\big[(2k-3)(k-a)+k-6\big]-\ind{a=k}\ge0,\\
+ Q(0)-Q(b)&=\tfrac12 b(k^2-k+2b-6)+\ind{b>0}-(k+1)\ind{b=k}\ge0.
+\end{aligned}
+\]
+Hence $W(D)\le m^2+P(1)+Q(0)=(11k^3+60k^2+49k)/6$. Subtracting gives
+\[
+ W(D_0)-W(D)\ge \tfrac12 k(k^2-10k-7)-1\ge21.\qquad\square
+\]
+For $k=11$ the upper bound is $23^2+1298+1913=3740$. As $k\to\infty$ the ratio
+of the unrestricted maximum to the strong maximum is at least $14/11-o(1)$.
+
+\section{Conjectures 19 and 20. Forcing a long path}\label{force}
+
+Fang and Gao \cite{FG} asked whether, for any $k\ge3$, some three-colourable graph forces a directed path of length $k$ in every minimizer, and whether such a graph can exclude all minimizers induced by proper $k$-colourings. These are Conjectures~19 and~20 of \cite{KST}. Pomirleanu \cite{P} answered both affirmatively with a construction of order $O(k^4)$. Okechukwu \cite{O} proved a general forcing theorem, even allowing directed cycles.
+
+We use the suffix neighbourhoods of \cite{P} and the complete bipartite graph between auxiliary sets of \cite{O}. The change is to put \emph{all} edges between the odd and even positions of the path. This makes the cost of the intended orientation easy to protect locally. Each increasing pair of the same parity has a two-step route through a carefully chosen middle vertex, and each arc belongs to at most four of these routes.
+
+\begin{theorem}\label{fmain}
+Fix an integer $L\ge2$. Take pairwise disjoint sets $X=\{x_0,\ldots,x_L\}$, $S_1,\ldots,S_L$ and $T$, where $|S_i|=5$ and $|T|=6L$. Let $X$ induce the complete bipartite graph on its two parity classes, and let $S=\bigcup_{i=1}^L S_i$ and $T$ each be independent. Join every vertex of $S_i$ to all of $T$ and to $x_i,\ldots,x_L$. There are no further edges. The resulting graph $G_L$ has chromatic number three and order $12L+1$.
+
+Direct all edges out of $S$ and direct edges in $X$ towards the larger index, obtaining $D_0$. The only minimizers are $D_0$ and its reversal. If $P$ is the number of unordered pairs of distinct indices of the same parity, then
+\[
+ \Wmin(G_L)=|E(G_L)|+2P,\qquad P=\lfloor L^2/4\rfloor .
+\]
+More precisely, given any orientation $D$, reverse all arcs if necessary so that at least half the edges between $S$ and $T$ point into $T$. If $B$ edges of $X$ now point backwards, then
+\begin{equation}\label{stability}
+ W(D)\ \ge\ W(D_0)+2B .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use two colours on $X$, either of them on $T$, and a third on $S$. A vertex of $S_1$ forms a triangle with $x_1,x_2$. In $D_0$ each suffix is closed under forward movement. The only reachable ordered pairs other than arcs and diagonal pairs are the increasing pairs of equal parity in $X$, all at distance two. This gives the stated value.
+
+\smallskip\noindent\emph{Counting two-step routes.}
+In $D$ it suffices to find $P+B$ distinct ordered pairs at distance two, as the arcs always contribute $|E(G_L)|$. For each $i<j$ of equal parity put $d=(j-i)/2$ and let $f(d)$ be the largest odd integer at most $d$. Use the route
+\[
+ x_i\longrightarrow x_h\longrightarrow x_j,\qquad h=i+f(d).
+\]
+Its ends are nonadjacent. Count it if both steps are forward. Otherwise assign the lost pair to one of its backwards edges, whose larger index will be called $v$.
+
+An edge occurs on at most four routes. In the first position its span is $f(d)$, which determines $d$ up to two choices. In the second its span is $2d-f(d)$, also allowing at most two choices. Moreover, fewer than $L$ lost pairs can be assigned at any one larger index $v$. Indeed, at most $\lfloor v/2\rfloor$ routes have $j=v$, and when $h=v$ there are at most $L-v$ choices since $j-v=2d-f(d)\ge d$ and $d$ determines the pair for fixed $h$.
+
+\smallskip\noindent\emph{Paying for a backwards edge.}
+Let $b_v$ count backwards edges $x_v\to x_u$ with $u<v$, and let $a_v$ count lost pairs assigned at $v$. If $S_v$ sends all its edges at $x_v$ towards $x_v$, every such backwards edge gives five pairs $(s,x_u)$ at distance two via $x_v$, with $s\in S_v$. This supplies $5b_v\ge a_v+b_v$ pairs.
+
+Otherwise fix $s\in S_v$ with $x_v\to s$. If $s$ sends at least $3L/2$ edges into $T$, we have at least that many pairs $(x_v,t)$ via $s$. If fewer, let $T'$ consist of the vertices of $T$ pointing to $s$. There are at least $15L^2$ arcs from $S$ to $T$, and fewer than $5L\cdot3L/2$ of these can end outside $T'$. More precisely, if $r$ vertices of $S$ send an edge into $T'$ then
+\[
+ 15L^2\le r\cdot 6L+(5L-r)\cdot 3L/2,
+ \qquad r\ge 5L/3 .
+\]
+These $r$ vertices each reach $s$ in two steps. In either case we have at least $3L/2$ new pairs, sufficient since $a_v\le L-1$ and $b_v\le\lceil L/2\rceil$.
+
+The additional pairs are in $S\times X$, $X\times T$ or $S\times S$, respectively. In each class their first or last endpoint identifies $v$. None is an arc, and all are distinct. Their total number is at least $\sum_v(a_v+b_v)$, proving \eqref{stability}.
+
+This proves the minimum formula. In a minimizer $B=0$. Hence all $P$ original pairs have distance two, leaving no room for any other non-arc at positive distance. Every vertex of $S\cup T$ must be a source or a sink within the complete bipartite graph, since a mixed vertex would give such a pair. Our choice of reversal forces $S\to T$. An edge $X\to S$ would now give a two-step route into $T$. This proves uniqueness up to reversal.
+\end{proof}
+
+\begin{cor}
+Every minimizing orientation directs $x_0x_1\cdots x_L$ consistently. For $3\le k\le L$, every orientation induced by a proper $k$-colouring has index at least
+\[
+ \Wmin(G_L)+\frac{(L+1)^2/k-k}{4}.
+\]
+\end{cor}
+\begin{proof}
+The first statement follows immediately. For the second, direct each edge from the higher colour to the lower. Reversal just reverses the order of the colours. A colour used $t$ times in $X$ occurs on one parity only. Between its $i$th and $(i+1)$st occurrences choose an opposite-parity vertex. Depending on the colour order it forms a backward edge with all $i$ earlier occurrences or with all $t-i$ later ones. This counts at least $\sum_{i=1}^{t-1}\min(i,t-i)=\lfloor t^2/4\rfloor$ distinct backwards edges incident with that colour. Summing over the colours counts each edge at most twice. With multiplicities $t_c$, Cauchy--Schwarz gives
+\[
+ 2B\ge\sum_c \lfloor t_c^2/4\rfloor
+ \ge \tfrac14\big((L+1)^2/k-k\big).
+\]
+Apply \eqref{stability}.
+\end{proof}
+
+Thus $L=k$ answers both conjectures with the optimal order of growth in $k$. For a prescribed additive gap $r\ge1$ it suffices to take $L=\lceil\sqrt{k^2+4kr}\rceil$, using $O(k+\sqrt{kr})$ vertices.
+
+\section{Problem 24. How much distance can an orientation retain?}\label{comparison}
+We now turn to maximization on arbitrary connected graphs. Problem~24 asks for bounds on $\W(G)$ in terms of $W(G)$ alone, in particular whether both bounds can be linear.
+
+\begin{theorem}\label{wmain}
+For every connected graph $G$, putting $t=W(G)$, we have
+\[
+ \frac49 t\ \le\ \W(G)\ \le\ \frac12 t^{3/2}+O(t).
+\]
+Both leading constants are best possible. The lower coefficient is sharp even on trees, and the upper one is sharp even for graphs of diameter two. The best constant in a bound $\W(G)\le C t^{3/2}$ valid without an error term is $C=\sqrt3$.
+\end{theorem}
+
+\subsection{The upper coefficient}
+A dense graph can have a smaller undirected index at the same order. Its orientations must then pay for having many repeated distances equal to one. The following count quantifies the trade-off.
+
+\begin{lemma}\label{wedge}
+For any orientation of an $n$-vertex graph with $e$ edges,
+\[
+ \sum_v\big(d^+(v)^2+d^-(v)^2\big)
+ \le ne+\frac{2e^2}{3n}+O(n^2).
+\]
+\end{lemma}
+\begin{proof}
+Let $f_i$ count triples spanning $i$ edges. A pair of arcs with a common tail or a common head uses a triple with two or three edges. A triangle supports at most two such pairs. Hence the left side is at most
+\[
+ 2e+2f_2+4f_3=ne+f_3-f_1,
+\]
+since $(n-2)e=f_1+2f_2+3f_3$. On four vertices the number of triangles minus the number of one-edge triples is at most $4/3$ times the number of unordered pairs of disjoint edges. Indeed a positive difference requires $K_4$ or $K_4$ minus an edge, giving differences four and two, with three and two disjoint pairs, respectively. Summing over four-sets yields
+\[
+ (n-3)(f_3-f_1)\le\tfrac43\binom e2.
+\]
+This proves the assertion, using $e=O(n^2)$ and treating $n\le3$ separately.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{wmain}]
+At a vertex of outdegree $d>0$, set aside $d-1$ of the ones in its distance list. The remaining list has sum at most $\binom{n-d+1}{2}$. The resulting upper bound $\binom{n-d+1}{2}+d-1$ also holds for $d=0$. Sum over vertices and average with the reverse orientation. By Lemma~\ref{wedge},
+\begin{align*}
+ W(D)&\le \tfrac12 n^3-ne+\tfrac14\sum_v\big(d^+(v)^2+d^-(v)^2\big)+O(n^2)\\
+ &\le \tfrac12 n^3-\tfrac34 ne+\frac{e^2}{6n}+O(n^2)
+ \le \tfrac12(n^2-e)^{3/2}+O(n^2).
+\end{align*}
+For the last inequality use $(1-x)^{3/2}\ge1-3x/2+3x^2/8$ on $[0,1]$, by Taylor's theorem. Each nonedge has distance at least two, so $t\ge n(n-1)-e$, and $t\ge\binom n2$. This gives the asserted asymptotic upper bound. In fact there is slack of at least $e^2/(48n)$ before the $O(n^2)$ term. Thus a sequence with $t\to\infty$ and $W(D)\sim t^{3/2}/2$ must have $e=o(n^2)$, $t\sim n^2$ and $W(D)\sim U(n)$. To see this, first $t=O(n^2)$ by the cycle bound, so the slack forces $e=o(n^2)$. The two remaining assertions follow from $t\ge n(n-1)-e$ and the cycle bound again.
+
+For sharpness take a cycle on $n-1$ vertices and add a universal vertex. Direct the cycle consistently and make the universal vertex a sink. The cycle contributes $(n-1)\binom{n-1}2$ while $t\sim n^2$. Finally $W(D)\le n\binom n2\le nt\le\sqrt3\,t^{3/2}$ for $n\ge3$, with equality on a directed triangle. Orders one and two are immediate.
+\end{proof}
+
+\subsection{The lower coefficient}
+We construct an orientation in which the sum of the \emph{original} distances over pairs comparable by a directed path already reaches $4t/9$. Two requirements on a random cut arise naturally. Distances along the branches of a tree require each branch to see enough mass on the opposite side. Distances inside a central bridgeless subgraph require enough of a metric to cross the cut.
+
+\subsection{A cut with two guarantees}
+\begin{lemma}\label{cut}
+Let finitely many weights $w_i>0$ have sum $n$ and maximum at most $n/2$. There is a random bipartition of the indices with separation probabilities $p_{ij}$ such that
+\begin{align}
+ \sum_{j\ne i}w_jp_{ij}&\ge 4n/9\qquad\text{for every }i,\label{mass}\\
+ \sum_{i<j} w_iw_jp_{ij}d_{ij}&\ge \tfrac49\sum_{i<j} w_iw_jd_{ij}
+ \qquad\text{for every pseudometric }d.\label{metric}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Scale the weights to sum to $9$. We will split them into groups and use independent random cuts in the groups, interchanging the sides in each group by independent fair coins. Pairs in different groups are separated with probability $1/2$. Hence in a group of total weight $z$ it suffices to obtain
+\[
+ \text{expected opposite weight at each point}\ \ge (z-1)/2
+\]
+and \eqref{metric} restricted to that group. The same rule allows further subdivision, since the expected contribution from outside a subgroup of weight $z'$ in its parent is $(z-z')/2$.
+
+A singleton of weight at most one works. A point of weight $a$ and remaining mass $y$ with $y\le a\le y+1$ can simply be separated from all the others. Both sides have sufficient weight. The triangle inequality through that point bounds the metric sum within the remaining side by $y/a$ times the crossing sum, proving \eqref{metric}.
+
+First put all weights above one into a group. If there are none we are done. If its largest weight $a$ exceeds the sum of the others by more than one, add weights at most one until the remaining mass in this group first reaches $a-1$. This is possible since $a\le9/2$, and the remaining mass is then at most $a$. The preceding construction applies. Otherwise it remains to prove the following claim by induction on the number of points.
+
+\smallskip
+\noindent\emph{Claim.} A group of total weight $z\le9$, all weights above one and largest weight at most the sum of the others plus one, satisfies the two requirements.
+
+\smallskip
+Write $a$ for the largest weight and $y=z-a$. The case $a\ge y$ was handled above and includes all groups of order two. Assume $a<y$.
+
+\smallskip
+\noindent\emph{Three points.}
+Isolate point $i$ with probability
+\[
+ \pi_i=\frac{(z-2w_i)^{-1}}{S},\qquad S=\sum_{j=1}^3(z-2w_j)^{-1}.
+\]
+All denominators are positive. Each point sees expected opposite weight
+\[
+ \sum_j w_j\pi_j+(z-2w_i)\pi_i
+ =\frac z2-\frac1{2S}\ \ge\ \frac z2-\frac z{18}\ \ge\ \frac{z-1}2,
+\]
+since $S\ge9/z$ by Cauchy--Schwarz. The edge opposite $i$ is separated with probability $1-\pi_i$. Only the edge opposite a largest weight can fall below $4/9$. If the shortfall is $e=\pi_i-5/9>0$, both other edges have surplus at least $e$, as $\pi_i+\pi_j\le1$. Their weighted surplus pays for the shortfall by the triangle inequality and $w_i\ge w_j,w_k$.
+
+\smallskip
+\noindent\emph{At least four points.}
+Write the other $k\ge3$ weights as $b=b_1\ge b_2\ge\cdots\ge b_k$, and put
+\[
+ \delta=y-a>0,\qquad p=\frac{z-1}{2y}>\frac12 .
+\]
+If $b_{k-1}-b_k\le1$ and the remaining group after removing these two points still satisfies the claim's hypothesis, use induction on the two groups. Otherwise there are two cases.
+\begin{enumerate}
+\item If $b_{k-1}-b_k\le1$, the remaining largest weight is too large. Thus
+\[
+ a>b+1,\qquad \delta+1<b_{k-1}+b_k\le 2y/k,
+\]
+so $p>1-1/k$ and $y-b\ge\delta+1$.
+\item If $b_{k-1}-b_k>1$, then $b_{k-1}>2$. Since $z\le9$ we must have $k=3$, and $y-b>3$. When $p\le2/3$, split the four points uniformly into two pairs. All separation probabilities are $2/3$, and the least expected opposite mass is $2y/3\ge(z-1)/2$. Otherwise again $p>1-1/k$.
+\end{enumerate}
+
+In the remaining cases put all $k$ points across from $a$, except that with probability $k(1-p)$ we move one uniformly random point back to the side of $a$. Each is separated from $a$ with probability $p$, and two of them with probability $q=2(1-p)$. The largest point sees $py=(z-1)/2$. Every other point sees at least $pa+q(y-b)$. To see that this is at least $py$, note that
+\[
+ \frac qp=\frac{2(\delta+1)}{z-1}\ge\frac{\delta+1}{4}.
+\]
+In the first case $(\delta+1)(y-b)\ge(\delta+1)^2\ge4\delta$. In the second, $u=y-b>3$ and $\delta\le u$, so $4\delta/(\delta+1)\le4u/(u+1)\le u$.
+
+Finally let $X$ be the weighted metric sum incident with $a$ and $Y$ the sum among the other points. The triangle inequality gives $Y\le(y/a)X$. Since $p\ge q$ in the remaining cases,
+\[
+ pX+qY\ \ge\ \frac{pa+qy}{z}(X+Y),\qquad
+ pa+qy\ \ge\ p\big(a+2(1-p)y\big)=p(y+1)\ge z/2 .
+\]
+This completes the induction and proves the lemma.
+\end{proof}
+
+\subsection{Orienting the graph}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{wmain}]
+Assume $n=|V(G)|\ge2$. Remove the bridges and contract each remaining connected component to a node weighted by its order. The resulting tree has a weighted centroid, a node whose removal leaves components of weight at most $n/2$. One finds it by moving towards any side of weight above $n/2$ until no such side remains. Let $B$ be the subgraph corresponding to this node.
+
+Partition $V(G)$ into one part for each branch of the tree at the centroid and one singleton for each vertex of $B$. Each branch is attached by a unique bridge to some $c_i\in B$. For a singleton let $c_i$ be its vertex. Write $w_i$ for the part size and $r(v)=d_G(v,c_i)$ in part $i$. Put $d_{ij}=d_G(c_i,c_j)$, a pseudometric since attachment vertices can coincide. For $u,v$ in different parts their distance is
+\[
+ r(u)+d_{ij}+r(v),
+\]
+and within one part it is at most $r(u)+r(v)$. Hence
+\begin{equation}\label{upper}
+ W(G)\le(n-1)\sum_v r(v)+\sum_{i<j} w_iw_jd_{ij}.
+\end{equation}
+
+Take the random cut of Lemma~\ref{cut}. Strongly orient every bridgeless component, using Robbins' theorem \cite{Robbins}. In branches on one side direct all bridges towards $B$, and on the other side direct all bridges away from $B$. Every pair in different sides is now joined by a directed path from the first side to the second, including when one or both parts are singletons of $B$. Its length is at least the undirected distance. Thus
+\[
+ \E W(D)\ \ge\ \frac{4n}{9}\sum_v r(v)
+ +\frac49\sum_{i<j}w_iw_jd_{ij}\ \ge\ \frac49 W(G),
+\]
+where the two terms use \eqref{mass} and \eqref{metric}, respectively.
+\end{proof}
+
+\subsection{Sharpness on trees}
+Start with a centre adjacent to three hubs. At each hub grow $k$ disjoint arms of length $k$, and attach $k^2$ new leaves to the tip of each arm. There are $Q=k^3$ leaves per hub and $O(k^2)$ other vertices. Pairs involving a nonleaf or two leaves of the same arm contribute $o(kQ^2)$ even if all are joined by directed paths. The remaining pairs have distance $2k+O(1)$, so $W(G)\sim 9kQ^2$.
+
+Fix an orientation. If all three central edges point the same way relative to the centre, no two leaves at different hubs can communicate. Otherwise reverse all arcs and relabel as necessary so that the first two hubs point towards the centre and the third points away. Let $x_1,x_2$ be the proportions of leaves at the first two hubs reaching their own hub, and $z$ the proportion of leaves reachable from the third hub in its own branch.
+
+Among leaves on different arms of the same hub, a directed path requires one leaf to reach the hub and the other to be reachable from it. These two sets are disjoint, giving at most $Q^2/4$ pairs per hub in the all-in or all-out case. In the other case the number of comparable leaf pairs on distinct arms, divided by $Q^2$, is at most
+\[
+ x_1(1-x_1)+x_2(1-x_2)+z(1-z)+(x_1+x_2)z
+ \ \le\ \frac{(1+z)^2}2+z(1-z)\ \le\ 2.
+\]
+Only one direction of any tree path can contribute. Thus $\W(G)\le(4+o(1))kQ^2$, establishing sharpness.
+
+\section{Problem 23. How much does a product gain?}\label{prod}
+The Cartesian product $G\square H$ has vertex set $V(G)\times V(H)$. An edge changes just one coordinate along an edge of the corresponding factor. We write $g=|G|$ and $h=|H|$. For an orientation $D$ write $\tau(D)$ for the number of reachable ordered pairs, including the diagonal. For fixed orientations $D,E$ on $G,H$, orient every layer in the corresponding direction. For this orientation of the product,
+\begin{equation}\label{identity}
+ W(D\square E)=W(D)\tau(E)+\tau(D)W(E).
+\end{equation}
+Both projected paths are necessary, and concatenating paths in the two coordinates attains the sum of their lengths. In particular one may replace $\tau(D)$ by $g^2$ when $D$ is strong.
+
+Theorem~22 of \cite{KST}, attributed there to \cite{KSS}, displays $\W(G)\tau(H)+g^2\W(H)$. For an undirected connected $H$ one has $\tau(H)=h^2$. Taking reachability in a chosen orientation can only reduce this term. We compare throughout with the larger benchmark
+\[
+ B(G,H)=h^2\W(G)+g^2\W(H)=(gh)^2(w(G)+w(H)).
+\]
+Formula~\eqref{identity} by itself proves the bound with $B$ when both factors have strong maximizers. Singleton factors give equality. For disconnected graphs the literal unrestricted statement needs a hypothesis. If $G=2K_1$ and $H=K_2$, the maximum for their product is two, yet $g^2\W(H)=4$. One can sum connected-product estimates over pairs of components.
+
+\subsection{One entrance to each subtree}
+The first finite bound exploits variation between layers. Let $T$ be a rooted depth-first spanning tree of $H$. Every edge of $H$ outside $T$ joins an ancestor to a descendant, since a depth-first search finishes a subtree before leaving it.
+
+\begin{theorem}\label{gates}
+Let $g,h\ge2$. For any strong orientation $D$ of $G$,
+\begin{equation}\label{gateineq}
+ \W(G\square H)\ge \big(h^2+W(T)\big) W(D)+2g^2 W(H).
+\end{equation}
+If $w(G)\ge w(H)$ and $G$ has a strong maximizer, then
+\[
+ \W(G\square H)\ge B(G,H)+g^2\frac{h-1}{2}> B(G,H).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $D$ in every $G$-layer. For each tree edge $e$ choose a vertex $a_e$ independently and uniformly in $G$. In the copy indexed by $a_e$ direct $e$ from parent to child. In every other copy direct it towards the parent. Direct all non-tree edges of $H$ towards the ancestor in every copy. This orientation is strong because either direction of any tree step is available after moving in a $G$-layer.
+
+Fix $x,y\in H$. Let $e_1,\ldots,e_t$ be the descending tree edges from the lowest common ancestor of $x,y$ to $y$, in that order. Each subtree on the way to $y$ has a unique entrance. A walk from $(u,x)$ to $(v,y)$ must therefore visit first coordinates
+\[
+ u,\ a_{e_1},\ldots,a_{e_t},\ v
+\]
+in this order, possibly with repetitions. The number of steps in $G$ is at least the sum of the $D$-distances between consecutive listed vertices. Averaging over the choices and summing over $u,v$ gives $(t+1)W(D)$. There are at least $d_H(x,y)$ steps in $H$. For the reverse ordered pair the number of descending edges is $d_T(x,y)-t$. Summation proves \eqref{gateineq}.
+
+Each edge of $T$ separates at least $h-1$ unordered pairs, so $W(T)\ge(h-1)^2$. Also $2W(H)\ge h(h-1)$ and $w(H)\le(h-1)/2$. For a maximizing $D$ the excess over $B$, divided by $g^2$, is at least
+\[
+ (h-1)^2 w(G)+h(h-1)-h^2w(H)
+ \ge h(h-1)-(2h-1)w(H)\ge (h-1)/2.
+\]
+
+\end{proof}
+
+\subsection{An acyclic maximizer in one factor}
+There is a complementary way to use trees when the maximizer has no directed cycles. Put
+\[
+ a(G)=\max_{r,T}\frac{1}{g}\sum_{x\in G} d_T(r,x),
+\]
+where $T$ ranges over the spanning trees of $G$ and $r$ over their vertices.
+
+\begin{prop}\label{acycprod}
+Let $g,h\ge2$. If some maximizing orientation of $G$ is acyclic and $\W(H)\le 2W(H)$, then $\W(G\square H)> B(G,H)$. In particular the other factor can be any tree.
+\end{prop}
+\begin{proof}
+For an acyclic orientation $D$ and any $v$, take shortest-path trees from $v$ and into $v$ on the vertices reachable in the respective directions. They meet only in $v$, so their union extends to a spanning tree. Consequently
+\[
+ \sum_x (d_D(v,x)+d_D(x,v))\le g a(G).
+\]
+Summing shows $2w(G)\le a(G)$ if $D$ maximizes.
+
+Choose $r,T$ attaining $a(G)$ and write $l(x)=d_T(r,x)$. Take a spanning tree of $H$ with colour classes $L,R$ of sizes $p,q$. In every $G$-layer indexed by $L$ direct $T$ towards $r$, and all extra edges towards greater depth, breaking ties arbitrarily. In every layer indexed by $R$ use the reversal. Order $H$ with $R$ before $L$. Orient all $H$-edges in increasing order except at first coordinate $r$, where the order is reversed. This is strong. Indeed each tree edge in $H$ gives a strong prism. In the $R$-layer one can move from the root to any nonroot vertex, cross to $L$, return to the root there, and cross back. These walks cover the prism.
+
+Whenever the second coordinate decreases overall, a walk must visit first coordinate $r$. If it starts in $L$, it stays in $L$ until first reaching $r$ and needs at least $l(x)$ steps in $G$ from its initial first coordinate $x$. If it ends in $R$, it needs at least $l(y)$ steps in $G$ after its last visit to $r$, where $y$ is its final first coordinate. Counting the two requirements gives
+\[
+ w(G\square H)\ge \frac{2pq+\binom p2+\binom q2}{h^2}a(G)+\frac{2W(H)}{h^2}.
+\]
+The coefficient is $1/2+(pq-h/2)/h^2\ge1/2$. The inequality is strict since it omits all $G$-steps for pairs in a common layer with distinct first coordinates. This proves the proposition. In a tree each unordered pair contributes at most its undirected distance.
+\end{proof}
+
+\subsection{Two traceable factors}
+Call a graph traceable if it has a Hamiltonian path. No assumption on strong maximizers is needed for the following result.
+\begin{theorem}\label{trace}
+If $G,H$ are traceable of orders at least two, then $\W(G\square H)> B(G,H)$.
+\end{theorem}
+\begin{proof}
+A snake through the successive layers gives a Hamiltonian path of the product. Direct its edges forwards and every other edge backwards. The forward distances sum to $\binom{N+1}{3}$, where $N=gh$, since an arc can increase the index by at most one. Every proper initial cut is crossed by a second edge, since every edge is in a square. Thus the last vertex can reach the first. Indeed its reachable set is a suffix, and a proper suffix has an arc leaving it. Every reverse distance is therefore at least one, and at least two on nonedges. There are at least $N(g-1)(h-1)/2$ nonedges. It follows that
+\begin{equation}\label{snakebound}
+ w(G\square H)\ge \frac N6+\frac12-\frac{2}{3N}
+            +\frac{(g-1)(h-1)}{2N}.
+\end{equation}
+When $g,h\ge3$ this exceeds $(g+h-2)/2$, since the difference is
+$(g-3)(h-3)/6+\big(3(g-1)(h-1)-4\big)/(6N)$. This settles these orders.
+
+Let $H=K_2$. We use a second construction, valid for any $G$. Let $D$ attain $\W(G)$, and put $I=\sum_C W(D[C])$, summed over its strong components. We claim
+\begin{equation}\label{prism}
+ \W(G\square K_2)\ge4\W(G)+I+g,\qquad
+ \W(G)-I\le\binom{g+1}{3}.
+\end{equation}
+Put $D$ in both layers. In every nonsingleton component use the construction of Theorem~\ref{gates} with $H=K_2$. In particular the expected internal contribution is at least $5W(D[C])+2|C|^2$. At singleton components direct the matching edge by an independent fair coin. Each contributes one.
+
+For $u,v$ in different components with $d_D(u,v)=d>0$, project every path between their copies onto $G$. Its length is at least $d$, plus one if the copies are in different layers. If some directed $u$--$v$ path meets a nonsingleton component, both switches are possible there. Otherwise fix a geodesic. For each specified change of layer, the probability of finding a suitable switch on this geodesic is $1-2^{-(d+1)}$. In either case the expected contribution is at least
+\[
+ 2d+2(d+1)(1-2^{-(d+1)})\ge4d.
+\]
+Summing proves the first inequality.
+
+The second inequality follows immediately from Lemma~\ref{transfers}.
+
+If $I\ge g^2$, \eqref{prism} gives the required strict inequality. Otherwise
+\[
+ w(G)+w(K_2)<g/6-1/(6g)+5/4.
+\]
+At $N=2g$ the right side of \eqref{snakebound} exceeds this last expression by $g/6-1/2-5/(12g)$, which is positive for $g\ge4$. For $g=2,3$ substitute $w(K_2)=1/4$ and $w(G)\le(g-1)/2$ directly in \eqref{snakebound}.
+\end{proof}
+
+\subsection{The sharp order of the gain}
+
+For a connected graph $X$ define $\ell_X(x,y)$ to be the maximum length of a simple $x$--$y$ path, with $\ell_X(x,x)=0$. Write
+\[
+ \Lavg(X)=|X|^{-2}\sum_{x,y}\ell_X(x,y),\qquad |X|=|V(X)|.
+\]
+In particular $\W(X)\le |X|^2\Lavg(X)$. All constants below are absolute.
+
+\begin{theorem}\label{prodmain}
+Let $G,H$ be connected of orders $g,h\ge2$, and put $N=gh$ and $s=\min(g,h)$. Then
+\begin{equation}\label{mainineq}
+ \W(G\square H)\ \gtrsim\ N^2s\big(\Lavg(G)+\Lavg(H)\big)
+ \ \ge\ s\big(h^2\W(G)+g^2\W(H)\big).
+\end{equation}
+Here $X\gtrsim Y$ means $X\ge cY$ for some absolute $c>0$.
+\end{theorem}
+
+Theorem~\ref{prodmain} improves the scale of the benchmark by a factor tending to infinity whenever both orders grow. In fact
+\[
+ \inf_{\substack{|G|=g,\ |H|=h\\G,H\ {\rm connected}}}
+ \frac{\W(G\square H)}{h^2\W(G)+g^2\W(H)}
+ =\Theta(s).
+\]
+For the upper estimate take paths. A directed path gives $\W(P_g)=\binom{g+1}3$, while every $N$-vertex orientation has Wiener index at most $N\binom N2$, by consecutiveness of the positive distances from each vertex. This determines the order of the best multiplier. 
+
+\begin{cor}\label{orders}
+At fixed orders $g,h\ge2$, the minimum of $\W(G\square H)$ over connected factors is $\Theta(sN^2)$.
+\end{cor}
+\begin{proof}
+For the lower bound use $\Lavg(X)\ge1-1/|X|$. For the upper bound take two stars, with $g=s\le h$. Deleting the $s$ vertices above the centre of the larger star leaves disjoint copies of the smaller star. A simple path visits at most $s+1$ remaining segments, each of order at most three. Its order is at most $4s+3$.
+\end{proof}
+
+\subsection{Cycles from tours of a tree}
+\begin{lemma}\label{cycles}
+Let $U,V$ be connected with $2\le k=|U|\le v=|V|$. Then $U\square V$ has a simple cycle of length $\Omega(k\Lavg(V))$.
+\end{lemma}
+\begin{proof}
+Let $p$ be the order of a longest path in $V$, so $\Lavg(V)\le p-1$. Use a spanning tree $T$ of $U$. We call $\{x\}\times V$ a row and $U\times\{y\}$ a column.
+
+\smallskip\noindent\emph{When $p\ge v/2$.}
+For $p<4$ a square suffices. Otherwise take a subtree on $t$ vertices, where $t$ is the largest even integer at most $\min(k,p/2)$. Thus $t=\Omega(k)$. Root this subtree at a leaf and list its vertices $x_1,\ldots,x_t$ in depth-first preorder. Use the $p$ vertices of the chosen path as consecutive columns numbered from $1$ to $p$. For $1\le i\le t$ connect $x_i$ to $x_{i+1}$ in the tree, with $x_{t+1}=x_1$, using column
+\[
+ c_{2j-1}=p-t/2+j,\qquad c_{2j}=t/2+1-j\qquad(1\le j\le t/2).
+\]
+In row $x_i$ join columns $c_{i-1}$ and $c_i$ along the given path, where $c_0=c_t$. This is a simple cycle. Indeed the connecting tree paths use distinct columns. Each internal vertex of the connector from $x_i$ to $x_{i+1}$ occurs earlier than $x_i$ in preorder. This holds also for the last connector back to the root. The root is a leaf, so it is never internal. At any other such earlier vertex both ends of the row segment were chosen before $c_i$. A new column lies strictly outside the interval of all preceding columns. This prevents every unintended intersection. Each row segment has length at least $p-t+1$, giving $\Omega(kp)$ in total.
+
+\smallskip\noindent\emph{When $p<v/2$.}
+Take a plane drawing of $T$ and walk around it, traversing each edge once in each direction. Between consecutive leaves in this cyclic tour the walk is a simple path, since it never immediately reverses away from a leaf. Give these paths distinct uniformly sampled columns of $V$, without replacement. At a leaf join the two columns by a longest simple path in its row. This gives a simple cycle. The column paths are disjoint, and the leaf rows have no other visits. If there are $L\ge k/8$ leaves, its expected length is at least $L\Lavg(V)$, since each pair of successive columns is a uniform ordered pair of distinct vertices.
+
+Suppose $L<k/8$. The tree has at most $L-2$ branching vertices. Its degree-two vertices occur in at most $2L-3$ chains, obtained from the edges after suppressing those vertices. Pair consecutive degree-two vertices disjointly along each chain. This produces at least $(k-4L+5)/2$ pairs.
+
+For each pair $x,x'$ the tour passes along $xx'$ in two distinct columns $a,b$. Choose one of the two passages in advance, say the one in $a$. Choose, depending only on $a$, a simple path from $a$ of length at least $(p-1)/2$ in $V$. Such a path follows a shortest route to the fixed longest path and then continues to its farther end. If $b$ is off this chosen path, replace the step between the two rows in column $a$ by going out along the chosen path in one row, crossing to the other row at its end, and returning in that row. The second passage in $b$ is untouched. Distinct pairs occupy disjoint rows, and no other part of the tour uses these rows. Conditionally on $a$, the probability of avoiding $b$ is at least $(v-p)/(v-1)\ge1/2$. The expected gain is therefore $\Omega(kp)$, completing the proof.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.56cm,y=0.56cm,line cap=round,>=stealth]
+\foreach \x in {0,10.8}{
+\foreach \y in {0,2}{
+\draw[black!20] (\x,\y)--(\x+7,\y);
+\foreach \j in {0,...,7}{\fill[black!30] (\x+\j,\y) circle(1.15pt);}}
+\draw[sea,very thick,->] (\x+1,0)--(\x+1,2);
+\node[below,text=sea] at (\x+1,0){$b$};
+\node[below,text=brick] at (\x+3,0){$a$};}
+\node[left] at (0,2){$x$};
+\node[left] at (0,0){$x'$};
+\draw[brick,very thick,->] (3,2)--(3,0);
+\draw[ink,->,thick] (8,1)--(9.8,1);
+\draw[brick,very thick,->] (13.8,2)--(17.8,2)--(17.8,0)--(13.8,0);
+\end{tikzpicture}
+\caption{A detour in two consecutive degree-two rows. The chosen path in the second factor avoids $b$, leaving the return passage free.}
+\end{figure}
+
+\subsection{Making room for the two ends}
+We need two spare columns while preserving long paths. The following observation handles the case in which a small set of vertices belongs to many of the paths contributing to $\Lavg$.
+
+\begin{lemma}\label{spare}
+Let $V$ be connected on $v\ge 100$ vertices. There exist distinct $a,b$ such that $V'=V-\{a,b\}$ is connected and each of $a,b$ has a neighbour in $V'$. Moreover $\Lavg(V')\gtrsim \Lavg(V)$.
+\end{lemma}
+\begin{proof}
+Again let $p$ be the order of a longest path. For $p\ge v/100$, delete two leaves of a spanning tree. Some segment of the path in $V'$ has order at least $(p-2)/3$. If $p\ge 8$, just the pairs on that segment give $\Lavg(V')\gtrsim p^3/v^2\gtrsim p$. For smaller $p$ the claim follows from $\Lavg(V')\ge1/2$.
+
+Now let $p<v/100$. Choose one longest path per ordered pair of distinct vertices, weighted by its length. We show how to delete a non-cut vertex, avoiding one prescribed vertex if necessary, while destroying at most a quarter of the total weight. The argument works in either of the two successive graphs, with arbitrary nonnegative weights on the surviving paths.
+
+If the current graph has at least $16$ end blocks, select one non-cut vertex in each, avoiding the prescribed vertex by skipping its block if necessary. A simple path can contain selected vertices in at most two end blocks, since it must have an endpoint in each such block. Averaging over at least $15$ choices suffices. Otherwise there are at most $16p$ cut vertices. Indeed, in the block-cut tree rooted at a block, every cut vertex lies on some route to a leaf block, and all cut vertices of each route occur along a single simple path of the graph. The same bound holds trivially for a graph with no cut vertex. More than half the vertices remain eligible, and each path meets at most $p$ of them. Averaging again gives the assertion.
+
+Delete $a$ in this way, then $b$, protecting a neighbour of $a$ in the second step. Both have neighbours in the remaining connected graph. At least $(3/4)^2$ of the total weighted path length survives, which proves the lemma after division by $|V'|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prodmain}]
+Call the factors $U,V$ with orders $u,v$ in either order. We prove $\W(U\square V)\gtrsim N^2 s\Lavg(V)$ and then interchange the factors.
+
+We use the following observation. Suppose there are disjoint connected sets $A,B$ of size $\Omega(N)$ and a simple path between them with all internal vertices outside the sets. Contract the sets provisionally for the purpose of numbering the path from $0$ to its length $d$. Give all vertices of $A$ number $0$, all of $B$ number $d$, and any unused vertices number zero. Direct the path forwards, a spanning tree of $A$ towards its endpoint and a spanning tree of $B$ away from its endpoint. Direct all remaining edges towards the smaller number, breaking ties arbitrarily. Every ordered pair in $A\times B$ is reachable and each step gains at most one, so $W\ge |A||B|d$.
+
+Suppose $s\ge100$. Take $V',a,b$ from Lemma~\ref{spare} and choose a connected induced subgraph $U'$ of order $\lfloor s/2\rfloor$. Split $V(U)\setminus V(U')$ into two sets $X,Y$ as evenly as possible. Put
+\[
+ A=(V(U)\times\{a\})\cup(X\times V(V')),\qquad
+ B=(V(U)\times\{b\})\cup(Y\times V(V')).
+\]
+Both sets are connected, disjoint, and of size $\Omega(N)$. They avoid $U'\square V'$, which contains a cycle of length $\Omega(s\Lavg(V))$ by Lemma~\ref{cycles}. Pick distinct vertices of the subproduct adjacent respectively to $A$ and $B$, using two different first coordinates. The subproduct is 2-connected because after deletion of any one vertex the intact rows and columns form a connected union containing every remaining vertex. By the vertex form of Menger's theorem, two disjoint paths link the selected vertices to distinct vertices of the cycle. Stop each at its first contact, allowing length zero. The longer of the two intervening cycle arcs now gives the required path from $A$ to $B$.
+
+If $s<100$ and $v=s$, then $s\Lavg(V)$ is bounded. The product is connected and every edge is in a square. Thus it has a strong orientation and its index is at least $N(N-1)$. If $u=s<100$, extend a longest path of $V$ to a spanning tree. Remove a middle edge of that path and take the larger of the two resulting tree components $X$. Choose adjacent $x,y\in U$. Use $\{x\}\times X$ and $\{y\}\times X$ for $A,B$. From the incident end of the deleted edge in $X$, follow the path to its far end outside $X$ in row $x$, cross there to row $y$ and return. This gives length at least $p-1\ge\Lavg(V)$, where $p$ is the path order. Since $s$ is bounded, this suffices.
+\end{proof}
+
+\subsection{Prescribing the longest paths}\label{longest}
+The same construction determines the order of the minimum even if we prescribe two more parameters. Here the order of a path counts its vertices.
+
+\begin{cor}\label{brooms}
+Suppose $G,H$ have orders $g,h\ge2$ and their longest paths have orders $p,q$. For every feasible choice of these four integers,
+\[
+ \min_{G,H} w(G\square H)
+ =\Theta\!\big(s+p\min\{p,h\}+q\min\{q,g\}\big),
+ \qquad s=\min\{g,h\}.
+\]
+\end{cor}
+\begin{proof}
+The term $s$ follows from Corollary~\ref{orders}. To obtain the term in $p$, use $V=G$ and $U=H$ in the proof of Theorem~\ref{prodmain}. For $s\ge100$ the deletion of the two spare vertices leaves a segment of order $p'\ge(p-2)/3$ on a longest path in $G$. For $p\ge8$ apply Lemma~\ref{cycles} to this segment and a connected subset of $U'$ of order $\min\{|U'|,p'\}$. This gives a cycle of length $\Omega(p\min\{p,h\})$ since $\Lavg(P_{p'})=(p'^2-1)/(3p')$. Use the same disjoint links in the full $U'\square V'$. Bounded $p$ is immediate. For $s<100$, either $p$ is bounded or the two-row construction there gives $\Omega(p)$, as required. Interchange the factors for the term in $q$.
+
+Suppose $g\le h$. For the upper bound take a broom for each factor. In $G$ take a centre, one arm of length $p-2$ and $g-p+1$ additional leaves at the centre. Construct $H$ analogously. These prescriptions include $K_2$ when the path order is two. We bound the order of any simple path in their product.
+
+Delete the $g$ vertices over the centre of $H$, breaking the path into at most $g+1$ segments. Consider first the segments in copies of $G$ over the additional leaves of $H$. If both ends project to additional leaves of $G$, such a segment has order at most three. Except for the two global endpoints, each other end is adjacent along the path to one of the $p-1$ deleted vertices projecting to the arm or centre of $G$. Each of these accommodates at most two such ends. Thus all leaf copies together account for $O(g+p^2)$ vertices.
+
+The part above the arm of $H$ has at most $gq$ vertices, sufficient if $q\ge g$. For $q<g$ remove also the $q-2$ vertices of this part over the centre of $G$. The two arms together account for at most $pq$ vertices. Each remaining copy of the $H$-arm above an additional leaf of $G$ has only one edge to the original deleted column. Consequently each nonempty path segment in such a copy must touch a global endpoint or use an edge to the second deleted set. There are $O(q)$ such segments of order at most $q$. The bound now follows from $2pq\le p^2+q^2$ and the fact that every shortest directed path is simple.
+\end{proof}
+
+\subsection{An exact bound using the undirected indices}
+The previous bounds optimize the order of growth. For small factors it is useful to have an explicit inequality with a nontrivial equality case. Let $e(X)$ count the edges of $X$ and $f(X)$ those lying in no triangle. Write $W(X)$ for the undirected sum over unordered pairs.
+
+\begin{prop}
+For connected factors of orders $g,h\ge2$,
+\begin{align*}
+ \W(G\square H)\ \ge\ &2h^2W(G)+2g^2W(H)\\
+ &+h\big(e(G)+f(G)\big)+g\big(e(H)+f(H)\big).
+\end{align*}
+Equality holds exactly when $G=H=K_2$.
+\end{prop}
+\begin{proof}
+Every edge of $X=G\square H$ lies in a square. Thus $X$ is bridgeless and admits a strong orientation by Robbins' theorem \cite{Robbins}. In such an orientation each pair contributes at least twice its undirected distance. An edge contributes at least three, and at least four when it belongs to no triangle. Summing gives $2W(X)+e(X)+f(X)$. Undirected distances add in the product, and triangles lie in layers, so this is the stated expression.
+
+A directed four-cycle attains the universal bound $4\binom42=24$, equal to the displayed lower bound. If a factor has at least three vertices, the product contains a copy of $P_3\square K_2$. Direct its perimeter as a six-cycle. This extends to a strong orientation, since contracting the cycle preserves bridgelessness, and one can strongly orient the contraction and then expand the directed cycle. Extra edges within the cycle vertex set may be oriented arbitrarily.
+
+At least one of the two squares of this ladder is not a directed cycle, whatever the direction of their common edge. For opposite corners of a product square there are exactly two undirected paths of length two, both inside the square. Directed paths of length two both ways would force a directed square. Hence the chosen square gives strict inequality on a diagonal.
+\end{proof}
+
+\section{Problems 25 and 27. The deficit of a grid}\label{grids}
+
+Knor and \v Skrekovski \cite{KS} gave a comb orientation of an even-sided grid. Its leading constant is $1/6$ when the sides are comparable. They asked whether its ratio to the optimum could tend to one, and whether every optimal orientation is strong. Both questions have negative answers. 
+
+\begin{theorem}\label{gmain}
+Let $2\le m\le n$ and $N=mn$. Uniformly as $N\to\infty$,
+\begin{equation}\label{gap}
+ U(N)-\W(\gr)=\Theta\bigl(N^{8/3}+N^3/m\bigr).
+\end{equation}
+There is an absolute $c>0$ such that every strong orientation of a sufficiently large grid satisfies $W(D)\le U(N)-cN^3$.
+\end{theorem}
+
+Consequently, as $m,n\to\infty$, the answer to Problem~25 is $1/2$, and the comb achieves asymptotically one third of the maximum on comparable sides where it is defined. For Question~27, \emph{no} maximizing orientation is strong for sufficiently large $m$. If Problem~25 is read uniformly over all $m,n\ge2$ with $mn\to\infty$, the answer changes.
+\begin{theorem}\label{uniform}
+For $2\le m\le n$ we have $\W(\gr)\ge N^3/3-O(N^3/\sqrt n)$ with an absolute implied constant. The coefficient $1/3$ is best possible uniformly.
+\end{theorem}
+
+Subsections~\ref{construct} and \ref{wind} suffice for the limit as both sides grow and Question~27. Subsection~\ref{boundary} proves the matching error term. Subsection~\ref{narrow} treats bounded widths. Problem~26 is treated in Section~\ref{exact} and Appendix~\ref{app}.
+
+\subsection{A cycle of rectangles}\label{construct}
+A useful way to keep large distances is to give each of many small regions only one entrance and one exit. The extra edges inside each region then have very little effect.
+
+\begin{lemma}\label{blocks}
+Suppose an induced subgraph of $G$ has a spanning cycle of length $L$, divided into consecutive intervals of orders $b_1,\ldots,b_k$. Suppose every chord has both ends in a single interval. Then
+\[
+ \W(G)\ \ge\ U(L)-L\sum_i\binom{b_i}{2}.
+\]
+\end{lemma}
+\begin{proof}
+Direct the cycle consistently, and direct each chord backwards in its own interval. Direct all edges from the cycle to its complement outwards and orient the remaining edges arbitrarily. A path between cycle vertices stays on the cycle vertex set. To pass through an interval it must visit every vertex of that interval in order, since each step increases the local index by at most one. The same applies to the final part of the starting interval and the initial part of the ending interval. Only a pair in the same interval going from a later vertex to an earlier one can save distance, and it saves at most $L$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.46cm,y=-0.46cm,line cap=round,line join=round,>=Stealth]
+\foreach \x in {0,4,8,12} \foreach \y in {0,4}{
+\draw[sea!35,fill=sea!5,rounded corners=1.5pt] (\x-.36,\y-.36) rectangle (\x+2.36,\y+2.36);}
+\foreach \x in {0,...,14} \foreach \y in {0,...,6}{
+\fill[black!25] (\x,\y) circle (.94pt);}
+\draw[sea,thick] (0,2)--(0,1);
+\draw[sea,thick,->] (0,1)--(0,0);
+\draw[sea,thick] (0,0)--(1,0);
+\draw[sea,thick] (1,0)--(2,0);
+\draw[sea,thick] (2,0)--(2,1);
+\draw[sea,thick] (2,1)--(1,1);
+\draw[sea,thick,->] (1,1)--(1,2);
+\draw[sea,thick] (1,2)--(2,2);
+\draw[brick,thick] (2,2)--(3,2);
+\draw[brick,thick,->] (3,2)--(4,2);
+\draw[sea,thick] (4,2)--(4,1);
+\draw[sea,thick,->] (4,1)--(4,0);
+\draw[sea,thick] (4,0)--(5,0);
+\draw[sea,thick] (5,0)--(6,0);
+\draw[sea,thick] (6,0)--(6,1);
+\draw[sea,thick] (6,1)--(5,1);
+\draw[sea,thick,->] (5,1)--(5,2);
+\draw[sea,thick] (5,2)--(6,2);
+\draw[brick,thick] (6,2)--(7,2);
+\draw[brick,thick,->] (7,2)--(8,2);
+\draw[sea,thick] (8,2)--(8,1);
+\draw[sea,thick,->] (8,1)--(8,0);
+\draw[sea,thick] (8,0)--(9,0);
+\draw[sea,thick] (9,0)--(10,0);
+\draw[sea,thick] (10,0)--(10,1);
+\draw[sea,thick] (10,1)--(9,1);
+\draw[sea,thick,->] (9,1)--(9,2);
+\draw[sea,thick] (9,2)--(10,2);
+\draw[brick,thick] (10,2)--(11,2);
+\draw[brick,thick,->] (11,2)--(12,2);
+\draw[sea,thick] (12,2)--(12,1);
+\draw[sea,thick,->] (12,1)--(12,0);
+\draw[sea,thick] (12,0)--(13,0);
+\draw[sea,thick] (13,0)--(14,0);
+\draw[sea,thick] (14,0)--(14,1);
+\draw[sea,thick] (14,1)--(13,1);
+\draw[sea,thick,->] (13,1)--(13,2);
+\draw[sea,thick] (13,2)--(14,2);
+\draw[brick,thick] (14,2)--(14,3);
+\draw[brick,thick,->] (14,3)--(14,4);
+\draw[sea,thick] (14,4)--(14,5);
+\draw[sea,thick,->] (14,5)--(14,6);
+\draw[sea,thick] (14,6)--(13,6);
+\draw[sea,thick] (13,6)--(12,6);
+\draw[sea,thick] (12,6)--(12,5);
+\draw[sea,thick] (12,5)--(13,5);
+\draw[sea,thick,->] (13,5)--(13,4);
+\draw[sea,thick] (13,4)--(12,4);
+\draw[brick,thick] (12,4)--(11,4);
+\draw[brick,thick,->] (11,4)--(10,4);
+\draw[sea,thick] (10,4)--(9,4);
+\draw[sea,thick,->] (9,4)--(8,4);
+\draw[sea,thick] (8,4)--(8,5);
+\draw[sea,thick] (8,5)--(9,5);
+\draw[sea,thick] (9,5)--(10,5);
+\draw[sea,thick] (10,5)--(10,6);
+\draw[sea,thick,->] (10,6)--(9,6);
+\draw[sea,thick] (9,6)--(8,6);
+\draw[brick,thick] (8,6)--(7,6);
+\draw[brick,thick,->] (7,6)--(6,6);
+\draw[sea,thick] (6,6)--(6,5);
+\draw[sea,thick,->] (6,5)--(6,4);
+\draw[sea,thick] (6,4)--(5,4);
+\draw[sea,thick] (5,4)--(4,4);
+\draw[sea,thick] (4,4)--(4,5);
+\draw[sea,thick] (4,5)--(5,5);
+\draw[sea,thick,->] (5,5)--(5,6);
+\draw[sea,thick] (5,6)--(4,6);
+\draw[brick,thick] (4,6)--(3,6);
+\draw[brick,thick,->] (3,6)--(2,6);
+\draw[sea,thick] (2,6)--(1,6);
+\draw[sea,thick,->] (1,6)--(0,6);
+\draw[sea,thick] (0,6)--(0,5);
+\draw[sea,thick] (0,5)--(1,5);
+\draw[sea,thick] (1,5)--(2,5);
+\draw[sea,thick] (2,5)--(2,4);
+\draw[sea,thick,->] (2,4)--(1,4);
+\draw[sea,thick] (1,4)--(0,4);
+\draw[brick,thick] (0,4)--(0,3);
+\draw[brick,thick,->] (0,3)--(0,2);
+\fill[ink] (0,2) circle(1.05pt);
+\fill[ink] (0,1) circle(1.05pt);
+\fill[ink] (0,0) circle(1.05pt);
+\fill[ink] (1,0) circle(1.05pt);
+\fill[ink] (2,0) circle(1.05pt);
+\fill[ink] (2,1) circle(1.05pt);
+\fill[ink] (1,1) circle(1.05pt);
+\fill[ink] (1,2) circle(1.05pt);
+\fill[ink] (2,2) circle(1.05pt);
+\fill[brick] (3,2) circle(1.05pt);
+\fill[ink] (4,2) circle(1.05pt);
+\fill[ink] (4,1) circle(1.05pt);
+\fill[ink] (4,0) circle(1.05pt);
+\fill[ink] (5,0) circle(1.05pt);
+\fill[ink] (6,0) circle(1.05pt);
+\fill[ink] (6,1) circle(1.05pt);
+\fill[ink] (5,1) circle(1.05pt);
+\fill[ink] (5,2) circle(1.05pt);
+\fill[ink] (6,2) circle(1.05pt);
+\fill[brick] (7,2) circle(1.05pt);
+\fill[ink] (8,2) circle(1.05pt);
+\fill[ink] (8,1) circle(1.05pt);
+\fill[ink] (8,0) circle(1.05pt);
+\fill[ink] (9,0) circle(1.05pt);
+\fill[ink] (10,0) circle(1.05pt);
+\fill[ink] (10,1) circle(1.05pt);
+\fill[ink] (9,1) circle(1.05pt);
+\fill[ink] (9,2) circle(1.05pt);
+\fill[ink] (10,2) circle(1.05pt);
+\fill[brick] (11,2) circle(1.05pt);
+\fill[ink] (12,2) circle(1.05pt);
+\fill[ink] (12,1) circle(1.05pt);
+\fill[ink] (12,0) circle(1.05pt);
+\fill[ink] (13,0) circle(1.05pt);
+\fill[ink] (14,0) circle(1.05pt);
+\fill[ink] (14,1) circle(1.05pt);
+\fill[ink] (13,1) circle(1.05pt);
+\fill[ink] (13,2) circle(1.05pt);
+\fill[ink] (14,2) circle(1.05pt);
+\fill[brick] (14,3) circle(1.05pt);
+\fill[ink] (14,4) circle(1.05pt);
+\fill[ink] (14,5) circle(1.05pt);
+\fill[ink] (14,6) circle(1.05pt);
+\fill[ink] (13,6) circle(1.05pt);
+\fill[ink] (12,6) circle(1.05pt);
+\fill[ink] (12,5) circle(1.05pt);
+\fill[ink] (13,5) circle(1.05pt);
+\fill[ink] (13,4) circle(1.05pt);
+\fill[ink] (12,4) circle(1.05pt);
+\fill[brick] (11,4) circle(1.05pt);
+\fill[ink] (10,4) circle(1.05pt);
+\fill[ink] (9,4) circle(1.05pt);
+\fill[ink] (8,4) circle(1.05pt);
+\fill[ink] (8,5) circle(1.05pt);
+\fill[ink] (9,5) circle(1.05pt);
+\fill[ink] (10,5) circle(1.05pt);
+\fill[ink] (10,6) circle(1.05pt);
+\fill[ink] (9,6) circle(1.05pt);
+\fill[ink] (8,6) circle(1.05pt);
+\fill[brick] (7,6) circle(1.05pt);
+\fill[ink] (6,6) circle(1.05pt);
+\fill[ink] (6,5) circle(1.05pt);
+\fill[ink] (6,4) circle(1.05pt);
+\fill[ink] (5,4) circle(1.05pt);
+\fill[ink] (4,4) circle(1.05pt);
+\fill[ink] (4,5) circle(1.05pt);
+\fill[ink] (5,5) circle(1.05pt);
+\fill[ink] (5,6) circle(1.05pt);
+\fill[ink] (4,6) circle(1.05pt);
+\fill[brick] (3,6) circle(1.05pt);
+\fill[ink] (2,6) circle(1.05pt);
+\fill[ink] (1,6) circle(1.05pt);
+\fill[ink] (0,6) circle(1.05pt);
+\fill[ink] (0,5) circle(1.05pt);
+\fill[ink] (1,5) circle(1.05pt);
+\fill[ink] (2,5) circle(1.05pt);
+\fill[ink] (2,4) circle(1.05pt);
+\fill[ink] (1,4) circle(1.05pt);
+\fill[ink] (0,4) circle(1.05pt);
+\fill[brick] (0,3) circle(1.05pt);
+\node[anchor=west,align=left,text=ink,font=\small] at (15.25,1.3) {Each block has\\one entrance\\and one exit.};
+\draw[brick,thick,->] (15.4,4)--(14.3,3.2);
+\node[anchor=west,align=left,text=brick,font=\small] at (15.25,4.85) {Connecting\\vertex};
+\end{tikzpicture}
+\caption{A cycle of blocks. Grey vertices outside the cycle form a set with no outgoing edge to the cycle.}
+\label{fig:blocks}
+\end{figure}
+
+\begin{proof}[Construction for \eqref{gap}]
+Put $M=\min(m,N^{1/3})$. It suffices to treat large $M$. Tile the grid, apart from at most one final row and one final column, by odd-by-odd rectangles with one unused row or column between consecutive strips. We can require even numbers of strips in both directions, at least four in each, and all rectangle sides between $M/10$ and $M$. Indeed, for a side $a$ let $a'$ be the largest odd integer at most $a$, and choose an even integer $r$ in $[3a/M,5a/M]$. Divide $(a'+1)/2$ as evenly as possible into $r$ integer parts $t_i$. The lengths $2t_i-1$ have the desired properties.
+
+Choose a Hamiltonian cycle through the array of rectangles, for example by reserving the first column for the return and snaking along the rows of the remaining array. Join each successive pair through one vertex in the gap at either end of the common side. Choose distinct entrance and exit corners in each rectangle. To do so start in a rectangle traversed straight across. After choosing its exit, proceed greedily, as at most one of the two choices for each next exit is forbidden. On returning to the first rectangle its entrance is automatically distinct from its exit.
+
+An odd-by-odd rectangle admits a Hamiltonian path between any two different corners. For opposite corners snake along rows. For the two top corners, go down the first column, snake along the remaining parts of the rows from the bottom up to the second row, then finish along the top row. These paths make one cycle. The chosen vertices in the gaps have no neighbours on it except their two intended neighbours. In Lemma~\ref{blocks} take the rectangles and the individual gap vertices as intervals. Here $N-L=O(N/M)$ and $\max b_i\le M^2$, so
+\[
+ U(N)-\W(\gr)=O(N^3/M+N^2 M^2)=O(N^3/M).\qedhere
+\]
+\end{proof}
+
+\subsection{Circular coordinates and the obstruction to strong connectivity}\label{wind}
+Write $\Delta(D)=U(N)-W(D)$ and call $\binom N2-\sum_v d_D(u,v)$ the deficit at $u$. We first give a counting argument for general digraphs. Throughout the proof, a directed geodesic is a shortest directed path.
+
+\begin{lemma}[Deleting repeated distances]\label{rep}
+If $t$ vertices can be removed from a distance list at $u$ without losing any positive value, and each removed value is at most $b$, the deficit at $u$ is at least
+\[
+ \binom N2-\binom{N-t}{2}-tb
+ =t\bigl(N-(t+1)/2-b\bigr),
+\]
+provided the zero at $u$ remains.
+\end{lemma}
+\begin{proof}
+The remaining list still has consecutive positive values starting at one, so its sum is at most $\binom{N-t}2$.
+\end{proof}
+
+\begin{lemma}[A backwards path]\label{shortcut}
+Let $P=v_0\ldots v_L$ be a directed geodesic in an $N$-vertex digraph. Suppose a directed walk of length $b\le N/5$ goes from $v_i$ to $v_j$. If $t$ is an integer with $1\le t\le N/10$ and
+\[
+ i-j\ge 2t,\qquad \max\{j,L-i\}\ge b+t ,
+\]
+then $\Delta(D)\ge t^2N/3$.
+\end{lemma}
+\begin{proof}
+By reversing all arcs, we may suppose $L-i\ge b+t$. Fix $s\in\{i-t+1,\ldots,i\}$. The $t$ vertices $v_j,\ldots,v_{j+t-1}$ are strictly before $v_s$. From $v_s$ each is reachable in at most $(i-s)+b+t-1\le L-s$ steps. All their distances are duplicated on $v_s\ldots v_L$, a geodesic. Apply Lemma~\ref{rep} with upper bound $b+2t$ and sum over the $t$ choices of $s$.
+\end{proof}
+
+\begin{lemma}[Circular coordinates]\label{clock}
+Let $D$ be strong with $\Delta(D)=\eps N^3$, where $\eps=o(1)$ as $N\to\infty$. Choose $v_0$ with deficit at most $\eps N^2$, put $h(x)=d_D(v_0,x)$, and take a geodesic $P=v_0\ldots v_L$ to a farthest vertex. Write $r=N-L-1$. Then
+\begin{enumerate}
+\item $r=O(\sqrt{\eps}\,N)$, and for $0<a<1$ there are $O(\eps N/a)$ vertices outside $P$ of height at most $(1-a)N$.
+\item On every edge the two heights are at circular distance $O(\sqrt{\eps}\,N+1)$ modulo $N$.
+\item There is an arc $xy$ with $h(x)=N-o(N)$ and $h(y)=o(N)$. Moreover, a directed walk joins $v_i$ to $v_j$ with $i=N-o(N)$ and $j=o(N)$, whose internal vertices are outside $P$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The $r$ vertices off $P$ duplicate distances on $P$. Lemma~\ref{rep} with $b=L$ gives $r(r+1)/2\le\eps N^2$. If $t$ of them have height at most $(1-a)N$, deleting just these gives $t=O(\eps N/a)$ when $r+1\le aN$. Otherwise use $t\le r$ and $r(r+1)\le2\eps N^2$.
+
+Put $t=\lceil 2\sqrt\eps\,N\rceil+1$. Any walk of length at most $2r+1$ from $v_i$ to $v_j$ has its endpoints within $O(r+t)$ in circular distance. Indeed, a forward advance is at most the length of the walk. A drop of at least $2t$ forces both $L-i$ and $j$ to be less than $2r+1+t$ by Lemma~\ref{shortcut}.
+
+For each $x$, take the last vertex $v_{p(x)}$ on $P$ along a shortest $v_0$--$x$ path. Take also the first vertex $v_{q(x)}$ met on a shortest path from $x$ to the set $V(P)$. Both connecting walks have length at most $r$ and $0\le h(x)-p(x)\le r$. Applying the preceding observation to the walk through $x$ shows that $q(x)$ is circularly close to $h(x)$. For an arc $xy$, apply it to the walk $v_{p(x)}\ldots x y\ldots v_{q(y)}$. This proves (2).
+
+An arc increases height by at most one. Thus either there is a drop from $N-o(N)$ to $o(N)$ or all steps have ordinary size $o(N)$. In the second case take a simple directed path from $v_L$ to $v_0$. Stop the first time its height is at most $0.45N$ and start at its last preceding height at least $0.55N$. The resulting segment from $x$ to $y$ has length at most $0.10N+o(N)$, since the interior uses only those intermediate heights and $r=o(N)$ vertices off $P$. Prepend the path from $v_{p(x)}$ and append the path to $v_{q(y)}$. The endpoint indices are $0.55N+o(N)$ and $0.45N+o(N)$, contradicting Lemma~\ref{shortcut} with the above $t$.
+
+For an arc with the large drop, the same two connecting paths give the required walk. In this case $q(y)\le h(y)+r=o(N)$, and $p(x)\ge h(x)-r=N-o(N)$.
+\end{proof}
+
+\begin{proof}[Strong orientations in Theorem~\ref{gmain}]
+Suppose there were a sequence of strong grid orientations with $\Delta=o(N^3)$. For an edge traversed from $u$ to $v$ in either direction, let its increment be the representative of $h(v)-h(u)$ modulo $N$ in $(-N/2,N/2)$. By Lemma~\ref{clock} the absolute value is less than $N/4$ for large $N$. The increments sum to a multiple of $N$ around every square, hence to zero. They therefore sum to zero around every closed walk, by adding the boundaries of squares inside each simple cycle.
+
+Now take a shortest path from $v_0$ to the tail $x$ of the large drop, traverse $xy$, follow the short path to $v_{q(y)}$, and return along $P$ in reverse as an undirected walk. On the first path the heights increase by one. On the short path from $y$ all heights are $o(N)$. Only $xy$ changes its ordinary increment by $+N$. The total is $N$, a contradiction.
+\end{proof}
+
+\begin{remark}
+The same proof works when the integral cycle space of the underlying graph is generated by cycles of bounded length. For generators of length at most $g$, use increments of absolute value less than $N/g$. The construction of Subsection~\ref{construct} avoids this obstruction by placing vertices outside the large strong component.
+\end{remark}
+
+\subsection{How much must be lost?}\label{boundary}
+We now show that both terms in \eqref{gap} are necessary. We apply the preceding lemmas to the largest strongly connected component.
+
+\begin{lemma}\label{giant}
+If $D$ has $N$ vertices and deficit $\Delta$, its largest strong component $C$ has order $H$ with
+\[
+ N-H\le 4\Delta/(N(N-1)),\qquad \Delta(D[C])\le5\Delta
+\]
+for $N\ge2$.
+\end{lemma}
+\begin{proof}
+If a vertex reaches $k$ vertices including itself, its deficit is at least $\binom N2-\binom k2\ge(N-k)(N-1)/2$. Every pair in different components loses at least one direction, so the total number of unreachable ordered pairs is at least $(N^2-\sum |C_i|^2)/2\ge N(N-H)/2$. This gives the first assertion. Distances within $C$ are unchanged in $D[C]$. Each of the $N^2-H^2$ remaining ordered pairs contributes at most $N-1$. Subtracting the change in the cycle bound gives
+\[
+ \Delta(D[C])\le \Delta+(N^2-H^2)(N-1)-[U(N)-U(H)]
+ \le \Delta+N(N-1)(N-H).
+\]
+The last inequality follows by expanding, or by using $U(N)-U(H)\ge (N-H)H(N-1)$. Now use the first assertion.
+\end{proof}
+
+\begin{proof}[Lower bound on the deficit in \eqref{gap}]
+Write $\Delta=\eta N^3$. It suffices to work along any sequence with $\eta\to0$, since the desired lower bound is automatic when $\eta$ is bounded away from zero. Apply Lemma~\ref{clock} inside the component of Lemma~\ref{giant}, using $H$ in place of $N$. Thus $H=N-O(\eta N)$ and $\Delta(D[C])=O(\eta N^3)$.
+
+Consider the subpath of $P$ with indices in $[0.4H,0.6H]$, and take the strong components of the digraph \emph{induced by these path vertices}. Each component is an interval along $P$, since the path points forwards. For an interval of size $b$ and its $(j+1)$st vertex, the $j$ preceding vertices of the interval are all reachable within $b-1$ steps. Their distances are duplicated on the forward geodesic, whose remaining length is at least $0.4H-o(H)$. Lemma~\ref{rep} therefore gives a deficit of at least $jH/2$ at that vertex. Summation gives
+\begin{equation}\label{squares}
+ \sum b(b-1)=O(\eta N^2).
+\end{equation}
+In particular the longest interval has size $o(N)$.
+
+Keep the intervals meeting $[0.46H,0.54H]$. They cover $\Omega(N)$ vertices and are contained in $[0.45H,0.55H]$ for large $N$. For such an interval $I$ write $\partial I$ for its undirected edge boundary in the full grid. Within the original middle subpath only the two path edges at its ends can leave $I$. Indeed a forward chord would shorten $P$, and a backward chord crossing between intervals would merge them. By Lemma~\ref{clock}(2) no edge from $I$ goes to $P$ outside that subpath. Neighbours in $C$ off the path have height at most $0.7H$, so there are only $O(\eta N)$ of them by Lemma~\ref{clock}(1). The complement of $C$ also has size $O(\eta N)$. Maximum degree four now gives
+\begin{equation}\label{peri}
+ \sum_I (|\partial I|-2)=O(\eta N).
+\end{equation}
+
+The return walk in Lemma~\ref{clock}(3) connects the two ends of $P-I$ outside $I$. Thus all other retained intervals lie in a single connected component of the grid minus $I$. At most two intervals can contain an entire column, since the middle of three such columns belonging to distinct intervals would separate the other two. The same holds for rows. Discard these at most four intervals and the at most four containing a corner. Their total size is $o(N)$.
+
+A remaining interval of size $b$ meets, say, $u$ rows and $v$ columns. Every such row and column has a boundary edge, whence
+\[
+ |\partial I|\ge u+v\ge2\sqrt b,\qquad |\partial I|\ge v\ge b/m .
+\]
+For $b\ge2$ the first bound makes $|\partial I|-2$ a positive constant fraction of $|\partial I|$. For $b=1$ the degree is at least three. All discarded intervals have boundary at least two, so \eqref{peri} yields
+\[
+ \sum \sqrt b=O(\eta N),\qquad N/m=O(\eta N).
+\]
+In particular $\eta\gtrsim 1/m$, so \eqref{squares} gives $\sum b^2=O(\eta N^2)$. By H\"older's inequality we obtain
+\[
+ N\ \lesssim\ \sum b
+ \ \le\ \Big(\sum\sqrt b\Big)^{2/3}\Big(\sum b^2\Big)^{1/3}
+ \ \lesssim\ \eta N^{4/3}.\qedhere
+\]
+\end{proof}
+
+\subsection{A uniform bound including narrow strips}\label{narrow}
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+We may assume $n$ even, since a final column can be added with all edges from the old grid into it. Number the columns from $0$ to $n-1$. Direct every edge of the top row $B$ to the left. The other $a=m-1$ rows form a band $A$. Direct a snake in $A$ down column zero, up column one, and so on, using all vertices of $A$ in order. All other edges within $A$ point backwards in snake order, with the following exceptions. Divide the columns into consecutive runs of length $b=\lceil\sqrt n\rceil$ with a possibly shorter last run. At each cut between runs direct \emph{every} horizontal edge of $A$ to the right. All edges joining $A$ and $B$ point into $B$ except the one in column zero. The snake and the return row form a directed Hamiltonian cycle.
+
+In $A$ a walk can finish at most $b$ columns to the left of its start. To move $z\ge0$ columns to the right in $A$ takes at least $az-O(a(1+n/b))$ steps. Indeed the snake rank must increase by at least $az-a$, a step gains at most one except at a cut, and each cut can be crossed once with gain at most $2a$.
+
+Fix columns $x<y$ with $y-x>b$. For each choice of a vertex in the indicated part at $x$ and one at $y$, the following are lower bounds up to an additive error $O(m\sqrt n)$ per entry.
+\[
+\begin{array}{cc|cc|c}
+\text{at }x&\text{at }y& x\longrightarrow y&y\longrightarrow x&\text{multiplicity}\\ \hline
+ A&A&a(y-x)&y+ax&a^2\\
+ B&B&x+ay&y-x&1\\
+ A&B&a(y-x)&y+ax&a\\
+ B&A&x+ay&y-x&a
+\end{array}
+\]
+To see this, any passage from $B$ to $A$ uses column zero. A journey from $A$ at $y$ to $A$ at $x$ must use $B$, hence first travel at least $y$ horizontal steps to reach zero and then make a final advance of $x$ columns in $A$. A journey from $A$ at $x$ to $B$ at $y$ must enter $B$ for the last time at column at least $y$. The other entries follow from the same crossing rules or just horizontal displacement.
+
+The two distance columns with their multiplicities sum to $(a+1)^3 y=m^3 y$. Omitting $O(nb)$ close pairs of columns costs $O(m^3 n^2 b)$ in this sum. Thus
+\[
+ W(D)\ \ge\ m^3\sum_{y=1}^{n-1}y^2-O(m^3 n^{5/2})
+ \ =\ \tfrac13 N^3-O(N^3/\sqrt n).
+\]
+For sharpness take $m=2$. The ladder theorem of Kraner \v Sumenjak, \v Spacapan and \v Stesl \cite{KSS} gives $\W(P_2\square P_n)=(8n^3+3n^2-5n+6)/3$.
+\end{proof}
+
+\section{Problem 26. Finding an exact maximizing orientation}\label{exact}
+We give two exact algorithms with complementary running times. Both output the directions of all the edges. Neither gives a closed description of the optimizers for arbitrary $m,n$. In the shortest-path computations here and in Appendix~\ref{app}, an absent route has length $+\infty$. Only when computing the score do we replace this value by zero.
+
+\begin{theorem}\label{algorithm}
+Let $2\le m\le n$, $N=mn$, $M=\min\{m,N^{1/3}\}$ and $e=2mn-m-n$. An orientation maximizing $W$ can be found in time
+\begin{equation}\label{runtime}
+ 2^{O(N/M^{1/12})}.
+\end{equation}
+In particular the time is $2^{o(N)}$ whenever $m\to\infty$. A second algorithm has running time
+\[
+ 2^{(\log_2 7)e/3+O(m^2\log(2N))}.
+\]
+\end{theorem}
+
+The first bound uses the geometry proved in Section~\ref{grids}. We give the details in Appendix~\ref{app}. One obstacle to subexponential time for very slowly growing $m$ is the cost of recording $N/m$ unrelated distances in $[N]$. The relevant lists admit a much shorter description. Along a directed path $v_0,\ldots,v_L$, the values $d(x,v_i)-i$ are nonincreasing, with initial infinities allowed. Only a sparse subsequence and its order on this path must be recorded.
+
+\subsection{Three strips and a polynomial product}\label{three}
+\begin{proof}[Proof of the second bound in Theorem~\ref{algorithm}]
+Split the grid into three consecutive strips of widths differing by at most one. The case $n<3$ is immediate. Guess the directions of the edges across the cuts. In each strip the boundary consists of the vertices incident with a cut edge. Guess the directed distances between all ordered boundary pairs \emph{inside that strip}, using infinity for no path. There are $2^{O(m^2\log(2N))}$ guesses.
+
+For each strip list its internal orientations consistent with the guess, with at most $K=2^{e/3+O(m)}$ choices per list. The tables and the cut arcs give the true distances between all boundary vertices by shortest paths in this weighted system. Indeed every walk decomposes into internal pieces and cut arcs, and every finite entry is realized inside its strip. After an orientation is chosen for the strip of $u$ and the strip of $v$, the distance from $u$ to $v$ is determined. One takes the best route using a first and a last boundary vertex, comparing also the internal route if the strips coincide. Convert infinity to zero only when scoring a pair.
+
+Thus the total is a sum of three terms $a_{ij}+b_{jk}+c_{ki}$, where $i,j,k$ index the lists. Each term counts both directions across a pair of strips and the internal score of its first strip. Form matrices with entries $X^{a_{ij}}$, $X^{b_{jk}}$, $X^{c_{ki}}$. The trace of their product is a polynomial with nonnegative coefficients whose degree is the desired maximum for this guess. Compute the first product by Strassen's algorithm \cite{Strassen} and take the trace against the third matrix. One can recover $i,k$ realizing the degree and then scan the middle list for $j$. Keep the best triple over all guesses.
+
+Equivalently one can evaluate at $X=2^{e+1}$ and read the highest occupied digit in that base, since there are at most $2^e$ triples for a fixed guess. All degrees are $O(N^3)$ and all coefficients have polynomial bit length, also during the $O(\log K)$ levels of addition and subtraction in Strassen's recursion. With zero padding, the number of ring operations is $O(K^{\log_2 7})$. Forming the tables for every pair of choices takes $O(K^2)$ times a polynomial. This proves the claimed bit bound.
+\end{proof}
+
+\subsection{Finite maxima}\label{finite}
+For small grids one can use a direct column search with a bound on the contribution of the unfinished part. Table~\ref{values} gives exact values obtained this way, recovering in particular the three values for $3\times n$, $4\le n\le6$, in \cite{KS}. Figure~\ref{optfig} shows two of the optimizers. For all twelve grids the search finds one orbit under grid symmetries and simultaneous reversal. Each representative is strong. Thus small grids give a consistent prediction for Question~27 which fails at large widths.
+
+\begin{table}[ht]
+\centering
+\caption{Exact grid maxima and witnesses. The diameter is that of the indicated orientation. Read columns from left to right. In each column list the vertical edges from top to bottom and then the edges from the previous column, also from top to bottom. A zero means down or right, a one the reverse.}\label{values}
+\small
+\begin{tabular}{@{}c r r l@{}}
+\toprule
+$m\times n$ & $\W$ & diam. & Orientation \\
+\midrule
+$3\times 3$ & 250 & 8 & {\footnotesize\ttfamily 000010011110} \\
+$3\times 4$ & 578 & 11 & {\footnotesize\ttfamily 00011000110011100} \\
+$3\times 5$ & 1116 & 14 & {\footnotesize\ttfamily 0000100101100001011100} \\
+$3\times 6$ & 1928 & 16 & {\footnotesize\ttfamily 000010000110011000010111110} \\
+$3\times 7$ & 3042 & 18 & {\footnotesize\ttfamily 00001000011000100101100001011100} \\
+$3\times 8$ & 4540 & 22 & {\footnotesize\ttfamily 0000100001100110000101101100001011100} \\
+$3\times 9$ & 6470 & 24 & {\footnotesize\ttfamily 000010000110001001011000010011000010111110} \\
+$3\times 10$ & 8852 & 26 & {\footnotesize\ttfamily 00001000011000100001100110000101101100001011100} \\
+\addlinespace[2pt]
+$4\times 4$ & 1316 & 15 & {\footnotesize\ttfamily 000000100001011101011010} \\
+$4\times 5$ & 2578 & 19 & {\footnotesize\ttfamily 0000011000101110000101001111000} \\
+$4\times 6$ & 4446 & 21 & {\footnotesize\ttfamily 00000010000001110011100000010111111110} \\
+\addlinespace[2pt]
+$5\times 5$ & 4962 & 24 & {\footnotesize\ttfamily 0000000010000011011110010011010110111010} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=8.6mm,y=8.6mm,
+  arc/.style={draw=black!53,line width=.6pt,postaction={decorate},
+    decoration={markings,mark=at position .58 with {\arrow{Stealth[length=3.7pt,width=3.5pt]}}}},
+  geo/.style={draw=sea,line width=1.2pt,postaction={decorate},
+    decoration={markings,mark=at position .58 with {\arrow{Stealth[length=4.4pt,width=4.4pt]}}}}]
+\begin{scope}[shift={(0,-1)}]
+\draw[geo] (0,0)--(0,-1);
+\draw[geo] (0,-1)--(0,-2);
+\draw[arc] (1,0)--(1,-1);
+\draw[geo] (1,-1)--(1,-2);
+\draw[geo] (1,0)--(0,0);
+\draw[arc] (0,-1)--(1,-1);
+\draw[arc] (0,-2)--(1,-2);
+\draw[arc] (2,0)--(2,-1);
+\draw[arc] (2,-1)--(2,-2);
+\draw[geo] (2,0)--(1,0);
+\draw[arc] (2,-1)--(1,-1);
+\draw[geo] (1,-2)--(2,-2);
+\draw[arc] (3,0)--(3,-1);
+\draw[arc] (3,-1)--(3,-2);
+\draw[geo] (3,0)--(2,0);
+\draw[arc] (2,-1)--(3,-1);
+\draw[geo] (2,-2)--(3,-2);
+\draw[arc] (4,0)--(4,-1);
+\draw[arc] (4,-1)--(4,-2);
+\draw[geo] (4,0)--(3,0);
+\draw[arc] (4,-1)--(3,-1);
+\draw[geo] (3,-2)--(4,-2);
+\draw[arc] (5,0)--(5,-1);
+\draw[geo] (5,-2)--(5,-1);
+\draw[geo] (5,0)--(4,0);
+\draw[arc] (4,-1)--(5,-1);
+\draw[geo] (4,-2)--(5,-2);
+\draw[arc] (6,0)--(6,-1);
+\draw[geo] (6,-1)--(6,-2);
+\draw[geo] (6,0)--(5,0);
+\draw[geo] (5,-1)--(6,-1);
+\draw[arc] (6,-2)--(5,-2);
+\draw[geo] (7,-1)--(7,0);
+\draw[arc] (7,-1)--(7,-2);
+\draw[geo] (7,0)--(6,0);
+\draw[arc] (7,-1)--(6,-1);
+\draw[geo] (6,-2)--(7,-2);
+\draw[geo] (8,0)--(8,-1);
+\draw[arc] (8,-1)--(8,-2);
+\draw[arc] (7,0)--(8,0);
+\draw[geo] (8,-1)--(7,-1);
+\draw[geo] (7,-2)--(8,-2);
+\draw[geo] (9,-1)--(9,0);
+\draw[geo] (9,-2)--(9,-1);
+\draw[geo] (9,0)--(8,0);
+\draw[arc] (8,-1)--(9,-1);
+\draw[geo] (8,-2)--(9,-2);
+\fill[ink] (0,0) circle(1.55pt);
+\fill[ink] (0,-1) circle(1.55pt);
+\fill[brick] (0,-2) circle(2.3pt);
+\fill[ink] (1,0) circle(1.55pt);
+\fill[brick] (1,-1) circle(2.3pt);
+\fill[ink] (1,-2) circle(1.55pt);
+\fill[ink] (2,0) circle(1.55pt);
+\fill[ink] (2,-1) circle(1.55pt);
+\fill[ink] (2,-2) circle(1.55pt);
+\fill[ink] (3,0) circle(1.55pt);
+\fill[ink] (3,-1) circle(1.55pt);
+\fill[ink] (3,-2) circle(1.55pt);
+\fill[ink] (4,0) circle(1.55pt);
+\fill[ink] (4,-1) circle(1.55pt);
+\fill[ink] (4,-2) circle(1.55pt);
+\fill[ink] (5,0) circle(1.55pt);
+\fill[ink] (5,-1) circle(1.55pt);
+\fill[ink] (5,-2) circle(1.55pt);
+\fill[ink] (6,0) circle(1.55pt);
+\fill[ink] (6,-1) circle(1.55pt);
+\fill[ink] (6,-2) circle(1.55pt);
+\fill[ink] (7,0) circle(1.55pt);
+\fill[ink] (7,-1) circle(1.55pt);
+\fill[ink] (7,-2) circle(1.55pt);
+\fill[ink] (8,0) circle(1.55pt);
+\fill[ink] (8,-1) circle(1.55pt);
+\fill[ink] (8,-2) circle(1.55pt);
+\fill[ink] (9,0) circle(1.55pt);
+\fill[ink] (9,-1) circle(1.55pt);
+\fill[ink] (9,-2) circle(1.55pt);
+\node[text=ink,font=\small] at (4.5,-3.6799999999999997) {$W=8852,\quad \operatorname{diam}=26$};
+\end{scope}
+\begin{scope}[shift={(11,0)}]
+\draw[geo] (0,0)--(0,-1);
+\draw[geo] (0,-1)--(0,-2);
+\draw[geo] (0,-2)--(0,-3);
+\draw[geo] (0,-3)--(0,-4);
+\draw[arc] (1,0)--(1,-1);
+\draw[geo] (1,-1)--(1,-2);
+\draw[geo] (1,-2)--(1,-3);
+\draw[geo] (1,-3)--(1,-4);
+\draw[geo] (1,0)--(0,0);
+\draw[arc] (0,-1)--(1,-1);
+\draw[arc] (0,-2)--(1,-2);
+\draw[arc] (0,-3)--(1,-3);
+\draw[arc] (0,-4)--(1,-4);
+\draw[arc] (2,0)--(2,-1);
+\draw[arc] (2,-2)--(2,-1);
+\draw[geo] (2,-3)--(2,-2);
+\draw[arc] (2,-3)--(2,-4);
+\draw[geo] (2,0)--(1,0);
+\draw[geo] (2,-1)--(1,-1);
+\draw[arc] (2,-2)--(1,-2);
+\draw[arc] (2,-3)--(1,-3);
+\draw[geo] (1,-4)--(2,-4);
+\draw[arc] (3,0)--(3,-1);
+\draw[arc] (3,-2)--(3,-1);
+\draw[arc] (3,-2)--(3,-3);
+\draw[arc] (3,-3)--(3,-4);
+\draw[geo] (3,0)--(2,0);
+\draw[geo] (3,-1)--(2,-1);
+\draw[geo] (2,-2)--(3,-2);
+\draw[geo] (3,-3)--(2,-3);
+\draw[geo] (2,-4)--(3,-4);
+\draw[geo] (4,-1)--(4,0);
+\draw[geo] (4,-2)--(4,-1);
+\draw[arc] (4,-2)--(4,-3);
+\draw[geo] (4,-4)--(4,-3);
+\draw[geo] (4,0)--(3,0);
+\draw[arc] (4,-1)--(3,-1);
+\draw[geo] (3,-2)--(4,-2);
+\draw[geo] (4,-3)--(3,-3);
+\draw[geo] (3,-4)--(4,-4);
+\fill[ink] (0,0) circle(1.55pt);
+\fill[ink] (0,-1) circle(1.55pt);
+\fill[ink] (0,-2) circle(1.55pt);
+\fill[ink] (0,-3) circle(1.55pt);
+\fill[brick] (0,-4) circle(2.3pt);
+\fill[ink] (1,0) circle(1.55pt);
+\fill[ink] (1,-1) circle(1.55pt);
+\fill[ink] (1,-2) circle(1.55pt);
+\fill[ink] (1,-3) circle(1.55pt);
+\fill[ink] (1,-4) circle(1.55pt);
+\fill[ink] (2,0) circle(1.55pt);
+\fill[ink] (2,-1) circle(1.55pt);
+\fill[ink] (2,-2) circle(1.55pt);
+\fill[ink] (2,-3) circle(1.55pt);
+\fill[ink] (2,-4) circle(1.55pt);
+\fill[ink] (3,0) circle(1.55pt);
+\fill[brick] (3,-1) circle(2.3pt);
+\fill[ink] (3,-2) circle(1.55pt);
+\fill[ink] (3,-3) circle(1.55pt);
+\fill[ink] (3,-4) circle(1.55pt);
+\fill[ink] (4,0) circle(1.55pt);
+\fill[ink] (4,-1) circle(1.55pt);
+\fill[ink] (4,-2) circle(1.55pt);
+\fill[ink] (4,-3) circle(1.55pt);
+\fill[ink] (4,-4) circle(1.55pt);
+\node[text=ink,font=\small] at (2.0,-4.68) {$W=4962,\quad \operatorname{diam}=24$};
+\end{scope}
+\end{tikzpicture}
+\caption{Maximizers on $3\times10$ and $5\times5$. The highlighted directed geodesic in each realizes the diameter. Only the geodesic on the right visits every vertex.}\label{optfig}
+\end{figure}
+
+Here is the bound used to certify optimality. Let $P$ denote the oriented prefix of columns and let $r$ be the number of vertices still to come. Write $A$ for the union of the reachable sets in $P$ from its last column, including that column. From any outside vertex the reachable set has size at most $r+|A|$, by considering the last entrance into $P$. The outside rows therefore contribute at most $r\binom{r+|A|}{2}$.
+
+For $u\in P$ write $S$ for its present reachable set, $s_u$ for its present distance sum, and $d$ for its largest present distance. If $S$ misses the last column its row is fixed. Otherwise at most $b=r+|A\setminus S|$ further vertices can be reached. The completed row contributes at most
+\[
+ s_u+bd+\binom{b+1}2.
+\]
+Indeed, distances in $S$ can only decrease. The $i$th smallest distance to a newly reached vertex is at most $d+i$, since all levels above $d$ must be filled by new vertices. Apply the bound also after reversing all arcs, and prune only for a strict shortfall. Comparing a prefix with its images under symmetries is valid as long as every position up to the first difference has been assigned on both sides.
+
+The accompanying program \texttt{grid\_exact.cpp} enumerates the extensions and checks these bounds. An independent Floyd--Warshall calculation in \texttt{check\_witnesses.py} verifies the scores and strong connectivity of the displayed orientations. The matrix method of Subsection~\ref{three}, implemented in \texttt{three\_strips.py}, also recovers the first two entries. The finite computations are independent of the asymptotic proofs.
+
+\section{Remaining questions}\label{remaining}
+Does $w(G\square H)>w(G)+w(H)$ hold for all connected factors of order at least two? By Theorem~\ref{prodmain} any counterexamples must have bounded smaller order. Theorems~\ref{gates} and~\ref{trace} and Proposition~\ref{acycprod} further narrow the search. The first test case is a prism over a nontraceable graph with only cyclic, nonstrong maximizers.
+
+Can one give the directions of an optimal grid directly as a function of $m,n$? Two further targets are the asymptotic value of $\W(P_3\square P_n)/n^3$ and the leading constant in the deficit for square grids.
+
+\appendix
+\section{An exact search using the large strong component}\label{app}
+
+We prove the first bound of Theorem~\ref{algorithm}. The gain over enumerating orientations comes from two partitions. In the first one, long directed paths have to visit specified vertices in a cyclic order. In the second one, vertical strips can be optimized independently after guessing relatively few distances. A monotonicity argument compresses these guesses even when the shorter side grows arbitrarily slowly.
+
+\subsection{Parameters and structure}
+We put
+\[
+ s=\lfloor M^{1/12}\rfloor,\qquad
+ A=N/s,\qquad B=sN/M,\qquad T=\lceil Ns^3/M\rceil .
+\]
+We work with sufficiently large $s$. For bounded $s$ enumerate all orientations. All asymptotic estimates in this appendix are as $s$ tends to infinity. Since $m\le\sqrt N$, we have $m\le M^{3/2}$. Useful relations are
+\[
+ B=o(T),\qquad T=o(A),\qquad N/\sqrt M=o(A),\qquad
+ \frac{sTB}{nN}=O\!\left(\frac{s^5 m}{M^2}\right)=O(s^{-1}).
+\]
+
+Let $D$ be a maximizing orientation and $C$ its largest strong component. Put $H=|C|$ and $F=V(D)\setminus C$. The construction and Lemma~\ref{giant} give
+\begin{equation}\label{FB}
+ |F|=O(N/M),\qquad \Delta(D[C])=O(N^3/M).
+\end{equation}
+Use the geodesic and heights from Lemma~\ref{clock} in $C$. Its proof gives $O(N/\sqrt M)$ for the number off the path and for the maximum circular step, now measured modulo $H$.
+
+\begin{lemma}\label{partition}
+There is a cyclic partition of $C$ into a distinguished part $V_0$ and $q=O(N/T)$ ordinary parts $V_1,\ldots,V_q$ with the following properties. Entering and leaving arcs here refer only to arcs between parts of $D[C]$.
+\begin{enumerate}
+\item Every arc between parts goes one step forwards cyclically. There are $O(B)$ edges between parts.
+\item In each ordinary part $V_i$ a vertex $z_i$ belongs to every directed path inside the part from the head of any entering arc to the tail of any leaving arc. This includes paths of length zero.
+\item $|V_0|=O(A)$ and $T\le |V_i|$ for $i>0$. The ordinary parts larger than $2T$ have total size $O(N/s)$.
+\item The vertices of $V_i$, for $2\le i\le q-1$, are connected to one another in the undirected graph induced by $V_{i-1}\cup V_i\cup V_{i+1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Induce $Q$ on the vertices of $C$ of heights in $[A,H-A]$. Besides the vertices of $P$ at these heights it contains at most $O(B)$ vertices by Lemma~\ref{clock}. Order the strong components of $Q$ topologically. The path vertices of any one component are consecutive on $P$ and their intervals occur in increasing order.
+
+\smallskip\noindent\emph{Sizes.}
+No directed path in $Q$ can descend by $A/10$ or more between its endpoints. Otherwise, on a simple such path, stop upon first reaching or passing the level $A/10$ below its start, and take the last preceding visit at or above its starting level. In $Q$ all ordinary height steps are $O(N/\sqrt M)=o(A)$, since the omitted end intervals exclude a step through zero. The segment thus has length at most $A/10+o(A)$ by counting its possible levels and the extra vertices in $Q$. Add the two short connections from and to $P$ as in Lemma~\ref{clock}. Both indices are within $o(A)$ of their respective levels and at least $A-o(A)$ from the ends of $P$. Lemma~\ref{shortcut} with $t=\lfloor A/50\rfloor$ contradicts \eqref{FB}, since $A^2N\gg N^3/M$.
+
+In particular every component has size less than $A/4$, since its heights span less than $A/10$ and there are only $O(B)=o(A)$ extra vertices. For a component with $k$ path vertices, apply Lemma~\ref{rep} at each of these vertices to the earlier ones in its interval. Their distances are at most $A/4$ and are duplicated on the remaining path of length at least $A-o(A)$. Thus $\sum k^2=O(N^2/M+N)$. As there are $O(B)$ other vertices in total and $B^2=O(N^2/M)$, the full component sizes $d_i$ satisfy
+\begin{equation}\label{d2}
+ \sum d_i^2=O(N^2/M).
+\end{equation}
+
+\smallskip\noindent\emph{Grouping the components.}
+Choose the topological order to start with all components that can reach a vertex below $1.5A$ in $Q$, and end with all components reachable in $Q$ from a vertex above $H-1.5A$. These sets are closed under predecessors and successors, respectively, and disjoint by the bound on descent. Their heights are below $1.6A$ and above $H-1.6A$, respectively. Starting at the beginning of this order, accumulate entire components until their total size first reaches $T$, then begin the next group. Leave any final incomplete group aside. Every complete group contains at least $T-O(B)$ consecutive path vertices. A group of size above $2T$ ends in a component of size above $T$ and is smaller than twice that component. The combined size of such groups is $O(\sum d_i^2/T)=O(N/s)$.
+
+Retain as ordinary parts the groups whose path intervals lie wholly in $[2A,H-2A]$. Put everything else in $V_0$. These groups are consecutive. The size estimate just proved and the upper bound $T+A/4$ on a group give $|V_0|=O(A)$.
+
+\smallskip\noindent\emph{Heights and crossings.}
+If $x\in Q$ has height between $1.5A$ and $H-1.5A$, both connecting paths in Lemma~\ref{clock} lie in $Q$. Indeed, they have $o(A)$ internal vertices and stay within circular distance $o(A)$ of $h(x)$. For the incoming path this follows from shortestness. For each point $y$ of the outgoing path, the walk from $v_{p(y)}$ through $y$ to $v_{q(x)}$ has length at most twice the number of vertices off $P$. The short-walk argument in Lemma~\ref{clock} puts $h(y)$ circularly within $o(A)$ of $q(x)$, and hence of $h(x)$. Thus their lengths are $O(B)$, by the number of vertices of $Q$ off $P$. In particular
+\[
+ p(x)\ge h(x)-O(B),\qquad q(x)\le h(x)+O(B).
+\]
+The components containing $v_{p(x)}$ and $v_{q(x)}$ occur respectively no later and no earlier than the component of $x$.
+
+The two end sets placed first and last cannot enter a retained group. Between the first set and any retained group lie all path vertices of heights in $[1.6A,2A)$, more than the maximum group size $T+A/4$. The same argument applies at the other end. Consequently, if a retained group has path interval $[l_i,r_i]$, each of its vertices has height in
+\begin{equation}\label{band}
+ [l_i-O(B),r_i+O(B)] .
+\end{equation}
+Indeed $p(x)\le r_i$ and $q(x)\ge l_i$ by topological order. Conversely if a vertex has height in $[l_i+cB,r_i-cB]$ for a sufficiently large absolute $c$, then $p(x)\ge l_i$ and $q(x)\le r_i$. Topological order places $x$ in this group.
+
+An edge of $D[C]$ incident to a retained part stays inside $Q$, by the circular step bound. Inside $Q$ all arcs between groups go forwards. Skipping a whole retained group is impossible, since heights increase by at most one per arc, and by the preceding estimates crossing a whole group would require an increase of at least $T-O(B)$. This also applies at the first and last retained groups, using $p(x)$ for vertices earlier in the order and $q(x)$ for vertices later. Thus a passage through a retained part enters at height at most $l_i+O(B)$ and leaves at height at least $r_i-O(B)$. Choose any singleton height in the middle third of its path interval and mark its unique vertex. There are only $O(B)$ nonsingleton heights there, so the mark exists and is compulsory on a passage.
+
+Among edges between parts, those incident with vertices of $Q$ outside $P$ number $O(B)$ by degree four. All other crossing edges are consecutive path edges, because backward chords inside $Q$ belong to a single component. There are $O(N/T)=O(B)$ of these. Finally, the incoming connection of a vertex $x$ in an interior group starts on $P$ within that group or the preceding one by \eqref{band} and $p(x)\ge h(x)-O(B)$. It stays between those groups by topological order, and their path intervals are joined by a path edge. This proves property~(4).
+\end{proof}
+
+\subsection{Cutting the grid into strips}
+Choose $s-1$ vertical cuts, each uniformly in a disjoint window of $\Theta(n/s)$ columns around the corresponding multiple of $n/s$. Use both columns incident with each cut as boundary columns. The strips have width $O(n/s)$. For a part $V_i$ let $w_i$ be the number of columns it meets. Each column that meets $V_i$ without being full supplies an edge of its boundary, including edges to $F$. Thus
+\[
+ \sum_i w_i\le N/m+\sum_i|\partial V_i|=O(B).
+\]
+The expected number of parts meeting a boundary column is $O(sB/n)$. The expected number of vertices of $F$ in boundary columns is $O(s|F|/n)$. There are cuts simultaneously satisfying both bounds, by Markov's inequality with a factor of three.
+
+Call a part exceptional if it is $V_0$, has size above $2T$, or meets a boundary column. Freeze all parts at cyclic index distance at most ten from any exceptional part, meaning that all their internal arcs are fixed in the search. The total size frozen is
+\[
+ O(A+N/s+T+sBT/n)=O(N/s).
+\]
+Indeed each large part pays for its bounded number of ordinary neighbours of size at most $2T$, and $sBT/(nN)=O(s^{-1})$. By Lemma~\ref{partition}(4), for every unfrozen part all parts within cyclic index distance six of it lie in a single spatial strip. For this, connect their vertices to their path intervals as in the proof of the lemma and use the consecutive path edges between intervals. None of the needed parts meets a boundary column.
+
+\subsection{Encoding the guesses}\label{coding}
+We give the bit counts in detail. Guess $F$, the partition, the directions between parts, the marks $Z=\{z_1,\ldots,z_q\}$, the cuts and the frozen parts. Guess the orientations of all edges except those internal to unfrozen parts. These data take $O(N/s)$ bits. In particular any subset of $O(B)$ objects from $O(N)$ possibilities can be listed with
+\[
+ O(B\log(2N/B))=O(B\log(2M))
+\]
+bits by indexing subsets of each size. Guess the $O(B)$ edges between parts in this way. After deleting them and $F$ there are only $O(B+1)$ connected pieces, since the grid was connected and has maximum degree four. Assign a part number to each, using $O(\log(2M))$ bits per piece. The marks and cuts take $O((q+s)\log(2N))=O(N/s)$ bits, and the orientations within the frozen parts take $O(N/s)$ bits.
+
+Check the sizes and cyclic directions. For each unfrozen part check that all vertices of all parts within six cyclic positions of it, including the part itself, belong to one spatial strip. Reject a choice if a path can leave $C$ and return through $F$, using only the already fixed incidence and $F$ arcs. A true strong component passes this test. Each remaining variable is the choice of all free arcs in one strip. Enumerate at most $2^{O(N/s)}$ alternatives per strip and check the compulsory mark property in every ordinary part. Delete its mark and reject the alternative if a remaining head of an entering arc can reach a remaining tail of a leaving arc within the part, allowing a path of length zero.
+
+Let $R$ be the vertices of $F$ in boundary columns. Put $J=Z\cup R$ and $K=F\cup Z$. For ordered pairs in $K$ with at least one end in $J$, we need the lengths of shortest paths with \emph{no internal vertex in $J$}. We call these the restricted distances. Use $+\infty$ for an absent route throughout the calculations. The sizes are
+\[
+ |K|=O(N/M),\qquad
+ |J|=O(M/s^3+sm/M)=O(M/s^3).
+\]
+We next show that all necessary tables can be listed in $2^{O(N/s)}$ time up to polynomial factors. Merely writing one unrestricted integer per entry would cost an unwanted factor of $\log N$.
+
+\begin{lemma}\label{code}
+The restricted distance tables of the optimum occur in a list generated by $O(N/s)$ bits of guesses.
+\end{lemma}
+\begin{proof}
+Use the structure of the optimum just for the purpose of encoding. Let $P^*$ be the portion of the geodesic in the ordinary parts. It is a consecutive directed path, by their order. Guess its vertex \emph{set} by listing the $O(B)$ exceptions in the ordinary parts. For the encoding, also guess the directions of the edges incident with those exceptions. Hence every edge except those with both ends in $P^*$ is now fixed. Put in a set $Y$ the vertices of $P^*$ incident with its complement, together with the marks. We have $|Y|=O(B)$, by the crossing bound, the degree bound and the bound on $F$.
+
+We can specify the index of every vertex of $Y$ on $P^*$ using $O(B\log(2M))$ bits altogether. Record in order the starting vertices of consecutive pieces of $P^*$ of length $M$ in vertices, rounding $M$ down and allowing a shorter last piece. The first takes $O(\log N)$ bits. Each subsequent start is within grid distance $M$ of the preceding one, so has $O(M^2)$ possible positions. Each specified vertex of $Y$ is within distance $M$ of its piece's start. There are only $O(M^2)$ distinct starts in this ball. Give the relevant start and the offset within its piece. This encodes the indices without listing the entire path.
+
+Fix $z\in J$. Break $P^*$ at the marks into unmarked intervals and singleton marks. Within any unmarked interval the restricted distances $d(z,v_i)$ satisfy
+\[
+ d(z,v_{i+1})\le d(z,v_i)+1.
+\]
+Here a route may be extended along the path since $v_i$ is unmarked. Thus $d(z,v_i)-i$ is nonincreasing, with initial infinities allowed. In reverse path order the same assertion holds for the distances into $z$, with the indices taken in that order. This applies in particular to the recorded subsequences on $Y$.
+
+A nonincreasing sequence of $k$ terms from $O(N)$ ordered symbols has at most $\binom{O(N)+k}{k}$ possibilities, by counting multiplicities. Across the $O(q+1)$ intervals, with $O(B)$ terms in total, the cost per root in both directions is
+\[
+ O\!\left(B\log\left(2+\frac{(q+1)N}{B}\right)\right)
+ =O(B\log(2M)).
+\]
+For example, combine the ordered alphabets of successive intervals into disjoint consecutive ranges. Their individual subsequence lengths are already known. All encodings can be enumerated by the usual enumeration of subsets or weak compositions.
+
+For targets outside $P^*$ a path either avoids $P^*$ or has a last vertex there, necessarily in $Y$. After that vertex it uses only fixed edges outside the path set and one fixed exit edge. Compute the minimum over these options, excluding forbidden internal vertices of $J$. A last vertex that is itself a mark is allowed only as the initial vertex $z$ of the route. Apply the reverse argument for distances into $z$. This recovers the required tables, since $K\cap V(P^*)=Z$. The total cost is
+\[
+ O\big((1+|J|)B\log(2M)\big)=O(N\log(2M)/s^2)=O(N/s).
+\]
+These temporary guesses only generate candidate tables and do not constrain the later local searches. The path used to compress them need not be reconstructed or imposed on the final orientation.
+\end{proof}
+
+\subsection{Verifying the tables}
+\begin{lemma}\label{local}
+Consider any choice passing the structural tests. If the segment of a directed path in $C$ has no internal mark, it meets at most three consecutive parts. If it uses a free arc, the entire segment lies in the strip of that arc. In particular, a path between vertices of $F$ avoiding $J$ that uses a free arc lies entirely in one strip.
+\end{lemma}
+\begin{proof}
+The test for leaving $C$ and returning makes the segment unique when present. Three or more crossings between parts would fully traverse at least two consecutive intermediate parts. At least one would be ordinary, forcing its mark to be internal. Thus a segment using a free arc stays within two parts of the unfrozen part containing that arc, and the strip test applies. The remaining portions in $F$ cannot change strips without meeting $R$. The same holds for any edge between $F$ and $C$ crossing a cut, since its endpoint in $F$ would belong to $R$.
+\end{proof}
+
+By Lemma~\ref{local}, for each guessed entry the true restricted distance is the minimum of the fixed-only distance and the distances found with the free edges of one strip at a time, omitting all other free edges. Require every candidate to be at least the guess, and for finite guesses specify one witness strip or the fixed-only graph attaining equality. These are separate tests on individual alternatives. The witnesses take $O(|J|\,|K|\log(2s))=O(N/s)$ bits. Shortest paths on the verified entries with intermediate vertices in $J$ now give the actual full distances between $J$ and $K$ in either direction. For $u,v\in F$ the shortest walk through $J$ has length $\min_{z\in J}(d(u,z)+d(z,v))$.
+
+\subsection{Why the objectives separate}
+It remains to show that after the tests the score is a constant plus one function per strip. This justifies retaining an independently optimal alternative in each strip.
+\begin{itemize}
+\item For $u,v\in F$, Lemma~\ref{local} leaves at most one possible strip for a path avoiding $J$ and using a free arc, namely the common strip of $u,v$ if one exists. Compare that option with the fixed-only routes and the known minimum through $J$.
+\item For $x\in C$, all paths from $x$ to their first mark, or from their last mark to $x$, use variable edges only in the strip containing $x$. This follows from the same three-part observation. Thus all distances between $x$ and $Z$ in either direction depend only on this strip, by using the known distances among marks. For a pair with one end $x$ and the other in $F$, split at the first mark from $x$ or the last mark before $x$, as appropriate, and use the known distances between $Z$ and $F$. A route avoiding marks also depends only on the strip of $x$.
+\item For two vertices $x,y$ of $C$, the same argument works if the two ends lie in one strip. In general the distance is the minimum over routes avoiding marks and those split at a mark. Call an endpoint active if its part lies within two cyclic positions of an unfrozen part. At an inactive endpoint the distances to the first mark and from the last mark are fixed. A route without any mark has fixed length there too if it exists. Thus with at most one active endpoint the minimum depends on at most one strip. If both endpoints are active in different strips, the forward interval of parts from $x$ to $y$ has a full marked part strictly between them. Indeed, if there were at most two steps, both endpoint parts would be within four positions of an unfrozen part and in one strip. With at least three steps, at most one intermediate part is $V_0$. For any compulsory intermediate mark $z$ we have
+\[
+ d_D(x,y)=d_D(x,z)+d_D(z,y).
+\]
+To use this identity for scores we ensure all vertices of $C$ are mutually reachable. Require the marks to reach one another and each vertex in $C$ to reach and be reached by some mark. The tests just described are fixed or local to a strip. These requirements hold for the optimum whose data we guessed.
+\end{itemize}
+For each feasible guess the objective can therefore be maximized by separate strip searches. For instance, start with one admissible alternative per strip and measure the change on replacing one alternative at a time. Combine the best changes and keep the best actual orientation over the guesses. The structural lemmas ensure the optimum is included. There are $2^{O(N/s)}$ guesses and at most $2^{O(N/s)}$ alternatives in any strip. All distance and feasibility tests take polynomial time per alternative. This proves the first bound of Theorem~\ref{algorithm}.
+
+\subsection{Effective cutoffs}
+For clarity, we record one way to choose the size limits in this existence proof of an algorithm. The constants are deliberately loose. No unknown extremal value is needed to choose a search range.
+
+Take $s\ge10^6$, using the three-strip algorithm for smaller $s$. The construction in Subsection~\ref{construct} leaves at most $10N/M$ vertices unused and has deficit at most $20N^3/M$. Lemma~\ref{giant} gives
+\[
+ |F|\le160N/M,\qquad \Delta(D[C])\le100N^3/M.
+\]
+Thus $H\ge0.99N$. The path misses at most $20N/\sqrt M$ vertices of $C$ by Lemma~\ref{rep}. In the proof of Lemma~\ref{clock} one may use $t=\lceil 25 N/\sqrt M\rceil$. A walk of length at most twice the number missed plus one has circular endpoint difference at most $200N/\sqrt M$ when both ends are on $P$. The two connections in that proof give a circular step bound of $1000N/\sqrt M$. In particular these errors are below $A/1000$, as required in the descent argument.
+
+There are at most $300B$ extra vertices in $Q$, since each costs at least $A/2$ in Lemma~\ref{rep} at the root when these vertices are removed together. The summation for \eqref{d2} gives $\sum d_i^2\le10^6N^2/M$, using a loss of at least $N/2$ per earlier path vertex and adding at most twice $(300B)^2$ for the extra vertices after squaring. One may use $8A$ for the distinguished part, $N/T$ for the number of ordinary parts and $2000B$ for the number of crossing edges. Indeed each extra vertex meets at most four edges and the remaining crossings on $P$ are consecutive steps.
+
+For the cuts take windows of radius $n/(5s)$, rounding inwards. A column is selected as a boundary column with probability at most $8s/n$. The sum of the numbers of occupied columns is at most $N/m+4000B+4|F|\le5000B$. Hence one can impose limits $10^6sB/n$ on the number of parts meeting a boundary column and $32s|F|/n$ on $|R|$ simultaneously. The large ordinary parts together have size at most $2\cdot10^6N^2/(MT)$. Each exceptional part adds at most twenty neighbours of size at most $2T$, with larger neighbours already counted. This gives a limit of $10^{12}N/s$ on the frozen vertices. Finally $10^5B$ suffices for $|Y|$ by its definition. The guesses can be made by ranging up to these integer limits, rounded upwards, and discarding data that fail the stated tests.
+
+\subsection*{Sources and verification}
+The chordal construction uses the argument in \cite{C18}. The minimum construction builds on \cite{P,O}. OpenAI's ChatGPT generated the text, arguments and code in this draft using those sources and the earlier working notes. The exact column search and the checks described in Section~\ref{finite} were run on the listed grids. The subexponential algorithm in Appendix~\ref{app} has not been implemented. Two further AI reviews used GPT-6 Astra and GPT-6.2 Astra. The draft awaits independent human review.
+
+\begin{thebibliography}{99}
+\bibitem{C18}
+\emph{A counterexample to the strong-orientation conjecture for chordal graphs}, unpublished manuscript, 2026, circulated without an author name as a draft for independent review.
+\bibitem{D}
+P. Dankelmann, \emph{On the Wiener index of orientations of graphs}, Discrete Appl. Math. \textbf{336} (2023), 125--131. \href{https://doi.org/10.1016/j.dam.2023.04.004}{doi:10.1016/j.dam.2023.04.004}.
+
+\bibitem{FG} Y. Fang and Y. Gao, \emph{Counterexamples to the conjecture on orientations of graphs with minimum Wiener index}, Discrete Appl. Math. \textbf{232} (2017), 213--220. \href{https://doi.org/10.1016/j.dam.2017.07.007}{doi:10.1016/j.dam.2017.07.007}.
+
+\bibitem{KS}
+M. Knor and R. \v Skrekovski, \emph{On maximum Wiener index of directed grids},
+Art Discrete Appl. Math. \textbf{6} (2023), P3.02.
+\href{https://arxiv.org/abs/2201.11958}{arXiv:2201.11958}, Problems 8--9 and Question 10.
+
+\bibitem{KST}
+M. Knor, R. \v Skrekovski and A. Tepeh, \emph{Selected topics on Wiener index},
+Ars Math. Contemp. \textbf{24} (2024), P4.07.
+\href{https://doi.org/10.26493/1855-3974.3077.63a}{doi:10.26493/1855-3974.3077.63a}. \href{https://arxiv.org/abs/2303.11405}{arXiv:2303.11405}, Section~4.
+
+\bibitem{KSS}
+T. Kraner \v Sumenjak, S. \v Spacapan and D. \v Stesl, \emph{A proof of a conjecture on maximum Wiener index of oriented ladder graphs},
+J. Appl. Math. Comput. \textbf{67} (2021), 481--493.
+\href{https://doi.org/10.1007/s12190-021-01498-w}{doi:10.1007/s12190-021-01498-w}.
+
+\bibitem{LW}
+Z. Li and B. Wu, \emph{Orientations of graphs with maximum Wiener index}, J. Graph Theory \textbf{106} (2024), 556--580. \href{https://doi.org/10.1002/jgt.23090}{doi:10.1002/jgt.23090}.
+
+\bibitem{O} O. Okechukwu, \emph{Every orientation can be forced at the minimum Wiener index}, 17 December 2026. \href{https://hexagonmath.org/pdf/2612.03268v1}{Hexagon 2612.03268v1}.
+
+\bibitem{P} V.-A. Pomirleanu, \emph{Long directed paths and coloring gaps in minimum Wiener index orientations}, 7 December 2026. \href{https://www.alphaxiv.org/abs/2612.directed-paths-wiener-index-coloring-gaps.pdf}{alphaXiv preprint}.
+
+\bibitem{Robbins} H. E. Robbins, \emph{A theorem on graphs, with an application to a problem of traffic control}, Amer. Math. Monthly \textbf{46} (1939), 281--283.
+
+\bibitem{Strassen} V. Strassen, \emph{Gaussian elimination is not optimal}, Numer. Math. \textbf{13} (1969), 354--356.
+\end{thebibliography}
+\end{document}
