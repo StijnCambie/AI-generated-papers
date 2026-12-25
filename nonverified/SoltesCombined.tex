@@ -1,0 +1,1010 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{14364A}
+\definecolor{teal}{HTML}{006B66}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Infinitely many Šoltés graphs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{navy}Infinitely many \v Solt\'es graphs}
+\fancyhead[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.6pt plus 1pt minus .55pt}
+\setlength{\emergencystretch}{1em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.6ex plus -.5ex minus -.2ex}{.85ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.2ex plus -.5ex minus -.2ex}{.5ex plus .2ex}{\normalfont\normalsize\bfseries\color{teal}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{0pt}{1.4ex plus .3ex minus .2ex}{-.65em}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\newcommand{\so}{\v Solt\'es}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ind}{\mathbf1}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1.5pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1.5pt minus 2pt}
+\thispagestyle{first}
+\begin{center}
+{\fontsize{22}{26}\selectfont\bfseries\color{navy}Infinitely many \so{} graphs\par}
+\medskip
+{\small\itshape AI-generated research draft for independent checking\qquad 25 December 2026}
+\end{center}
+
+Let $W(G)$ be the sum of distances over unordered vertex pairs of a
+finite simple connected graph $G$. Since $W(C_{11})=W(P_{10})=165$,
+every vertex deletion preserves the Wiener index of $C_{11}$.
+\so{}~\cite{S} asked whether there is another such graph.
+
+\begin{theorem}
+There are infinitely many pairwise nonisomorphic finite connected graphs $G$
+such that $G-z$ is connected and $W(G-z)=W(G)$ for every vertex $z$.
+\end{theorem}
+
+Our graphs are bipartite and vertex-transitive. In a connected vertex-transitive
+graph of order at least two, every deletion leaves a connected graph, since this
+holds for a leaf of a spanning tree. Put
+\[
+ A(x,y)=\frac12\sum_{z\ne x,y}\bigl(d_{G-z}(x,y)-d_G(x,y)\bigr),
+ \qquad f(x,y)=A(x,y)-d_G(x,y).
+\]
+Summing over deletions gives, for any fixed $x$ and $z$,
+\begin{equation}\label{root}
+ B:=W(G-z)-W(G)=\sum_y f(x,y).
+\end{equation}
+Indeed, every pair loses its distance twice and contributes its total
+detour once. Transitivity makes all row sums equal, and bipartiteness
+makes each summand integral.
+
+\paragraph{The starting point.}
+For Cambie's Question~13~\cite{C}, a note posted on 22 December
+2026~\cite{GH} gives cubic graphs with $B>0$. Its binary family coincides
+with that of Rutz~\cite{R13}, dated 24 December, under
+$(2i,x)\leftrightarrow L_i(x)$ and $(2i+1,x)\leftrightarrow R_i(x)$.
+Rutz~\cite{R14} also obtains strict increase with unbounded minimum degree.
+
+\paragraph{How to obtain equality.}
+As in these constructions, we change different coordinates of a label
+along a cycle of $2n$ layers. For most pairs, a long stretch of a shortest walk is forced even
+with two steps to spare. On average, about $3n/2$ vertices thus cost at
+least four steps each to avoid. This gives a mean of at least $(3-o(1))n$
+for $A$, against a mean distance of $(5/2+o(1))n$. Forbidding a small
+proportion of moves reverses the sign of $B$.
+
+One step can take us far past zero. To correct the overshoot we compare
+all even subsets of a list of prohibitions with all odd subsets, using
+a separate copy for each subset. Terms missing any prohibition cancel.
+A rank bound makes these comparisons independent. Two of them give
+changes with greatest common divisor eight. Repeating them at different
+scales supplies the digits of the correction, while a calculation on
+the cycle itself gives the residue modulo eight.
+
+\section{Walks on a cycle}
+Around a cycle of $2n$ layers alternate matchings and \emph{switches}.
+Index the switches cyclically by $\Z/n\Z$. The matching between $i$
+and $i+1$ occupies slot $i+1/2$. Each layer has the same set of labels.
+Matchings preserve them. At switches we may change them.
+
+\paragraph{Opening the cycle.}
+If a walk leaves any layer edges unused, they form a single gap. Open the cycle
+there. If the gap has $g$ edges and the direct arc from source to
+target has length $a$, the walk has length at least
+\begin{equation}\label{walk}
+ a+2(2n-a-g).
+\end{equation}
+Each direct edge is crossed an odd number of times, the remaining used
+edges an even number. For $a>0$ equality forces the \emph{standard walk}
+shown below. Covering the cycle costs at least $2n$ plus the shorter
+separation by the same parity count.
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(145,24)
+\color{navy}
+\put(4,8){\line(1,0){137}}
+\put(4,8){\circle*{1.6}}\put(34,8){\circle*{1.6}}
+\put(111,8){\circle*{1.6}}\put(141,8){\circle*{1.6}}
+\put(4,3){\makebox(0,0){\small turn}}\put(34,3){\makebox(0,0){$x$}}
+\put(111,3){\makebox(0,0){$y$}}\put(141,3){\makebox(0,0){\small turn}}
+\put(72.5,3){\makebox(0,0){\small direct arc of length $a$}}
+\color{teal}\linethickness{.45mm}
+\put(34,20){\vector(-1,0){30}}\put(4,20){\line(0,-1){6}}
+\put(4,14){\vector(1,0){30}}\put(34,14){\vector(1,0){77}}
+\put(111,14){\vector(1,0){30}}\put(141,14){\line(0,1){6}}
+\put(141,20){\vector(-1,0){30}}
+\end{picture}\\[-1pt]
+{\small\itshape The standard walk on the cycle opened at the unused gap.}
+\end{center}
+
+\paragraph{Separating crossings.}
+Orient the line towards the target. A forward matching crossing is \emph{separating}
+if all earlier switches are to its left and all later switches to its
+right. A direct matching has such a crossing if used once, or if either
+neighbouring switch is used once. For the left neighbour use the first
+crossing and for the right neighbour the last. With only two steps
+beyond \eqref{walk}, every matching of a direct arc of length at least
+two has such a crossing, since it and an adjacent direct switch cannot
+both be repeated.
+
+\section{Labels and moves}
+In the base graph $H$ each layer is a copy of a finite group $\Gamma$. A positive
+crossing at $i$ multiplies it on the right by an allowed element $e$,
+the \emph{colour}. Read $e^{-1}$ on a reverse crossing. Each colour set
+contains $1$ and is inverse-closed. We will then give each base vertex
+a second label, the lift, to control detours.
+
+Take a large prime power $Q\equiv1\pmod8$. Choose $s\sim\sqrt{Q\log Q}$ and $n\sim Q\log Q$ with
+\[
+ s\equiv-1\pmod4,\quad s\equiv1\pmod{105},\qquad 105s\mid n,\quad n\equiv2\pmod8.
+\]
+By the Chinese remainder theorem we can round $s$ first by $O(1)$ and then $n$ by $O(s)$.
+Write $k=n-s$ and $w=s/2$. In particular $k\equiv-1\pmod{420}$.
+Typically the lift will require at least $k$ distinct switches, leaving at most
+$s$ consecutive switches unused. The base labels will determine where
+this gap can lie.
+
+\subsection*{Two words and a family of shears}
+Use words over $\F_Q$ indexed by the slots. Call a word balanced
+if it sums to zero in each class modulo $s$. Write $d_i$ for the
+difference of unit words at $i-w$ and $i+w$. In each residue class these
+differences form the directed edges of a cycle. Thus any $k$ consecutive
+$d_i$ form a basis of the balanced words, deleting one edge per cycle. The only
+freedom on all $n$ edges is to shift the coefficients by a constant
+in each class.
+
+\paragraph{Scalar and score.}
+Two coordinates of $\Gamma$ are balanced words $p,z$, added in the
+usual way. At $i$ add an arbitrary multiple of $d_{i+n/2}$ to $p$ and a
+multiple of $d_i$ to $z$ with coefficient in $D\subset\F_Q$. Write $J$
+for the subgroup of order eight of $\F_Q^\times$. Take $0\in D$ and
+$JD=D$ with $\pi=1-|D|/Q\sim n^{-5/6}$ by removing whole $J$-orbits,
+using $Qn^{-5/6}\to\infty$. Thus $D=-D$ and $D+D=\F_Q$. On the direct
+arc a forbidden score coefficient will cost two extra steps.
+
+\paragraph{Blocks.}
+The next coordinates will detect the order of three moves. Choose an even $\Delta\sim Q/8$ with $\Delta\equiv s\pmod{3s}$,
+rounding by $O(s)$. Set $\theta=8/Q$, $K=n\theta$, $L=\Delta+1$
+and choose an odd integer $m_0$ with
+\[
+ M=m_0L,\qquad \theta M=\log K+\tfrac12\log\log K+O(1).
+\]
+Here $\theta L\to1$, $m_0=O(\log K)$ and $s\ll L\ll M=o(n)$.
+For $1\le e\le m_0$ put
+\[
+ \lambda_e=-(M-1)/2+(e-1)L,\qquad \mu_e=\lambda_e+\Delta.
+\]
+For every $(e,\beta)\in[1,m_0]\times J$ add a pair of words $(R,T)$.
+Their sum belongs to the space $X$ in which, within each residue modulo
+$s$, the sums over the three subclasses modulo $3s$ agree.
+The identity $1$ has all entries zero. In a product, add the second factor's pair after applying the shear
+\[
+ \sigma_{p/\beta}(R,T)=(R-(p/\beta)(R+T),\ T+(p/\beta)(R+T))
+\]
+entrywise, using the first factor's scalar. This defines a group since
+the shears preserve sums and $\sigma_x\sigma_y=\sigma_{x+y}$.
+
+At switch $i$ choose the words and blocks independently. In each block require
+\[
+ \operatorname{supp}R\subseteq\{a,a+s\},\quad
+ \operatorname{supp}T\subseteq\{b,b+s\},\qquad
+ a=i-w-\lambda_e,\quad b=i-w-\mu_e.
+\]
+Since $\Delta\equiv s\pmod{3s}$, the condition $R+T\in X$ says precisely $R_{a+s}=T_b=R_a+T_{b+s}$.
+At a single switch the scalar support misses every block support,
+so apart from the score restriction the moves form an abelian subgroup.
+
+\paragraph{Unique decomposition.}
+For each block, ordinary addition of increments on any $k$ consecutive
+switches is a bijection onto the pairs with sum in $X$. Both dimensions
+are $2k$, since $n+\dim X=2n-2s$. For injectivity, suppose both totals
+vanish. Read the switches in each class in steps of $s$ starting after
+the missing switch. At the first one $R_a=T_b=0$, since the preceding
+switch is absent. These determine the remaining entries, and induction
+finishes the proof.
+
+\paragraph{Sorting.}
+Two switch groups commute unless their cyclic distance is at least
+$n/2-M-s$, by the support condition. Hence on an opened line with fewer
+than $n-2M-2s-2$ backward steps we may sort the moves in increasing
+order, preserving the order at each switch. An inversion of noncommuting
+switches would require at least $n-2M-2s-1$ backward steps. At a separating
+crossing of a matching the products to the left therefore give the label at both ends.
+
+Call the product at a switch its total. In particular, on $k$ consecutive switches, zero scalar displacement
+forces every scalar total to vanish. For a sorted walk all shears then
+disappear and all block totals are unique. The score totals are always
+unique on these switches. Conversely, if the scalar and score vanish,
+every block target can be attained in any order, with those two words
+kept zero.
+
+\subsection*{Symmetry and the lift}
+Left translations in the base preserve colours. Rotations shift indices. Reflection
+negates indices, reverses the order of the offsets, interchanges $R,T$
+and negates scalar values. This respects the shear and exchanges the
+two supports. On the cycle it interchanges the two ends of each reflected
+matching. We obtain the dihedral group $\mathcal D$ of order $2n$
+acting regularly on layers. Write $h(i,e)$ for the image of a switch
+and colour, inverting a reflected colour to read it positively.
+
+Choose a prime power $P\equiv1\pmod{8n}$ by taking a suitable power of
+a prime coprime to $8n$. Take $\zeta\in\F_P^\times$ of order $n$.
+Put $V=\F_P^d$, $q=P^d$, with $d$ large. On $W=\F_P^k$ use the forms
+\[
+ v_i=(\zeta^{bi})_{-(k-1)/2\le b\le(k-1)/2}\in W^* .
+\]
+Any $k$ form a basis by Vandermonde's determinant. For $hi=c+\epsilon_h i$,
+$\epsilon_h=\pm1$, let $(\rho_h x)_b=\epsilon_h\zeta^{-bc}x_{\epsilon_h b}$.
+Thus $v_{hi}\rho_h=\epsilon_h v_i$, which also proves the group law.
+
+Replace each base vertex by one vertex for each lift label in $\Hom(W,V)$. Matchings keep
+this label. A positive crossing at $i$ of colour $e$ may add the map
+$t v_i\colon a\mapsto v_i(a)t$ unless $(t,i,e)$ belongs to a forbidden
+set $E$. Traversing the edge backwards subtracts the same map.
+We always allow zero and forbid at most $0.9q/n$ vectors per $(i,e)$.
+The resulting simple bipartite graph $G(E)$ has order $N=|V(H)|q^k$.
+
+Given a linear action $A_h$ of $\mathcal D$ on $V$, impose
+\begin{equation}\label{sym}
+ (t,i,e)\in E\quad\Longleftrightarrow\quad(A_ht,h(i,e))\in E .
+\end{equation}
+Then $u\mapsto A_hu\rho_h^{-1}$ extends the base symmetry, the sign
+accounting for reversal. Together with translations in both labels this
+gives vertex-transitivity. Intermediate calculations can use asymmetric $E$.
+
+Two full circuits and a final arc show that $\operatorname{diam}G(E)\le5n$.
+Set only the scalar and score on the first circuit. On the second
+complete the score and set the blocks, undoing
+the final scalar's shear when choosing block totals. Split the score
+coefficients between circuits using $D+D=\F_Q$. The lift displacement
+likewise splits, since the $v_i$ span and any desired total at a switch
+is a sum of two legal vectors by density. Take identity moves on the last arc.
+
+\begin{lemma}\label{test}
+Fix a base walk of length at most $5n+8$. For its switch steps $i_j$
+solve, without prohibitions,
+\begin{equation}\label{linear}
+                           \sum_j t_j v_{i_j}=u .
+\end{equation}
+Use signed $t_j$, so a reverse crossing tests $-t_j$. The sum at each switch is
+its \emph{total}. A quantity is \emph{forced} if constant on the solution space. For sufficiently large $d$, the walk
+lifts from $0$ to $u$ if and only if the equation is consistent and
+every forced $t_j$ is allowed with its crossing sign and colour.
+To avoid a given vertex, require in addition that no visit to its base
+vertex has prefix sum forced to the specified label.
+\end{lemma}
+
+\begin{proof}
+In a uniform solution first choose the totals at all distinct switches.
+Each total is fixed or uniform in $V$, since the scalar equations are
+the same in each coordinate. With probability at least $1/10$ all single
+crossings pass their tests if the forced ones do. Given the totals, the
+splittings at repeated switches are independent. Of $r\ge2$ summands
+choose the first $r-2$ freely and then split the remainder. The legal
+fraction is at least $(1-0.9/n)^{r-2}(1-1.8/n)$. Thus a positive fraction
+depending only on $n$ is legal. A variable prefix has some evaluation
+uniform in $V$, so hits a prescribed label with probability at most
+$1/q$. The union bound proves sufficiency. Necessity follows directly.
+\end{proof}
+
+With at most $k$ distinct switches all totals are forced. With more
+than $k$, no individual term is forced. A switch occurring both before
+and after a visit makes its prefix variable, by opposite changes to two
+terms. We say the switch \emph{straddles} the visit. With exactly $k+1$
+distinct switches all visits between the first and last switch steps
+have variable prefix. If no switch straddles the visit, varying the
+totals along their unique relation changes the prefix since a nonempty
+proper part of the relation cannot sum to zero.
+
+\paragraph{Short bypasses.}
+Only internal vertices of a fixed geodesic can cost anything to avoid.
+Between two switch steps the middle vertex can be avoided at no cost
+by Lemma~\ref{test}, since these use the same switch. Around a matching,
+take the segment switch, matching, switch and traverse it forward,
+backward and forward in the base. All visits to the middle layers
+are straddled. Apply the lemma to this segment with its lifted
+endpoints fixed. This costs six steps.
+At an initial matching $xy$ followed by a switch $yz$, adjoin a switch
+$ax$ and replace $xyz$ by
+\[
+                         x\,a\,x\,y\,z\,y\,x\,a\,x\,y\,z .
+\]
+All visits to the layer of $y$ are straddled and the cost is eight.
+Reverse this for a final matching. Two matching steps cannot be consecutive
+on a geodesic. The lemma therefore gives, even without symmetry,
+\begin{equation}\label{bound}
+ 0\le A(x,y)\le 4d_G(x,y),\qquad |f(x,y)|\le 15n .
+\end{equation}
+
+\section{A unique gap for typical endpoints}
+
+Choose independent uniform endpoints, translating the source labels
+to $1,0$. First fix layers with shorter separation $b$ satisfying
+$b/n\to t\in(0,1)$, and orient the longer arc of length $a=2n-b$
+positively from source to target. Write $u$ for the target vector space
+label. It is injective except with probability at most $(P^k-1)/q$
+by a union bound over nonzero vectors. Assume for now that $u$ is injective. Equation
+\eqref{linear} then requires at least $k$ distinct switches, since $u$
+vanishes on the common kernel of the directions used.
+
+The largest gap thus omits $s$ switches and contains at most $2s+1$
+edges. By \eqref{walk} the least possible length on the cycle is
+\[
+                        d_0=a+2(b-2s-1).
+\]
+Omitting $s-r$ switches costs at least $4r$ more. Putting the gap
+on the longer arc costs at least $a-b$ more, and covering the whole
+cycle costs at least $2n+b$. Thus we focus on gaps on the shorter arc.
+In the following calculations probabilities refer to a uniform base
+target as $n\to\infty$.
+
+\subsection*{Which cuts admit a walk?}
+
+A cut $c\in\Z/n\Z$ denotes the omitted switches
+$I(c)=\{i:|i-c|<w\}$ in cyclic distance. For a slot $j$, the unsheared
+increments in $R_j,T_j,p_j$ can be nonzero only at the two ends of the
+radius-$w$ intervals about $j+\lambda_e,\ j+\mu_e,\ j+n/2$, respectively.
+Call $j$ active when the target has $p_j\in J$. Each active $j$ excludes
+every cut strictly between the first two centres for any $e$. Call the
+remaining cuts survivors. Thus each active slot excludes all the cuts
+in $[j-M/2,j+M/2]$ except its marks $j-M/2+rL$, $0\le r\le m_0$.
+
+Suppose a walk omits precisely $I(c)$ and sorting applies. Represent
+the three centres in $(c,c+n)$. Their radius-$w$ intervals are disjoint,
+and for each interval at least one of its two ends lies in
+$[c+w,c+n-w]$. Exactly these ends are used. They occur in the order
+of their centres.
+Hence if $c$ does not separate the first two centres along their
+short interval, the two block entries undergo a common shear,
+possibly the identity. Otherwise $T_j$ comes first, then the scalar
+change, then $R_j$, giving the transformation
+\[
+                  (R_j,T_j)\longmapsto
+            ((1-p_j/\beta)R_j,\ T_j+(p_j/\beta)R_j).
+\]
+For a survivor every transformation is invertible. They preserve the
+sum, so their inverses give valid inputs for the block bijection.
+The balanced basis fixes the scalar and score totals. Thus all switch
+totals are unique. For a cut well inside the shorter arc, realise the
+scalar and blocks on the standard walk by placing each total on one
+crossing, inverting on a reverse crossing. Sorting applies since there
+are at most $b$ backward steps. We treat the score restriction below.
+
+We also need the obstruction for smaller gaps. If the omitted switches
+are $[i_0,i_1]$ in local coordinates, of size $s-r>0$, the cuts whose
+$I(c)$ contain this interval form
+\[
+                 [i_1-(s-1)/2,\ i_0+(s-1)/2].
+\]
+If one block of an active slot excludes this entire interval, its first centre
+is at most $i_1-w$ and its second at least $i_0+w$. Thus all used
+positions for $T_j$ precede the scalar and all those for $R_j$ follow
+it. For $\beta=p_j$, the displayed transformation forces the target
+$R_j$ to be zero. Conditional on $p$, this entry is uniform since
+only $R+T$ is constrained. Averaging over $p$, the probability of any
+such exception is at most $nm_0\theta/Q=o(1)$. Consequently, with high probability every
+such gap is impossible whenever sorting applies.
+
+\subsection*{Spacing of surviving cuts}
+
+We claim that with probability $1-o(1)$ survivors have mutual distance
+at least $L$, avoid the $10s$ neighbourhoods of the endpoints, and
+include a cut in the middle half of the short arc. Moreover every interval of
+at most $s+1$ consecutive cuts without a survivor is excluded by a
+single active block.
+
+We may replace the active set by independent trials of probability
+$\theta$. Indeed, to obtain a balanced scalar word from independent
+entries, change one entry per class. Old and new entries are uniform,
+so this affects the active set with probability at most $2s\theta=o(1)$.
+Recall that an active slot excludes all cuts in its range of length
+$M$ except its marks spaced $L$ apart. With high probability every
+spacing of successive active slots is at most $M-4L$, since the
+probability of failure is bounded by
+\[
+ (1-\theta)^n+K(1-\theta)^{M-4L-1}
+                 =O((\log K)^{-1/2}) .
+\]
+Also the expected number of pairs of marks of different active slots
+within distance $2s$ is $O(n\theta^2(m_0+1)^2s)=o(1)$.
+
+A nearest active slot therefore covers each cut with margin at least
+$2L$. Two survivors less than $L$ apart would have to be marks of
+this same slot, which is impossible. Rotation symmetry now bounds
+the chance of a survivor near an endpoint by $O(s/L)+o(1)$. A short
+interval of at most $s+1$ cuts lies inside one range. If it contains
+a mark of that range but no survivor, a second range excludes the
+mark. Since the second range has no mark within $2s$ of it, one of
+its blocks excludes the whole interval.
+
+Start at the first active slot in the middle half of the short arc.
+Examine $\lfloor tK/40\rfloor$ disjoint pairs of geometric waiting
+times, extending the trials indefinitely. They fit inside the interval
+with high probability by concentration of its binomial count of mean
+$(t/4+o(1))K$. For $H_0=M+2L$ the probability of a pair sum above
+$H_0$ is
+\[
+ (1-\theta)^{H_0}+H_0\theta(1-\theta)^{H_0-1}
+ \asymp \sqrt{\log K}/K.
+\]
+This is the probability of at most one success in $H_0$ trials. By
+independence some pair succeeds with high probability. Between the
+ranges of its outer two active slots lies an interval longer than
+$2L$, covered only by the middle slot, since each spacing is at most $M-4L$.
+One of its marks survives.
+
+\subsection*{Choosing among the survivors}
+
+For a surviving short-arc cut $c$, expand the score word in the basis of
+the remaining $k$ switches. Let $Z(c)$ count the long-arc coefficients
+outside $D$, called failures. Condition on a scalar word satisfying the
+spacing conclusions. We claim that with high probability the $Z(c)$
+are of order $n\pi$ and differ pairwise by at least two.
+
+There are $O(n/L)=O(\log n)$ cuts to check. At each cut the coefficients
+are independent uniform values, so $Z(c)$ is binomial of mean
+$(a/2+O(1))\pi$. The expected numbers of failure pairs in one class
+modulo $s$ and failures in either end class of $I(c)$ are
+$O((n\pi)^2/s)$ and $O(n\pi/s)$. Thus by Chebyshev and a union bound,
+at every cut $Z(c)\asymp n\pi$, failures occupy distinct classes and
+both end classes are free of failures.
+
+For two cuts the omitted runs are disjoint. In each class the long-arc list changes by an independent
+uniform shift. Indeed the omitted indices are distinct, and one
+subtracts the old coefficient of the newly omitted short-arc switch
+from every coefficient of that class. Thus the lists are exchangeable
+in each class and any two entries of the combined list are independent.
+The chance of two failures in any class across both lists is again
+$O((n\pi)^2/s)$. Randomly swap the lists independently in each class.
+This preserves their joint law. When no failures collide and the total
+number is $\Omega(n\pi)$, their difference after swapping is a sum
+of that many independent fair signs. The central binomial bound gives
+probability $O((n\pi)^{-1/2})$ of a difference in $\{-1,0,1\}$. All
+these errors decay as powers of $n$, so summing over pairs proves
+the claims.
+
+\paragraph{The shortest walks.}
+Let $c_*$ minimise $Z(c)$ over surviving short-arc cuts.
+Put $D_0=d_0+2Z(c_*)$.
+The standard walk with its full gap, tripling every failed crossing,
+has a base realisation of length $D_0$. An excursion switch is already
+crossed twice, so there is no restriction on its score total.
+
+Conversely every walk lifting to $u$ of length at most $D_0+2$ has a
+short-arc gap omitting $s-r$ switches with $r=O(n\pi)=o(s)$. It has
+at most $b+o(n)$ backward steps and can be sorted. By the obstruction
+and spacing just proved, the omitted switches lie in $I(c)$ for a
+surviving short-arc cut. Indeed the $r+1$ possible cuts cannot all be
+excluded by a single block, and survivors are far from the endpoints. All score totals are still prescribed except in the
+$r$ classes whose omitted switch was restored. Hence the length is at least
+\[
+                     d_0+4r+2(Z(c)-r).
+\]
+When $r=1$ the restored class is extreme and there is no saving at
+all in failures. Thus any $r>0$ costs at least four extra steps.
+The separation of scores now forces $c=c_*$, and the length is at least
+$D_0$. Every failure needs at least three crossings. At most one other
+edge can have two extra crossings. Away from the ends and the failed switches, each direct matching
+therefore has a separating crossing in every such walk by Section~1.
+Both its labels are fixed by the totals for this cut. Thus these walks
+have common vertices on $a-o(n)$ layers.
+
+\subsection*{Opposite signs}
+
+Consider a common prohibited set $E_0\subseteq V\setminus\{0\}$ at all
+switches and colours, invariant under \eqref{sym}. On the typical
+event above, extend either excursion of the walk of length $D_0$ by the
+next matching and switch and return, using identity base moves there.
+This costs four steps and gives $k+1$ distinct switches. Lemma~\ref{test}
+therefore gives
+\[
+           D_0\le d_G\le D_0+4,\qquad d_{G-z}\le D_0+4
+\]
+for the same pair, with the second bound excepting the endpoints and
+their matching partners. Only these can occur before the first or after
+the last switch step.
+
+For $E_0=\varnothing$, $d_G=D_0$ since the $k$ directions span.
+The common vertices just found each cost at least four steps to avoid
+by bipartiteness, so $A\ge 2a-o(n)$.
+
+Next take $|E_0|/q\to7/(8n)$ as $d\to\infty$. At distance $D_0$ there
+is no slack for any unfailed long-arc switch to be crossed more than
+once. Its vector total must be legal. For uniform $u$ these $a/2+o(n)$
+totals are independent uniform vectors, as they are its coordinates
+in one basis. Conditioning on injectivity loses a factor tending to one.
+Thus for a typical base pair
+\[
+                 \Pr(d_G=D_0)\le (1-|E_0|/q)^{a/2+o(n)}+o(1)\le e^{-7/16}+o(1).
+\]
+When $d_G\le D_0+2$, a geodesic omits the prescribed switches. Outside the
+direct arc and the two endpoint slots every visit on an excursion
+is straddled by a switch and can be avoided at no cost by
+Lemma~\ref{test}. On the remaining layers the standard walk has $a+O(1)$ visits,
+and only $2Z(c_*)+2=o(n)$ extra steps are available. Each can cost at most
+$D_0+4-d_G$ to avoid, apart from the two partners, whose costs are
+bounded by eight. When $d_G=D_0+4$ only the partners can contribute.
+By parity, therefore,
+\[
+              \mathbb E(A)\le a(1+e^{-7/16})+o(n)
+\]
+conditional on such a base pair and injectivity.
+
+Take $d$ sufficiently large for each $n$ and then let $n$ grow.
+For uniform layers $b/n$ tends to the uniform law on $[0,1]$.
+The estimates apply along every sequence with $b/n\to t\in(0,1)$,
+so \eqref{bound} permits averaging by bounded convergence, for instance
+by coupling $b$ to a rounded uniform multiple of $n$. Since
+$d_G=2n+b+o(n)$ for typical pairs, the mean distance divided by $n$
+tends to $5/2$. The limiting lower and upper bounds
+for $A/n$ in the two cases are respectively
+$3$ and $\tfrac32(1+e^{-7/16})<5/2$. Thus by \eqref{root} we may
+fix a sufficiently large $n$ and its base and $P$ so that for all
+sufficiently large $d$ the two values of $B$ have opposite signs
+and magnitude $\Omega(q^k)$.
+
+\subsection*{A residue on the original cycle}
+
+Suppose also that $E_0$ is invariant under the eighth roots of unity
+in $\F_P^\times$. Fix the source with labels $1,0$. In \eqref{root}
+scale the lift label by these roots. Nonzero lifts fall into orbits
+of size eight. Then successively scale the score by $J$, scale all block
+pairs by $J$, and multiply $p$ by $c\in J$ while relabelling $\beta$ as
+$c\beta$. These are automorphisms by the shear formula, since $E_0$
+is independent of the colour. At each step the targets with nonzero
+scaled coordinate again have orbits of size eight. Only the canonical
+cycle of trivial labels contributes modulo eight.
+
+A canonical pair at separation $b\le n$ has distance $b$. There are
+no detours for $b=0,1,n$. If $2\le b<n$, avoiding an internal vertex of the
+short arc costs
+\[
+ I_b=\min(6,2(n-b)),\qquad E_b=\min(8,2(n-b))
+\]
+according as its matching is internal or touches an endpoint. The
+other arc and the short bypasses give the upper bounds.
+
+For the converse an improvement would have to follow the short arc
+with at most three backward steps, since it is shorter than the other arc.
+Its switches lie in a run of $k$ and can be sorted, so all totals are
+trivial. A separating passage of the matching would therefore visit
+both canonical vertices. For an internal matching and at most four
+extra steps, one of it and its two flanking switches is crossed just
+once, giving such a passage. For an initial matching, one must first
+cross the left switch out and back to avoid visiting the partner
+immediately. Failure of the first matching passage to be separating
+requires crossing the left switch out and back again later. Failure
+of the last passage requires crossing the right switch out and back
+before it. The matching itself has at least two extra crossings,
+giving eight extra steps altogether. The final matching is symmetric.
+
+The two short arcs of length $b$ from the source together have two
+internal vertices matched to endpoints and $2(b-2)$ on internal
+matchings. The canonical distances sum to $n^2$, hence
+\begin{equation}\label{residue}
+ B\equiv \sum_{b=2}^{n-1}\bigl((b-2)I_b+E_b\bigr)-n^2
+       =2n^2-13n+10\equiv0\pmod8 .
+\end{equation}
+Indeed the generic summand $6b-4$ is reduced at $b=n-1,n-2,n-3$ by
+$4n-6$, $2n-4$, and $2$, and $n\equiv2\pmod8$.
+
+\section{Making exact corrections}
+We want many small changes that add
+independently. The restriction on their interaction is a dimension bound.
+A displacement $u\colon W\to V$ can only see prohibitions over
+its image, which has dimension at most $k$.
+
+Let $\mathcal X$ consist of one base vertex of label $1$ in each layer.
+For $x\in\mathcal X$ denote the row sum in \eqref{root} at $(x,0)$ by
+$B_x(E)$, even for asymmetric $E$. Group its terms by target lift $u$.
+
+\begin{lemma}\label{local}
+The contribution at $u$ depends only on prohibitions over $\im u$.
+It is preserved by transporting $u$ and these prohibitions by any linear
+embedding of $\im u$ in a sufficiently large space. Changing prohibitions
+over $z$ vectors changes $B_x$ by $O(zq^{k-1})$.
+\end{lemma}
+\begin{proof}
+Equation \eqref{linear} is consistent precisely when $u$ vanishes on the
+common kernel of the forms used. Every forced coefficient is an evaluation of $u$.
+Indeed a fixed linear expression in the unknowns annihilates the kernel
+of the scalar system, so factors through that system. The same applies
+to each coordinate of a forced prefix. Use Lemma~\ref{test} to compare
+all walks up to length $5n+8$. Only forced visits of one shortest
+feasible walk can cost anything to avoid, and for each of these the
+only further comparisons are equalities with forced visits of other
+walks. All these decisions are preserved by the embedding. The bound
+follows from \eqref{bound}, since for any fixed $a\ne0$ in $W$ exactly
+$q^{k-1}$ maps send $a$ to a prescribed vector, and $|W|$ is fixed.
+\end{proof}
+
+For injective $u$, let $F_x(C)$ denote its contribution when the visible
+tests are
+\[
+ C=\{(a,i,e):(u(a),i,e)\in E\}.
+\]
+This defines an integer function on all sets of tests $(a,i,e)$ with
+$a\in W\setminus\{0\}$, since any pattern fits in a fixed image for
+large $d$. For disjoint sets $R,S$ put
+\begin{equation}\label{diff}
+ c(R,S)=\sum_{x\in\mathcal X}\sum_{g\in\GL(W)}
+        \sum_{A\subseteq S}(-1)^{|A|}F_x\bigl(g^{-1}(R\cup A)\bigr),
+\end{equation}
+where $g^{-1}$ acts on first entries. Define rank by those entries.
+Call $S$ connected and spanning if it has rank $k$ and every partition
+into two nonempty parts has sum of ranks greater than $k$.
+
+\begin{lemma}\label{interp}
+If two differences \eqref{diff} with $S$ connected and spanning have
+greatest common divisor eight, the theorem follows.
+\end{lemma}
+\begin{proof}
+Let $t\to\infty$ and put $r_*=t^2$. Over $\F_P$ take
+\[
+ V=T\oplus Y\oplus U,\qquad
+ T=\bigoplus_{h\in\mathcal D}\F_{P^t}^{\,k+1},\qquad
+ \dim Y=r_*,\quad \dim U=t.
+\]
+Thus $d=t^2+O(t)$. The action $A_h$ permutes the summands of $T$ by
+left multiplication and fixes $Y,U$ pointwise. Our common forbidden
+set, called the background, will be a union of cosets of $T$ with
+nonzero $U$-component, invariant under multiplication by eighth roots
+of unity. In particular $\GL(T)$ preserves it. All further prohibitions
+have zero $U$-component, hence total density at most $P^{-t}$.
+
+\paragraph{Copies of tests.}
+Fix an injection $\iota\colon W\to\F_{P^t}$ linear over $\F_P$. For a
+copy indexed by $b\in\F_{P^t}$ embed $W$ into the summand $h$ of $T$ by
+\[
+ J_{b,h}a=\iota(a)(1,b,\ldots,b^k).
+\]
+Any $k+1$ or fewer images with distinct pairs $(b,h)$ are in direct
+sum, by Vandermonde in each summand. We need only $O(t^2)$ distinct
+values of $b$. Fix $Y_r\le Y$ of dimension $r$ for each $0\le r\le r_*$.
+
+In a copy $b$ at level $r$ choose $A_b\subseteq S$. For every
+$(a,i,e)\in R\cup A_b$ and $h\in\mathcal D$ forbid the cell
+\begin{equation}\label{cells}
+ \{(J_{b,h}a+y,h(i,e)): y\in Y_r\}.
+\end{equation}
+The cells are disjoint as sets of triples and satisfy \eqref{sym}
+collectively. In a group of $2^{|S|-1}$ copies with the same $R,S,r$,
+use all odd subsets as the $A_b$, once each, or all even subsets.
+We show that changing from odd to even adds precisely
+\begin{equation}\label{unit}
+                  P^{kr}c(R,S)
+\end{equation}
+to $B_x$, independently of the background and of all other groups.
+
+\paragraph{Cancellation by rank.}
+Give each potential cell a separate binary variable, including the
+cells of $R$. Write $B_x$ as a multilinear polynomial in these variables.
+Each coefficient is the alternating sum on its variables with every
+other cell absent. By Lemma~\ref{local} it vanishes unless some
+$\im u$ meets all cells of its monomial. Projecting to $T$ shows that
+at most $k$ pairs $(b,h)$ occur and the sum of the ranks used within
+them is at most $k$.
+
+Coefficients are invariant under permutations of copies with the same
+data $R,S,r$, carrying their orientations $h$ with them. On the at most
+$k$ pairs in a monomial the permutation is realised by a linear
+automorphism of $T$, since their images are in direct sum before and
+after. This automorphism fixes the background, and no other cells occur
+in the alternating sum for this coefficient.
+
+Group monomials into orbits under permutations of the copies being
+changed. If a member of $S$ is absent throughout a monomial in that
+group, it is absent throughout its orbit. Toggling that member bijects
+the two lists of subsets and leaves all tested bits unchanged, so the
+orbit sum is the same in both settings. Otherwise choose one occurrence
+of each member of $S$. Partition them by the pairs $(b,h)$ containing
+these occurrences. Connectedness and the rank bound force a single
+part. This uses all the rank, so no other pair can occur at all.
+
+In one pair $(b,h)$, the signed change from monomials containing $S$
+is the alternating sum over $A\subseteq S$ with $R$ and the background
+present and all other cells absent. Indeed only the copy assigned $S$
+itself activates these monomials, with sign
+$(-1)^{|S|}$, and every proper monomial cancels in the alternating sum.
+A contributing $u$ must meet all the cells of $S$, so necessarily
+\[
+ u_T=J_{b,h}g,\quad g\in\GL(W),\qquad
+ u_{Y\oplus U}\in\Hom(W,Y_r).
+\]
+Indeed preimages of $k$ independent first entries form a basis.
+Conversely all these choices meet the indicated cells and see no
+background. There are $P^{kr}$ choices of the second component.
+Pull the base walk back by $h^{-1}$ and replace each lift label $u'$
+by $u'\rho_h$. The sign in the action leaves positive coefficients
+unchanged in this pullback. The visible pattern becomes
+$(g\rho_h)^{-1}(R\cup A)$. Summing over $g$ gives the inner group sum
+in \eqref{diff}, and $h^{-1}x$ runs once through $\mathcal X$.
+This proves \eqref{unit}.
+
+\paragraph{Digits and divisibility.}
+Fix a B\'ezout combination of the two differences equal to eight.
+At level $r$ take groups with the indicated multiplicities, assigning
+initial parity so that changing them in the required directions adds
+$8P^{kr}$. Make $P^k-1$ such choices independently at every level.
+Base-$P^k$ digits now give every increment
+\[
+ 8j,\qquad 0\le j<P^{k(r_*+1)}.
+\]
+Take $8k!$ replicas of the entire initial arrangement in total, on
+distinct indices $b$. This still uses $O(t^2)$ copies. Change only the
+first replica.
+Under cyclic permutation of the replicas, each nonconstant monomial
+with nonzero coefficient uses between one and $k$ replicas. Its stabiliser
+has order at most $k$, since it acts freely on these indices. Its orbit
+therefore has size divisible by eight, with coefficients and initial
+values constant. The initial balance is thus divisible by eight by
+\eqref{residue}.
+
+Increase the background from empty to density $7/(8n)+o(1)$ one scaling
+orbit of cosets at a time. The density bound for Lemma~\ref{test} holds
+throughout for large $t$. All initial additions change either endpoint
+balance by $O(P^{-t}q^k)=o(q^k)$ by Lemma~\ref{local}, so the opposite
+signs persist. A background step changes the balance by at most
+\[
+ O(P^{(k-1)d+\dim T})=P^{(k-1)t^2+O(t)}=o(P^{kr_*}).
+\]
+At the first nonpositive value, $-B/8$ is an integer within the digit
+range. Choose its digits to attain zero. All final restrictions
+satisfy \eqref{sym}, and the orders $|V(H)|P^{kd}$ are unbounded.
+\end{proof}
+\section{Two finite differences}
+We choose the tests so that cancellation first determines the endpoint
+layers, then the base labels. Only two distance thresholds will remain.
+
+
+Choose $h=1$ or $2$ and set $m=k-h$. Consider the intervals of switches
+\[
+ I=[1,m],\qquad B_j=[1-j,k-j]\quad(0\le j\le h).
+\]
+These $B_j$ are the only $k$-intervals containing $I$.
+For $i\in B_j$ define $w_{j,i}\in W$ by
+$v_b(w_{j,i})=\ind_{b=i}$ for $b\in B_j$. Choose
+\[
+ \begin{split}
+ S&=\{(w_{j,i},i,1):i\in I,\ 0\le j\le h\},\\
+ R&=\{(w_{j,i},i,e):i\in I,\ 0\le j\le h,\ e\ne1\}.
+ \end{split}
+\]
+Here $e$ ranges over the allowed base colours at $i$. In basis $B_j$,
+for the displayed tests, a single positive crossing at $i\in I$
+must use the identity colour because of $R$. The corresponding bit of $S$
+can prohibit that crossing altogether.
+
+\subsection*{Geometry of the dual vectors}
+
+Let $U_0$ be the common kernel of the forms on $I$, and let $L_j$ be the line
+annihilating the forms on $B_{j-1}\cap B_j$ for $1\le j\le h$.
+For $i\in I$,
+\[
+  w_{j,i}-w_{j-1,i}\in L_j\setminus\{0\}.
+\]
+Equality of the vectors would give a nonzero vector annihilating the
+$k$ forms on $(B_{j-1}\cup B_j)\setminus\{i\}$. The lines span $U_0$,
+since for $h=2$ the form $v_{k-1}$ kills $L_1$ but not $L_2$.
+The common classes of the vectors for each $i$ form a basis modulo
+$U_0$. Thus $S$ spans. For any two different $i,i'$ the four vectors
+indexed by $\{j-1,j\}\times\{i,i'\}$ are minimally dependent, by the
+parallel differences and independent classes. A partition with additive
+ranks cannot split such a set. They link all of $S$, proving connectedness.
+
+Let $a_h$ count linear automorphisms of $W$ preserving each set
+$\{w_{j,i}:0\le j\le h\}$ individually. We claim $a_1=2$ and $a_2=1$.
+For $h=1$ the action on $L_1$ forces either simultaneous fixation or
+simultaneous interchange of the pairs. Both work by specifying the
+action on $L_1$ and the $w_{0,i}$. For $h=2$ each triangle has edge
+directions $L_1,L_2$ and a third direction varying with $i$.
+Indeed parallel third edges for $i,i'$ would yield
+$w_{0,i}-c w_{0,i'}=w_{2,i}-c w_{2,i'}$ for some $c\ne0$, impossible
+by independence on $(B_0\cup B_2)\setminus\{i,i'\}$.
+A stabiliser preserves the two common directions as a set, hence
+fixes every third direction. Fixing three distinct lines of the plane
+$U_0$ forces a scalar action there. Thus it preserves all three edge
+directions of each triangle individually, fixing every vertex.
+
+\subsection*{Which terms survive the difference?}
+
+Fix an injective $u$. In~\eqref{diff} fix a source, a base target
+and $g$, and suppose the alternating sum for this pair is nonzero.
+Each bit must change some distance, possibly after a deletion, for
+some choice of the other bits. Otherwise its two settings cancel. By Lemma~\ref{test}, a base walk realising the smaller distance
+must fail a forced coefficient test after the toggle.
+Call such a walk a witness. Injectivity requires at least $k$ distinct switches
+by~\eqref{linear}, and more than $k$ gives no forced coefficients.
+Every witness therefore uses a consecutive basis $B$ of $k$ switches,
+and the tested switch $i$ is crossed once, with identity colour.
+
+A single crossing lies on the direct arc of the opened walk. Its sign
+$\varepsilon_i$ is fixed by the endpoint layers and $i$. Coincident
+layers are impossible. For each $i\in I$ the vectors $g^{-1}w_{j,i}$
+must therefore be $\varepsilon_i w_{B,i}$ for some bases $B$ containing
+the entire arc through $i$, using the analogous dual notation.
+Their differences span $g^{-1}U_0$, so this space annihilates all forms
+on that arc. If both arcs met $I$ it would annihilate every form.
+Hence one arc contains $I$ and has at most $k-h$ switches by independence.
+Its switches are exactly $I$, and all signs are the same, say $\varepsilon$.
+The only bases available are now $B_0,\ldots,B_h$. The $h+1$ tests at
+each $i$ are distinct, so $\varepsilon g^{-1}$ belongs to the stabiliser counted by $a_h$.
+
+For either orientation the stabiliser just permutes the bits and
+preserves the fixed tests. Reversing the path, translating the new source
+to the identity and replacing lift labels $u'$ by $u-u'$ exchanges
+the two orientations and negates the test vectors. Base target labels
+are inverted bijectively. It therefore suffices to compute for the
+increasing arc with $g=1$ and multiply by $2a_h$.
+
+\paragraph{The four layer choices.}
+The endpoints lie in slots $1/2$ and $m+1/2$. Let $u_L,u_R\in\{0,1\}$
+indicate whether the direct arc starts and ends with a matching,
+respectively. Put
+\[
+ a=2m-1+u_L+u_R,\quad
+ D_*=a+4h-2u_L-2u_R,\quad
+ \omega_j=u_L\ind_{j=0}+u_R\ind_{j=h}.
+\]
+Here $a$ is the direct length. For basis $B_j$ the left and right
+excursions use $j$ and $h-j$ switches. The left excursion costs at least
+$4j-2u_L\ind_{j>0}$, and the right one has the symmetric cost.
+The minimum projected cost is therefore $D_*+2\omega_j$.
+Using more than $k$ switches costs at least $D_*+4$ on this arc.
+On the other arc the lower bound is $(2n-a)+2(a-2s-1)$ since at
+most $s$ switches can be missed. Covering the cycle costs at least
+$2n+(2n-a)$ by parity of the crossing counts. Both exceed $D_*+4$.
+
+\paragraph{The base target is the identity.}
+Let its label be $\gamma$. For every $(j,i)$ the witness now uses
+$B_j$ and crosses $i$ once with identity colour. In the scalar and score words
+every switch total in this basis is prescribed, so the one at $i$
+vanishes. Varying $i$ puts both words in the respective spans for
+$B_j\setminus I$ for every $j$. For $j=0,h$ these two flanks are
+disjoint and together contained in a cyclic run of $s+h<k$ positions.
+Their spans intersect trivially. Hence both words vanish.
+
+There is now an upper bound $D_*+4$ for every distance, with or without
+one deletion. Use $h+1$ excursion switches, with at least one on the
+left if $u_L=1$ and at least one on the right if $u_R=1$. The standard
+walk realises $\gamma$ by the block decomposition on any $k$ consecutive
+switches it uses, keeping the scalar and score zero. Its $k+1$ switches allow every lift and every avoidance
+except possibly at an initial or final matching. An initial matching
+requires $u_L=0$ and a nonempty left excursion. To avoid the source
+partner put all the excursion switches on the right, at the same cost.
+Use the reverse choice at the other end.
+
+Every witness therefore has length below $D_*+4$. It has $O(1)$
+backward steps and can be sorted. Now all individual block totals are
+determined as well. Applying the witnesses again, $\gamma$ belongs
+to the sum of the block spaces on $B_j\setminus I$ for every $j$. The two extreme sums
+intersect trivially as before, proving $\gamma=1$.
+
+\subsection*{Two thresholds}
+
+All relevant distances for the identity target belong to
+$\{D_*,D_*+2,D_*+4\}$. At threshold $D_*+2t$, $t=0,1$, let $J$
+indicate existence of a walk of at most this length and $J^z$ existence
+of one avoiding $z$. Then
+\begin{equation}\label{threshold}
+ f=-(D_*+4)+\sum_{t=0}^1
+         \left(2J+\sum_{z\ne x,y}(J-J^z)\right).
+\end{equation}
+Each successful threshold saves two steps. Losing one on deletion adds
+one unit to the half-sum of detours.
+
+At one threshold denote the indicators restricted to basis $B_j$
+by $J_j,J_j^z$. They depend only on the chosen bits
+$X_j=\{i:(w_{j,i},i,1)\in A\}$ since only single crossings in $I$
+can be forced. Each selected switch needs at least three crossings.
+The standard walk with identity colours and immediate triples wherever
+needed suffices by Lemma~\ref{test}. Consequently
+\[
+ J_j=\ind_{|X_j|\le t-\omega_j},\qquad
+ c_j=\sum_{X_j\subseteq I}(-1)^{|X_j|}J_j
+ =\begin{cases}
+ 0&t-\omega_j=-1,\\
+ 1&t-\omega_j=0,\\
+ 1-m&t-\omega_j=1.
+ \end{cases}
+\]
+
+On the standard walk with identity colours, let $D_j$ be the set of
+vertices at the following visits, with lift labels given by completed
+totals.
+\begin{itemize}
+\item Take every interior vertex of the direct arc.
+\item If $j>0$, take the return to the source layer. If also $u_L=0$,
+take the outward and return visits to the source partner's layer.
+\item Use the reversed rule at the target when $j<h$, with $u_R$.
+\end{itemize}
+At any of these visits the completed switches $C\subseteq B_j$ give
+the prefix $\sum_{i\in C}u(w_{j,i})v_i$, of rank $|C|$ by injectivity.
+One can equally use suffix ranks measured from the target.
+Every other interior visit is straddled by a switch.
+
+We claim that
+\begin{equation}\label{cost}
+ \sum_{X_j\subseteq I}(-1)^{|X_j|}(J_j-J_j^z)
+       =c_j\ind_{z\in D_j}.
+\end{equation}
+Outside $D_j$ the exhibited walks allow avoidance, since any new
+visits within a triple are straddled by the repeated switch. For negative
+slack $t-\omega_j$ there is nothing to prove. At zero slack only the
+empty setting and the standard projection work. A matching partner on initial
+departure or final arrival is fixed by the endpoint itself. At all
+other listed visits the left and right switches separate, so sorting
+and lift totals force the listed vertices.
+
+With one unit of slack only the empty set and singletons are feasible.
+By the matching observation of Section~1, each matching of the
+direct arc still has a separating crossing. This forces every listed
+interior vertex and, when $j>0$ and $u_L=1$, the return in the source
+layer as well.
+
+Suppose $j>0$ and $u_L=0$. If switch $1$ is single, all of the left
+excursion precedes it. The first departure and last return across the
+matching then force the three listed vertices at this end. Switch $1$
+can be repeated only for $X_j=\varnothing$ and $X_j=\{1\}$. In both
+settings first cross switch $1$ out and back and then use the standard
+walk. The switch now straddles the excursion and its return, making
+each of these three vertices individually avoidable. The two exceptions
+have opposite weights and cancel. The argument at the other end uses switch $m$.
+This proves~\eqref{cost}.
+
+\paragraph{Evaluation.}
+For each of the $m-1$ internal slots both layers have $h+1$ distinct
+listed vertices, since the prefix rank is $j$ plus the number of
+direct switches passed. Either endpoint slot contributes $2h+1$.
+At the source, if $u_L=1$ there are $h+1$ direct partners and $h$
+returns. If $u_L=0$ there are $h$ returns and $h$ returning partners
+plus their one common outward partner. The same count uses suffixes
+at the target. Thus
+\[
+                   2+\left|\bigcup_jD_j\right|=2(h+1)(m+1).
+\]
+The alternating sum of $J=1-\prod_j(1-J_j)$ is
+$(-1)^h\prod_j c_j$, since constants cancel in each separate basis.
+By~\eqref{cost} the same holds for $J^z$ outside the union, and its
+sum vanishes inside. The bracket in~\eqref{threshold} thus contributes
+$(-1)^h2(h+1)(m+1)\prod_j c_j$.
+
+At $t=0$ only $u_L=u_R=0$ gives product one, the others giving zero.
+At $t=1$ the product is $(1-m)^{h+1-u_L-u_R}$. Summing over the four
+choices and restoring $2a_h$ gives
+\[
+ c(R,S)=(-1)^h4a_h(h+1)(m+1)
+             \bigl(1+(1-m)^{h-1}(m-2)^2\bigr).
+\]
+\begin{proof}[Proof of the theorem]
+The absolute values for $h=1,2$ are
+\[
+ 16k(k^2-6k+10),\qquad 12(k-1)|k^3-11k^2+40k-49|.
+\]
+The cubic is $(k-5)(k^2-6k+10)+1$. A common odd prime could only be
+$3,5,7$, using also the quadratic at $1$ and the cubic at $0$. None
+divides the first number since $k\equiv-1\pmod{105}$. The exact powers
+of two are $16$ and $8$ since $k\equiv3\pmod4$. Lemma~\ref{interp}
+gives $B=0$ for unbounded orders. By \eqref{root}, deleting any vertex
+preserves the Wiener index.
+\end{proof}
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{S} \v L.~\v Solt\'es, Transmission in graphs: a bound and vertex removing,
+\emph{Math. Slovaca} \textbf{41} (1991), 11--16.
+\bibitem{C} S.~Cambie, Towards the essence of \v Solt\'es' problem, \emph{Appl. Math. Comput.}
+\textbf{508} (2026), 129621. \href{https://arxiv.org/abs/2406.03451}{arXiv:2406.03451}.
+\bibitem{GH} \emph{When every vertex deletion increases the Wiener index},
+AI-generated note from a discussion between Stijn Cambie and ChatGPT,
+22 December 2026. \href{https://github.com/StijnCambie/AI-generated-papers/blob/1107835f72ac60c7ec4484f2d091c9041a50a259/nonverified/Soltes.pdf}{StijnCambie/AI-generated-papers, \texttt{nonverified/Soltes.pdf}},
+\href{https://github.com/StijnCambie/AI-generated-papers/commit/1107835f72ac60c7ec4484f2d091c9041a50a259}{commit \texttt{1107835}}.
+\bibitem{R13} L.~Rutz, \emph{Infinitely many negative-\v Solt\'es graphs}, preprint, 24 December 2026.
+\bibitem{R14} L.~Rutz, \emph{Unbounded minimum degree under strict increase of the Wiener index},
+24 December 2026. \href{https://zenodo.org/records/25615572}{Zenodo 10.5281/zenodo.25615572}.
+\end{thebibliography}
+\end{document}
