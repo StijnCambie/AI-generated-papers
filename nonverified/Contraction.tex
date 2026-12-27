@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The largest drop in mean subtree order under edge contraction},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\dd}{\Delta}
+\newcommand{\pos}[1]{(#1)_+}
+\title[Mean subtree order under edge contraction]{The largest drop in mean subtree order\\ under edge contraction}
+\date{}
+\begin{document}
+\begin{abstract}
+How much can contracting one edge of a tree lower the expected order of
+a uniformly chosen subtree? The maximum over trees of order $n$ is
+$Cn+O(\log n)$, where $C=(3\sqrt3-5)/2$. We prove an upper bound
+of $Cn+3$ for every $n$, and $n/12+3$ if neither endpoint is a leaf.
+The proof groups the branches at a root into two parts. It is enough
+to balance their orders, not their numbers of subtrees.
+\end{abstract}
+\maketitle
+
+\section{The extremal problem}
+A subtree of a finite tree $T$ is a nonempty connected subgraph, possibly
+a single vertex. Write $\mu(T)$ for the mean number of vertices of its
+subtrees, giving each subtree equal weight. For $e\in E(T)$ put
+\[
+  \dd(T,e)=\mu(T)-\mu(T/e),\qquad C=\frac{3\sqrt3-5}{2}=0.098076\ldots .
+\]
+Wang \cite{Wang} proved that $\dd(T,e)\ge1/3$. At the other extreme,
+Cambie and Wagner \cite{CW} considered a long path with unequal ends
+and a single extra leaf attached in its interior. Contracting the edge
+of this leaf changes the mean by a positive fraction of the order.
+We adapt their construction and rooted mean-gap argument, giving a
+new optimization step and explicit upper bounds for the sharp
+asymptotic they identify.
+
+\begin{theorem}\label{main}
+For every tree $T$ of order $n\ge2$ and every edge $e$,
+\[
+ \dd(T,e)\le Cn+3.
+\]
+If $e$ is not pendant, then $\dd(T,e)\le n/12+3$. For every sufficiently
+large $n$ there is a tree of order $n$ with a pendant edge $e$ such that
+$\dd(T,e)\ge Cn-O(\log n)$. Thus for all sufficiently large $n$ every
+maximizing pair consists of a tree and a pendant edge.
+\end{theorem}
+
+Why should the removal of one leaf have such a large effect? Add a leaf
+at a vertex $v$ of a tree $H$. Every subtree of $H$ containing $v$
+now has two versions, while every subtree avoiding $v$ has only one.
+The change is large only if the two classes have comparable counts
+but very different means. We first isolate this trade-off, then show
+that the sharp bound comes from a scalar estimate on the
+branches at $v$.
+
+
+\section{Cutting an edge}
+In a rooted tree $H$ write $p,q$ for the numbers of subtrees containing
+and avoiding the root, and $\alpha,\beta$ for their respective means.
+Set $\beta=0$ if $q=0$. For $j\ge1$ and $x\ge0$ define
+\[
+ h_j(x)=\frac{x}{(j+x)(j+1+x)},\qquad h=h_1,\qquad
+ \gap(H)=h(q/p)\pos{\alpha-\beta},
+\]
+where $u_+=\max(u,0)$. We will prove the following rooted bound.
+\begin{lemma}\label{rooted}
+Every rooted tree $H$ of order $m$ satisfies
+$\gap(H)\le C(m-1)+1$.
+\end{lemma}
+
+
+Here is one useful count. In a tree rooted at $v$, send a subtree
+$U$ avoiding $v$ to the pair $(P,P\cup U)$ of vertex sets, where $P$
+is the path from $v$ to the unique nearest vertex of $U$, with that
+last vertex removed. Both sets induce
+root-containing subtrees, and their difference recovers $U$. In particular
+\begin{equation}\label{count}
+ q\le\binom p2,\qquad q\le p(\alpha-1).
+\end{equation}
+For the second bound, given the larger tree, the smaller path is
+determined by the vertex of $U$ nearest to $v$. There are at most
+$k-1$ choices if the larger tree has order $k$.
+
+\begin{proof}[Upper bounds in Theorem~\ref{main}, assuming Lemma~\ref{rooted}]
+Delete $e$ and root the two components $H_1,H_2$ at its ends. Use
+subscripts for the parameters above and put
+\[
+ a=p_1,\quad b=p_2,\quad r=q_1,\quad s=q_2,\quad
+ D=ab+r+s,\quad E=D+a+b .
+\]
+There are $D$ subtrees of $T/e$: those through the merged vertex are
+pairs of rooted subtrees, with their common vertex counted once. In
+$T$ these pairs use $e$ and gain one vertex each. The additional
+subtrees contain exactly one end of $e$. Thus, writing $\eta=\mu(T/e)$,
+\[
+ D\eta=ab(\alpha_1+\alpha_2-1)+r\beta_1+s\beta_2,\qquad
+ E\dd(T,e)=ab+a(\alpha_1-\eta)+b(\alpha_2-\eta).
+\]
+
+Eliminating $\eta$ gives
+\begin{align*}
+ DE\bigl(\dd(T,e)-ab/D\bigr)
+ &=ar(\alpha_1-\beta_1)+bs(\alpha_2-\beta_2)\\
+ &\quad +a(s-b^2)\alpha_1+b(r-a^2)\alpha_2-as\beta_2-br\beta_1 .
+\end{align*}
+The second line is nonpositive by \eqref{count}. Using $D\ge ab+r$,
+$E\ge a(b+1)+r$ for the first term, and the symmetric bounds for
+the second, we get
+\begin{equation}\label{edge}
+ \dd(T,e)\le1+h_b(r/a)\pos{\alpha_1-\beta_1}
+                  +h_a(s/b)\pos{\alpha_2-\beta_2}.
+\end{equation}
+Since $h_j\le h$ for $j\ge1$, the first bound follows by adding the
+two estimates of Lemma~\ref{rooted}.
+
+For a nonpendant edge $a,b\ge2$. For $0\le x\le6$ we have
+$h_2(x)=h(x)(1+x)/(3+x)\le7h(x)/9$. For $x\ge6$ the function $h_2$
+decreases from $1/12$. As $7C/9<1/12$ and the mean gap is at most
+the component order, each contribution in \eqref{edge} is at most
+one twelfth of that order plus one.
+\end{proof}
+
+
+\section{Two groups of branches}
+The only external inequality we need is due to Wagner and Wang
+\cite{WW}: the mean order of subtrees containing a given vertex of
+a tree is at most twice the mean order of all its subtrees.
+
+\begin{proof}[Proof of Lemma~\ref{rooted}]
+We may assume $m>1$ and $\alpha>\beta$. Put $M=m-1$ and $x=q/p$.
+A branch is a component left after deleting the root, rooted at its
+former neighbour. If there is a single branch with rooted mean $\lambda$,
+then $\alpha\le1+\lambda$ and $\beta\ge\lambda/2$ by \cite{WW}.
+Thus $\gap(H)\le(3-2\sqrt2)(1+M/2)\le 1+CM$, since
+$\max_{x\ge0} h(x)=h(\sqrt2)=3-2\sqrt2$.
+
+Partition the branches into two nonempty groups whose total orders
+$m_1\ge m_2$ are as close as possible. If $m_1>2m_2$, the larger
+group consists of a single branch: otherwise its smallest branch
+has order at most $m_1/2<m_1-m_2$, so moving it reduces the difference.
+Let $H_i$ consist of group $i$ together with the original root, and
+use subscripts for its parameters. Write $r_i=\alpha_i-1$.
+Independent choices in the two groups give
+\[
+ p=p_1p_2,\qquad q=q_1+q_2,\qquad \alpha=1+r_1+r_2,\qquad
+ q\beta=q_1\beta_1+q_2\beta_2 .
+\]
+
+
+\smallskip\noindent\textit{The cost of grouping.}
+We want to replace each $\beta_i$ by $r_i/2$ in a lower bound for
+$\beta$. For a single branch of rooted mean $\lambda$ this is valid:
+$r_i\le\lambda$ and $\beta_i\ge\lambda/2\ge r_i/2$.
+For a general group apply \cite{WW} to $H_i$:
+\[
+ p_i(1+r_i)+q_i\beta_i\ge (p_i+q_i)(1+r_i)/2.
+\]
+Thus the possible overestimate of $h(x)\beta$ from group $i$ is at most
+\[
+ \frac{h(x)}{q}\,\frac{p_i(1+r_i)}2
+ \le\frac{1+r_i}{4p_j}\le\frac{1+m_i}{4(1+m_j)}
+ \qquad(\{i,j\}=\{1,2\}).
+\]
+Here $h(x)\le x/2$, and the $m_j+1$ paths from the root to vertices
+of $H_j$ give $p_j\ge m_j+1$. The smaller group costs at most $1/4$.
+The larger costs at most $1/2$ if $m_1\le2m_2$, and nothing otherwise.
+With $w=q_1/q$ and $h(x)<1/4$, this proves
+\begin{equation}\label{group}
+ \gap(H)\le1+h(x)\left[\left(1-\frac w2\right)r_1+
+                      \frac{1+w}2 r_2\right].
+\end{equation}
+
+
+\smallskip\noindent\textit{The constraint between the groups.}
+Starting at the root and adding one vertex at a time gives a subtree of
+each order up to $m_i+1$. Summing their deficits from $m_i+1$ gives
+\[
+ p_i(m_i-r_i)\ge\binom{m_i+1}{2}.
+\]
+On the other hand \eqref{count} gives $q_j\le p_jr_j\le p_jm_j$, so
+$1/p_i\ge q_j/(p\,m_j)$. Hence
+\[
+ r_i\le m_i-\frac{m_i^2}{2m_j}\frac{q_j}{p}.
+\]
+Put $s=m_1/M$ and $t=m_2/M=1-s$. Substituting these bounds into
+\eqref{group}, using $q_1/p=xw$ and $q_2/p=x(1-w)$, gives
+\begin{equation}\label{objective}
+ \gap(H)\le1+M h(x)(A-xB),
+\end{equation}
+where
+\[
+ A=\frac{(2-w)s+(1+w)t}{2},\qquad
+ B=\frac14\left((2-w)(1-w)\frac{s^2}t+w(1+w)\frac{t^2}s\right).
+\]
+The following inequality completes the proof.
+\end{proof}
+
+
+\begin{lemma}\label{scalar}
+For the $A,B$ above, $h(x)(A-xB)\le C$ whenever
+$x>0$, $0<s<1$ and $0\le w\le1$.
+\end{lemma}
+\begin{proof}
+The parameter $\theta=s(1-w)+tw$ measures how often the group
+containing a uniform nonroot vertex differs from the group containing
+an independently chosen uniform root-avoiding subtree. Then
+$A=(1+\theta)/2$. It remains to bound $B$ in terms of $\theta$.
+Put $d=1-2s$, $y=1-2w$, $k=dy=1-2\theta$. Substitution gives
+\[
+ 16(1-d^2)B=(3+y^2)(1+3d^2)-4k(3+d^2).
+\]
+We give the factorizations for the two ranges of $\theta$.
+
+\smallskip\noindent\textit{If $\theta\ge1/3$,} then $k\le1/3$, so
+\[
+ 16(1-d^2)\left(B-\frac{3\theta^2}{4}\right)
+ =(y-3d)^2+d^2(1-3k)(3-k)\ge0 .
+\]
+Completing the square in $\theta$ gives
+\[
+ A-xB\le\frac{1+\theta}{2}-\frac{3x\theta^2}{4}
+ \le\frac12+\frac1{12x}.
+\]
+It follows that
+\[
+ h(x)(A-xB)\le\frac{6x+1}{12(1+x)(2+x)}<\frac4{41}<C.
+\]
+Indeed, $48(1+x)(2+x)-41(6x+1)=48(x-17/16)^2+13/16$,
+and $41\sqrt3>71$.
+
+
+\smallskip\noindent\textit{If $\theta\le1/3$,} then $1/3\le k\le |d|$ and
+\begin{align*}
+ 16(1-d^2)(1+k)\left(B-\frac{\theta^2}{2(1-\theta)}\right)
+  &=(1-y^2)\bigl(13d^2-1-k(1+3d^2)\bigr).
+\end{align*}
+This is nonnegative: with $r=|d|$ the last factor is at least
+$13r^2-1-r(1+3r^2)=(3r-1)(1+4r-r^2)$. Writing $u=1-\theta$ gives
+\[
+ A-xB\le 1+x-\frac12\left((1+x)u+\frac x u\right)
+       \le1+x-\sqrt{x(1+x)} .
+\]
+Set $b=\sqrt{x/(1+x)}$. Then
+\[
+ h(x)\bigl(1+x-\sqrt{x(1+x)}\bigr)=f(b):=\frac{b^2(1-b)}{2-b^2},
+ \qquad f'(b)=\frac{b(b-2)(b^2+2b-2)}{(2-b^2)^2}.
+\]
+Thus $f$ attains its maximum on $[0,1]$ at $b=\sqrt3-1$, with
+$f(\sqrt3-1)=C$.
+\end{proof}
+
+
+\section{Realizing the maximum to within a logarithmic error}
+Lemma~\ref{scalar} suggests $w\to1$ and $s\to\sqrt3-1$. We end the
+longer branch in a star so that it contains almost every subtree avoiding
+the root. The other end lets us tune the number of rooted subtrees.
+
+\begin{proof}[Lower bound in Theorem~\ref{main}]
+For every integer $P\ge1$ there is a rooted tree $F_P$ on at most
+$1+2\lfloor\log_2P\rfloor$ vertices with exactly $P$ root-containing
+subtrees. Start with one vertex and read the binary expansion of $P$
+after its leading one. For each bit add a leaf at the current root,
+doubling the count. If the bit is one, also add a new root adjacent
+to the old one, increasing the count by one.
+
+Put
+\[
+ c=\sqrt3-1,\qquad t=1-c,\qquad d=c/2,\qquad
+ k=\lceil4\log_2 n\rceil,\qquad P=\lfloor dn\rfloor .
+\]
+From a vertex $v$ draw two otherwise disjoint paths of $L$ and $J$
+edges. Attach $k$ new leaves to the far end of the first, and
+identify the far end of the second with the root of $F_P$.
+This gives a tree $H$ rooted at $v$. Add one new leaf at $v$ to
+obtain $T$; call its edge $e$. Taking
+\[
+ L=\lfloor cn\rfloor,\qquad J=n-1-L-k-|F_P|
+\]
+gives $|T|=n$, $T/e=H$, and $J=tn+O(\log n)>0$ for large $n$.
+
+
+Use the notation of the grouped proof, with one branch in each group.
+A subtree through $v$ either stops short of the end of its path or
+reaches that end. In the first group the latter choice allows an
+arbitrary subset of the leaves; in the second, a rooted subtree of $F_P$.
+Thus
+\begin{align*}
+ p_1&=L+2^k, & p_1r_1&=\binom L2+2^k(L+k/2),\\
+ p_2&=J+P,   & p_2r_2&=\binom J2+P(J-1+\alpha(F_P)).
+\end{align*}
+Here $\alpha(F_P)\le |F_P|=O(\log n)$. In the first group, a subtree
+avoiding $v$ but containing the star centre consists of a nonempty
+terminal segment and a subset of the leaves. There are $L2^k$ such
+subtrees, of mean order $(L+1+k)/2$. The remaining ones are intervals
+on the other $L-1$ vertices or singleton leaves. Hence
+\[
+ q_1=L2^k+\binom L2+k,\qquad q_2\le\binom{p_2}2=O(n^2).
+\]
+Since $2^k\ge n^4$, the exceptional $O(n^2)$ subtrees affect $\beta$
+by $O(1)$. Consequently
+\begin{align*}
+ x&=\frac{q_1+q_2}{p_1p_2}=\frac{c}{t+d}+O\left(\frac{\log n}{n}\right)
+   =\frac2{\sqrt3}+O\left(\frac{\log n}{n}\right),\\
+ \alpha-\beta&=1+r_1+r_2-\beta
+ =\left(\frac c2+\frac{t^2/2+dt}{t+d}\right)n+O(\log n)
+ =\frac n{\sqrt3}+O(\log n).
+\end{align*}
+
+Finally, the $p$ subtrees through $v$ give $p$ additional subtrees
+of $T$ of mean $\alpha+1$, and the new leaf gives one singleton.
+As $\mu(H)=(p\alpha+q\beta)/(p+q)$, this yields
+\[
+ \dd(T,e)=\frac{p(\alpha-\mu(H))+p+1-\mu(H)}{2p+q+1}
+          =h(x)(\alpha-\beta)+O(1).
+\]
+Indeed, omitting the singleton gives a drop of exactly
+$h(x)(\alpha-\beta)+p/(2p+q)$. The last term is bounded, and since
+$p\ge n-1$, restoring the singleton changes the mean by at most one.
+Since $h(2/\sqrt3)/\sqrt3=C$, the stated estimate follows.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CW}
+S.~Cambie and S.~Wagner,
+\emph{Mean subtree order under contraction}, unpublished manuscript,
+section \emph{The maximum decrease under contraction}.
+\bibitem{WW}
+S.~Wagner and H.~Wang,
+\href{https://doi.org/10.1002/jgt.21869}{On the local and global means of subtree orders},
+J. Graph Theory \textbf{81} (2016), 154--166.
+\bibitem{Wang}
+R.~Wang,
+\href{https://doi.org/10.1016/j.jctb.2024.06.002}{On the difference of mean subtree orders under edge contraction},
+J. Combin. Theory Ser. B \textbf{169} (2024), 45--62.
+\end{thebibliography}
+\end{document}
