@@ -1,0 +1,174 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+
+\usepackage{amsthm}
+\usepackage{tikz}
+\usepackage{mathrsfs} 
+\usepackage{fullpage}
+\usepackage{thmtools}
+\usepackage{thm-restate}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{lmodern, comment}
+\usepackage{graphicx}
+\usepackage{pgf,tikz,tkz-graph,subcaption}
+\usetikzlibrary{arrows,shapes}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage{url}
+\usepackage[capitalise]{cleveref}
+\usepackage{cite}
+
+\renewcommand{\theenumi}{$(\roman{enumi})$}
+\renewcommand{\labelenumi}{\theenumi}
+
+
+\newtheorem{problem}{Problem}
+\newtheorem{theorem}{Theorem}
+%\newtheorem*{theorem*}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{defi}[theorem]{Definition}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand*{\myproofname}{Proof}
+\newenvironment{claimproof}[1][\myproofname]{\begin{proof}[#1]\renewcommand*{\qedsymbol}{\(\diamondsuit\)}}{\end{proof}}
+
+\newcommand*{\ceilfrac}[2]{\mathopen{}\left\lceil\frac{#1}{#2}\right\rceil\mathclose{}}
+\newcommand*{\floorfrac}[2]{\mathopen{}\left\lfloor\frac{#1}{#2}\right\rfloor\mathclose{}}
+\newcommand*{\bceil}[1]{\left\lceil #1\right\rceil}
+\newcommand*{\bfloor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand*{\abs}[1]{\lvert #1\rvert}
+
+\global\long\def\sc#1{\textcolor{blue}{\textbf{[SC:} #1\textbf{]}}}
+\global\long\def\sw#1{\textcolor{orange}{\textbf{[SW:} #1\textbf{]}}}
+
+  
+\begin{document}
+
+\title{Resolution of Jamison's question on filters and up-families}
+	\author{
+Stijn Cambie \thanks{Department of Computer Science, KU Leuven Campus Kulak-Kortrijk, 8500 Kortrijk, Belgium. 
+Supported by a postdoctoral fellowship by the Research Foundation Flanders (FWO) with grant number 1225224N. 
+		}
+
+\maketitle
+
+\begin{abstract}
+
+    We prove a side question by Jamison  on the average size of up-families.
+\end{abstract}
+
+
+
+We present the solution of a (side) problem by Jamison with a simple resolution which seems to be overlooked before. 
+
+For a nonempty family \(\mathcal A\subseteq 2^{[n]}\), write
+\[
+    \overline r(\mathcal A)
+      :=\frac{1}{|\mathcal A|}\sum_{A\in\mathcal A}|A|.
+\]
+Recall that \(\mathcal U\subseteq 2^{[n]}\) is an \emph{up-family} if
+\(A\in\mathcal U\) and \(A\subseteq B\) imply \(B\in\mathcal U\).  A
+(Boolean) filter is necessarily principal, and thus has the form
+\[
+    \mathcal F_X:=\{A\subseteq[n]:X\subseteq A\}
+\]
+for some \(X\subseteq[n]\).  Jamison~\cite{jamison_monotonicity_1984} asked whether, among up-families
+having the same cardinality as a filter, the filter has minimum mean
+cardinality.  The following slightly stronger statement
+answers the question.
+
+
+\begin{theorem}
+\label{thm:up-family-mean}
+If \(\mathcal U\subseteq2^{[n]}\) is a nonempty up-family and
+\(m=|\mathcal U|\), then
+\[
+    \overline r(\mathcal U)\ge n-\frac12\log_2 m.
+    \tag{\(*\)}
+\]
+Equality holds if and only if \(\mathcal U\) is a filter.
+Consequently, whenever \(|\mathcal U|=|\mathcal F_X|\),
+\[
+    \overline r(\mathcal U)\ge \overline r(\mathcal F_X),
+\]
+with equality if and only if \(\mathcal U\) is itself a filter.
+\end{theorem}
+
+\begin{proof}
+We first recall the elementary edge-isoperimetric bound
+
+\begin{equation}\label{edge-isp-bound}
+       e(\mathcal D)\le \frac{|\mathcal D|}{2}
+       \log_2|\mathcal D|
+\end{equation}
+                         
+for every family \(\mathcal D\subseteq2^{[n]}\), where
+\(e(\mathcal D)\) is the number of edges induced by \(\mathcal D\) in
+the \(n\)-cube.  For completeness, split \(\mathcal D\) according to
+one coordinate, let the two parts have sizes \(a\ge b\), and apply
+induction.  There are at most \(b\) edges between the parts, so, with
+\(x=b/(a+b)\),
+\[
+\begin{aligned}
+e(\mathcal D)
+ &\le \frac12a\log_2a+\frac12b\log_2b+b \\
+ &=\frac12(a+b)\log_2(a+b)
+   -\frac12(a+b)\bigl(h_2(x)-2x\bigr) \\
+ &\le\frac12(a+b)\log_2(a+b).
+\end{aligned}
+\]
+Here \(h_2\) denotes binary entropy, and
+\(h_2(x)\ge2x\) for \(0\le x\le\tfrac12\), by concavity.  The same
+induction shows that equality in~\eqref{edge-isp-bound} occurs precisely when
+\(\mathcal D\) is a subcube.
+
+Now take complements:
+\[
+    \mathcal D:=\{[n]\setminus A:A\in\mathcal U\}.
+\]
+Because \(\mathcal U\) is an up-family, \(\mathcal D\) is a down-family.
+Hence every pair \((D,i)\) with \(D\in\mathcal D\) and \(i\in D\)
+corresponds to the cube edge from \(D\) to \(D\setminus\{i\}\), and
+every edge induced by \(\mathcal D\) arises uniquely in this way.
+Therefore
+\[
+    \sum_{D\in\mathcal D}|D|=e(\mathcal D)
+       \le\frac m2\log_2m.
+\]
+Complementation reverses cardinality, and so
+\[
+    \overline r(\mathcal U)
+       =n-\frac1m\sum_{D\in\mathcal D}|D|
+       \ge n-\frac12\log_2m,
+\]
+which proves \((*)\).  Equality forces \(\mathcal D\) to be a subcube.
+Since it is also a down-family, it must be \(2^Y\) for some
+\(Y\subseteq[n]\); equivalently,
+\(\mathcal U=\mathcal F_{[n]\setminus Y}\).
+
+Finally, if \(|\mathcal U|=|\mathcal F_X|=2^{n-|X|}\), then
+\[
+    n-\frac12\log_2|\mathcal U|
+       =\frac{n+|X|}{2}
+       =\overline r(\mathcal F_X),
+\]
+and the asserted comparison follows.
+\end{proof}
+
+
+\subsection*{AI declaration}
+
+ChatGPT 5.6 Sol was used and the author checked.
+
+\bibliographystyle{abbrv}
+\bibliography{ref}
+
+\end{document}
