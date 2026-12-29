@@ -1,0 +1,765 @@
+\documentclass[12pt,a4paper]{amsart}
+\usepackage[margin=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\ch}{\chi_\ell}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\W}{\mathcal W}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+
+\title[Regret and bipartite choosability]{A quadratic logarithmic lower bound for bipartite choosability}
+\date{}
+\begin{document}
+\begin{abstract}
+For every sufficiently large $D$ we construct a bipartite graph
+of maximum degree at most $D$ and choice number at least
+$c(\log D)^2$, for an absolute constant $c>0$.
+The key result is an $O(\sqrt n)$ bound on the minimum maximum
+regret in binary games on $n$ players under an exponential moment
+condition on the effects of individual opponents. This includes,
+after rescaling, games with bounded differences.
+We prove the bound by extending maps over the faces of a cube.
+A correction to an entropy functional pays for the variance of
+the payoffs at a fixed point and cancels in a Morse index estimate.
+\end{abstract}
+\maketitle
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}
+
+\section{Results}
+
+The choice number $\ch(G)$ is the least $k$ for which every assignment
+of lists of $k$ colours to the vertices of $G$ admits a proper
+colouring from those lists. Put
+\[
+       B(D)=\max\{\ch(G):G\text{ is bipartite},\ \Delta(G)\le D\}.
+\]
+Yu and Yu~\cite{yy} disproved the Alon--Krivelevich conjecture,
+giving a lower bound of order $(\log D)^2/(\log\log D)^3$.
+We prove the following estimate. All logarithms are natural.
+
+\begin{theorem}\label{main}
+There is an absolute $c>0$ such that for every sufficiently large
+$D$,
+\[
+           B(D)\ge c(\log D)^2 .
+\]
+\end{theorem}
+
+We deduce Theorem~\ref{main} from an approximate equilibrium
+theorem. The graph reduction is given in the last section,
+following the preliminary notes~\cite{asym,hidden}. We include the
+details to make the argument self-contained.
+
+There are $n$ players, each choosing a sign. Let $u_i(t,z)$ be the
+payoff to player $i$ for choosing $t$ against the other players'
+signs $z$. For a pure profile $x\in\W=\{-1,1\}^n$ put
+\[
+ \operatorname{reg}_i(x)=\max_{t=\pm1}u_i(t,x_{-i})-u_i(x_i,x_{-i}).
+\]
+Write $z^j$ for $z$ with coordinate $j$ flipped. We use the condition
+\begin{equation}\label{payoff}
+ \frac1{n-1}\sum_{j\ne i}\exp\big(u_i(t,z^j)-u_i(t,z)\big)\le2
+       \qquad\text{for all }i,t,z .
+\end{equation}
+
+\begin{theorem}\label{regret}
+Every binary game on $n\ge2$ players satisfying \eqref{payoff}
+has a pure profile $x$ with
+\[
+         \max_i \operatorname{reg}_i(x)=O(\sqrt n).
+\]
+\end{theorem}
+
+This includes games in which switching any one opponent's sign
+changes a payoff by at most one, since multiplying those payoffs
+by $\log 2$ ensures \eqref{payoff}. For such games, Azrieli and
+Shmaya~\cite[Theorems 2.5 and 2.8]{as} gave upper and lower bounds
+of orders $\sqrt{n\log n}$ and $\sqrt n$, respectively, after
+rescaling. Condition~\eqref{payoff} permits individual changes of
+order $\log n$. This flexibility is used in the graph reduction.
+
+\subsection*{Proof strategy}
+For $m\in[-1,1]^n$, let $\pi_m$ be the product law on signs with
+these means. Write
+\[
+      V(m)=\sum_{j=1}^n(1-m_j^2),\qquad
+      F_i(X)=u_i(+1,X_{-i})-u_i(-1,X_{-i}).
+\]
+For large $n$ we seek a product law for which every supported action is within
+$O(\sqrt n)$ of optimal in expectation and $V(m)\le 2n^{1/3}$.
+Rounding each coordinate to a most likely sign then costs
+$o(\sqrt n)$ in every payoff.
+
+Our construction lets both $m$ and the payoff perturbations vary
+continuously over a parameter cube. We use a fixed point to ensure
+approximate best responses. To control $V$, we extend these maps
+one face at a time, keeping an entropy functional negative. The
+extension uses a Morse index estimate. The idea of using the
+Hessian of an entropy functional for a topological bound was
+inspired by Frick et al.~\cite{flm}.
+
+The main difficulty is that the sum of the payoff variances can be
+much larger than $nV$. For instance, a payoff equal to the sum of
+$s$ opponents' signs times $\frac12\log(1+(n-1)/s)$ satisfies
+\eqref{payoff}. Under uniform randomisation of just those $s$
+signs its variance is $\frac14s\log^2(1+(n-1)/s)$.
+The same example can be used by all $n-s$ players outside this set.
+
+We charge each
+payoff change at its lower endpoint. This produces a correction
+which both dominates the required variance under the product law
+and has a useful first derivative under \emph{every} law with the
+same means. That derivative gives the cancellation in the proof
+below.
+
+\section{Moving the means and the biases together}\label{sec:jointmorse}
+
+Put $M=\{x\in\mathbb R^{n+1}:\|x\|_2^2=n\}$. Define the odd
+function $f$ by
+\[
+ f'(u)=b_*(1+u^2)^{-9/16},\qquad
+ b_*^{-1}=\int_0^\infty(1+u^2)^{-9/16}\,du .
+\]
+Thus $|f|<1$ and $f'>0$.
+Fix a game satisfying \eqref{payoff} and put $T=C_T\sqrt n$.
+The perturbation in the expected payoff difference of player $j$
+will be $-T f(x_j)$. The extra coordinate of the sphere allows
+us to extend maps from boundaries of cubes of dimension up to $n$.
+When a payoff is evaluated at a full word $X$ the player's own
+coordinate is ignored. Let $\Delta$ be the probability simplex
+on $\{0,1,\ldots,n\}$. For $t\in\Delta$ put
+\[
+ w_j=1+nt_j\quad(j\in[n]),\qquad
+ P(t)=-n^{-5}\sum_{j=0}^n\sqrt{t_j}.
+\]
+Thus $\sum_j w_j\le2n$ and $-n^{-5}\sqrt{n+1}\le P(t)\le0$.
+Let $A\subseteq[n]$ be the free coordinates of a face of
+$[-1,1]^n$, the other signs being fixed. For $x\in M$ and a
+sign vector $X$ in this face define
+\[
+ r_j=f(x_j)-F_j(X)/T,\qquad D=\sum_{j\in A}w_j r_j^2 .
+\]
+For $m$ in the same face let $\pi_m$ be the product law with
+means $m$ and put
+\[
+        q_i=1-m_i^2,\qquad V=\sum_i q_i.
+\]
+Write $X^i$ for $X$ with the $i$th sign flipped. With
+$[b]_+=\max(b,0)$ put
+\begin{align}
+ d_{ijb}(X)&=[u_j(b,(X^i)_{-j})-u_j(b,X_{-j})]_+,\nonumber\\
+ H_i(X)&=\frac{2}{T^2}\sum_{j=1}^n w_j\sum_{b=\pm1}d_{ijb}(X)^2,
+ \qquad H=\sum_i(1-m_i X_i)H_i(X).                 \label{jointH}
+\end{align}
+The sum defining $H_i$ uses all players, even those fixed
+on the face. The summand of $H$ for a deterministic sign vanishes.
+
+\subsection*{A correction for the variance}
+Under the product law,
+\begin{equation}\label{jointproduct}
+ \mathbb E_{\pi_m}H\ \ge\
+            \frac1{T^2}\sum_j w_j\operatorname{Var}_{\pi_m} F_j .
+\end{equation}
+Indeed, on a two-point fibre in coordinate $i$ the lower endpoint
+of a payoff with positive gap $d$ has probability times
+$1-m_i X_i$ equal to $q_i/2$. Thus the conditional expectation of
+$(1-m_i X_i)d_{ijb}^2$ is $q_i d^2/2$. The conditional variance
+of the difference of the two payoffs is at most $q_i/2$ times the
+sum of their squared gaps. Summing the conditional variances and
+using the Efron--Stein inequality gives
+\[
+  \operatorname{Var}_{\pi_m} F_j
+  \le \sum_i \mathbb E_{\pi_m}
+       \big[(1-m_i X_i)\sum_{b=\pm1}d_{ijb}^2\big].
+\]
+This proves \eqref{jointproduct}, with a factor of two to spare.
+
+We also need bounds valid for \emph{every} law $\nu$ of mean $m$.
+Write $L=20+\log(n/V)$ for $V>0$. For fixed $j,b$, give $(X,i)$
+mass $\nu(X)(1-m_iX_i)/V$. This is a probability law.
+By \eqref{payoff} and $\exp([z]_+)\le1+\exp z$, the mean of
+$\exp(d_{ijb})$ is at most $6n/V$. The same bound holds with
+masses $\nu(X)q_i/V$. Integrating the tail bound
+$\min(1,(6n/V)\exp(-u))$ gives moments of orders two and four at
+most $C L^2$ and $C L^4$ respectively. Therefore
+\begin{equation}\label{jointmoments}
+ \mathbb E_\nu H\le \frac{C V L^2}{C_T^2},
+ \qquad
+ \sum_i q_i\mathbb E_\nu H_i^2\le\frac{C V L^4}{C_T^4}.
+\end{equation}
+For the second inequality use Cauchy--Schwarz in \eqref{jointH}
+and $\sum_jw_j\le2n$. Both bounds hold uniformly in $t$.
+At $V=0$ the left sides vanish.
+
+\subsection*{The potential}
+Take $a=1/16$, $V_0=n^{1/3}$, and put $v_*=n^{1/5}$.
+For $V\ge v_*$ set
+\[
+       \Lambda=L^8,\qquad c=c_0\exp(-1/L),\qquad
+       \beta=-Vc'(V)/c(V)=1/L^2 .
+\]
+Extend $\Lambda,c$ smoothly and positively below $v_*$ with
+$c\le c_0$. We will take the absolute constant $c_0$ sufficiently
+large and then $C_T$ sufficiently large in terms of $c_0$.
+Set $R=D-H$ and define on $M$ times the face
+\begin{align}
+ h(x,m)&=a(V-V_0)+\min_{t\in\Delta}\{P(t)+G(x,m,t)\},
+                    \label{jointpotential}\\
+ G(x,m,t)&=\max_{\nu:\,\mathbb E_\nu X=m}
+    \big\{-\Lambda\operatorname{KL}(\nu\|\pi_m)-c\,\mathbb E_\nu R\big\}.
+                   \label{jointinner}
+\end{align}
+Here $\operatorname{KL}$ denotes relative entropy with natural
+logarithms. The maximisation fixes the means while allowing
+dependence among signs. In the proof we will vary these means
+and $x$ together. The minimum over $t$ permits any one squared
+error to receive weight $n+1$, which will give uniform control
+of the errors at critical points. The small term $P(t)$ keeps
+the minimiser unique and interior.
+
+The correction $H$ pays for the variance under the
+product law. Its dependence on the means is affine, which will
+be important in the Hessian estimate.
+When $0<V\le v_*$, \eqref{jointmoments} gives
+$c\,\mathbb E_\nu H\le C c_0 v_* (20+\log(n/v_*))^2/C_T^2=o(V_0)$,
+using monotonicity of $VL^2$ in $V$. Thus $h<-aV_0/2$ throughout
+$0\le V\le v_*$ for large $n$.
+
+On passage from a subface to a larger face, $h$ at a given
+point of the subface can only decrease. Indeed every feasible
+law puts probability one on the subface, $H$ and $P$ are unchanged,
+and the sum defining $D$ acquires nonnegative terms.
+
+The following is the main technical lemma. We first use it to
+prove the game theorem and then give its proof in the next section.
+
+\begin{lemma}\label{jointmorse}
+Take the parameters in \eqref{jointpotential} as above, with
+$c_0$ sufficiently large, $C_T$ sufficiently large in terms of
+$c_0$, and $n$ sufficiently large.
+Then $\{h<0\}$ is nonempty, and for every $1\le j\le |A|$
+any continuous map from $\partial[0,1]^j$ into this set extends
+continuously to $[0,1]^j$ with image in the same set.
+\end{lemma}
+
+
+
+\begin{proof}[Proof of Theorem~\ref{regret}]
+Assume first that $n$ is sufficiently large, and take the
+constants and functions in Lemma~\ref{jointmorse}.
+Write $Q=[-1,1]^n$. We construct continuous maps
+$x:Q\to M$ and $m:Q\to Q$ such that $m$ maps each closed face
+into itself. For every closed face $P$ of $Q$, let $h_P$ denote
+\eqref{jointpotential} for that face. We require
+\begin{equation}\label{facecondition}
+             h_P(x(y),m(y))<0\qquad (y\in P).
+\end{equation}
+At vertices take $m(y)=y$ and any value of $x(y)$, so $V=0$.
+Suppose the maps are defined on the boundary of $P$. By the
+monotonicity under passing to a larger face, this boundary map
+has image in $\{h_P<0\}$. The dimension of $P$ equals the
+number of its free coordinates. Thus Lemma~\ref{jointmorse}
+extends the maps over $P$. Induction on dimension gives the
+required maps.
+
+For $y\in Q$ let $g_i(y)=\EE_{\pi_{m(y)}} F_i(X)-T f(x_i(y))$.
+Apply Brouwer's theorem to the continuous map with components
+\[
+            y\longmapsto [y_i+g_i(y)]_{-1}^1 ,
+\]
+where brackets truncate to the indicated interval. At a fixed
+point $y$, let $P$ be its smallest face, with free coordinates
+$A$. Then $g_i(y)=0$ for $i\in A$. For $i\notin A$ we have
+$m_i(y)=y_i=\pm1$ and $y_i g_i(y)\ge0$. Every supported action
+under $\pi_m$, with $m=m(y)$, is therefore within $T$ of optimal
+in expectation in the original game.
+
+We claim $V=V(m)<2V_0$. Indeed, for every choice of weights $t$,
+indifference on $A$ and \eqref{jointproduct} give
+\[
+  \EE_{\pi_m}D=T^{-2}\sum_{i\in A}w_i\operatorname{Var}_{\pi_m} F_i(X)
+                            \le\EE_{\pi_m} H.
+\]
+Using $\nu=\pi_m$ in \eqref{jointinner} gives $G\ge0$. Hence
+$h_P(x(y),m)\ge a(V-V_0)-n^{-5}\sqrt{n+1}$, proving the claim
+by \eqref{facecondition}.
+
+Let $z$ choose a most likely sign in each coordinate of $\pi_m$.
+The expected Hamming distance from $X\sim\pi_m$ to $z$ is
+$\tfrac12\sum_i(1-|m_i|)\le V/2<V_0$. By \eqref{payoff} in
+both directions a single flip changes any payoff by at most
+$\log(2n)$. Thus each payoff at $z$ is within $V_0\log(2n)$
+of its expectation. The maximum regret at $z$ is at most
+\[
+             T+2V_0\log(2n)=C_T\sqrt n+o(\sqrt n).
+\]
+For each smaller $n$, have every player best respond to the same
+reference profile. At the resulting profile, each payoff is within
+$n\log(2n)$ of its value against the reference profile. Thus regret
+is at most $2n\log(2n)$, which can be covered for these finitely
+many $n$ by increasing the absolute constant.
+\end{proof}
+
+\section{Proof of the extension lemma}
+
+The argument has three steps. First we verify smoothness up to the
+boundary of the face. Then we give an upper bound on the Hessian
+by varying the dual variables in the entropy problem. Finally we
+show that at high critical values the Hessian has more than $|A|$
+negative directions. This last assertion is needed also when some
+of the means indexed by $A$ are deterministic.
+
+\subsection*{Regularity at deterministic signs}
+For fixed $t$ and a mean vector $m$, set $J=\{i\in A:|m_i|<1\}$.
+Every feasible law fixes the signs outside $J$. On this support
+the maximum in \eqref{jointinner} is attained by a unique
+law $\nu$ of full support. Indeed on the feasible set the objective
+inside braces is
+\[
+   \Lambda(\mathcal H(\nu)-\mathcal H(\pi_m))-c\,\mathbb E_\nu R,
+\]
+where $\mathcal H$ is Shannon entropy. This is strictly concave,
+and mixing with $\pi_m$ increases the objective at sufficiently small
+mixing probability if the law has a zero on the support of $\pi_m$.
+The Lagrange multiplier equations give
+\begin{equation}\label{jointlaw}
+ \nu(X)=\frac{\pi_m(X)\exp(b\cdot(X-m)-cR/\Lambda)}
+                  {Z(b,x,m)},\quad
+ Z(b,x,m)=\mathbb E_{\pi_m}\exp(b\cdot(X-m)-cR/\Lambda).
+\end{equation}
+Here $b$ is indexed by $A$, and only these entries of $X-m$ are
+used. The free entries $b_J$ are unique, since the free signs and
+the constant function are linearly independent on this support.
+The maximised value is $\Lambda\log Z(b,x,m)$.
+
+In fact $b$ can be chosen smoothly up to all faces. For every $i\in A$
+define
+\[
+ Z_i^\pm=\mathbb E_{\pi_{m_{-i}}}
+   \exp\left(\sum_{j\in A\setminus\{i\}}b_j(X_j-m_j)-(cR/\Lambda)\big|_{X_i=\pm1}\right).
+\]
+Use the equations $b_i+\frac12\log(Z_i^+/Z_i^-)=0$ for all $i$.
+For free signs these are precisely the mean equations, by taking
+odds in \eqref{jointlaw}. For fixed signs they determine the
+remaining $b_i$, since all $Z_i^\pm$ are independent of every
+fixed sign's multiplier. The Jacobian in $b$ is block triangular,
+with identity on the fixed block. The free block is
+$\operatorname{diag}(1/q_i)_{i\in J}\operatorname{Cov}_\nu(X_J)$.
+Indeed for free $i$ the left hand side equals
+$\operatorname{arctanh}(\mathbb E_\nu X_i)-\operatorname{arctanh}(m_i)$,
+where $\nu$ in \eqref{jointlaw} is taken at the variable $b$.
+The covariance is positive definite by full support. The implicit
+function theorem applies even at faces, since each $Z_i^\pm$ is a
+finite smooth expression positive on the cube and hence locally
+positive in an open neighbourhood. This proves smoothness of $G$ up to
+all faces, including in the variable $t$.
+
+For fixed $x,m$, the function $G$ is convex in $t$, as the maximum
+of affine functions. Thus $P+G$ has a unique minimiser, and it lies
+in the interior of the simplex. Indeed moving a small distance
+from the boundary towards the uniform law decreases $P$ by at
+least a constant times the square root of the distance, while $G$
+changes by at most a constant times the distance. At the minimiser,
+$P+G$ has positive definite Hessian in the simplex directions
+by the strict positivity of the Hessian of $P$. The implicit
+function theorem gives smoothness of the minimiser and hence of $h$
+up to all faces.
+
+Write $\nu$ for the maximising law at the minimising $t$.
+For $j\in[n]$ let $H^{(j)}$ be the coefficient of $w_j$ in $H$.
+Put $R_j=\mathbf 1_{\{j\in A\}}r_j^2-H^{(j)}$ and $R_0=0$.
+Differentiating $G$ at the minimiser gives the derivative of
+$-c\,\mathbb E_\nu R$ with $\nu$ frozen. Thus
+\[
+ cn\,\mathbb E_\nu R_j+\frac{n^{-5}}{2\sqrt{t_j}}
+                =\frac{n^{-5}}{2\sqrt{t_0}}\quad(0\le j\le n).
+\]
+Multiply by $t_j$ and sum. Since $\sum_j nt_j R_j\le D$,
+\begin{equation}\label{jointbalance}
+ cn\,\mathbb E_\nu R_j\le \frac{n^{-5}}{2\sqrt{t_0}}
+                 \le c\,\mathbb E_\nu D+\frac12n^{-5}\sqrt{n+1}.
+\end{equation}
+The same moment estimate as in \eqref{jointmoments} for a single
+row gives $\mathbb E_\nu H^{(j)}\le C VL^2/(n C_T^2)$.
+
+\subsection*{The Hessian with prescribed means}
+We use the restriction to any open face of the mean cube, with
+free entries $J$. All expectations and covariances below are
+under the maximising law at the minimising $t$.
+Freezing this $t$ gives an upper bound on $h$ with equality at the
+point in question. Thus we get the same gradient and an upper
+bound on the Hessian as quadratic forms.
+At a critical point in the sphere
+variable let
+\[
+ e_i=\mathbb E_\nu r_i,\qquad
+ w_i e_i f'(x_i)=\lambda x_i\quad(i\in A),\qquad
+ \lambda x_i=0\quad(i\notin A).
+\]
+These equations follow by differentiating \eqref{jointpotential}
+at the optimisers. Define
+\[
+ L_i=\frac{e_i f''(x_i)-\lambda/w_i}{f'(x_i)^2},\qquad
+ W_i=\sqrt{2cw_i/\Lambda}\,r_i\quad(i\in A)
+\]
+and put
+\[
+ \kappa=\operatorname{KL}(\nu\|\pi_m),\qquad
+ \gamma=\frac{2}{\Lambda}
+             (a-\Lambda'(V)\kappa-c'(V)\mathbb E_\nu R).
+\]
+Consider a tangent vector $\xi$ to the sphere supported on $A$,
+and a vector $u\in\mathbb R^J$ with $\sum_{i\in J}m_i u_i=0$.
+Set $y_i=\sqrt{2cw_i/\Lambda}\,f'(x_i)\xi_i$.
+The first variation of $V$ is zero. We claim that on these
+vectors the Hessian of $h$, divided by $\Lambda$ at the point,
+is bounded above by
+\begin{align}
+  &\sum_{i\in J}(1/q_i-\gamma)u_i^2
+       -\sum_{i\in A}(1+L_i)y_i^2 +2 z\cdot u \nonumber\\
+  &\qquad+\operatorname{Var}_\nu\left(
+       W\cdot y+\sum_{i\in J}X_i(z_i+(c/\Lambda)u_iH_i)\right)
+                   \label{jointhessian}
+\end{align}
+for \emph{any} $z\in\mathbb R^J$.
+
+To verify this bound, freeze $t$ and express the maximum
+\eqref{jointinner} on this face as
+\[
+ -\Lambda\mathcal H(\pi_m)+
+ \min_{\theta\in\mathbb R^J}
+ \left(\Lambda\log\sum_{X_J}\exp(\theta\cdot X_J-cR/\Lambda)
+                                -\Lambda\theta\cdot m_J\right).
+\]
+At the minimiser the Gibbs law has means $m_J$. Use the minimising
+$\theta$ at the point, and let it move at velocity $-z$ along
+the variation. This gives another upper bound with equality
+at the point. In the first variation the parameters $\Lambda,c$
+are constant. The change in $H$ is $-\sum_{i\in J}u_i X_i H_i$.
+Thus the variance in \eqref{jointhessian} is the variance of the
+first derivative of the exponent. The mean second derivative
+with $\Lambda,c$ fixed gives $-\sum_i(1+L_i)y_i^2$ since $H$
+is affine in $m$. Here a curve on $M$ with initial velocity $\xi$
+has acceleration whose inner product with $x$ is $-\|\xi\|_2^2$,
+accounting for the multiplier in $L_i$. The term $2z\cdot u$
+comes from $-\theta\cdot m_J$, and $-\mathcal H(\pi_m)$ gives
+$\sum_i u_i^2/q_i$. Finally the partial derivatives of the
+minimised expression including $-\Lambda\mathcal H(\pi_m)$ in
+$\Lambda,c$ are $-\kappa$ and $-\mathbb E_\nu R$ respectively.
+As the second variation of $V$ is $-2\|u\|_2^2$, these terms
+together with $a(V-V_0)$ give $-\gamma\|u\|_2^2$ after division
+by $\Lambda$. This proves \eqref{jointhessian}.
+
+\subsection*{The index estimate and the extension}
+\begin{proof}[Proof of Lemma~\ref{jointmorse}]
+The set contains all points with deterministic means.
+At any point with $h\ge-aV_0/4$ we have $V>v_*$ and
+\begin{equation}\label{jointbudget}
+              \Lambda\kappa+c\,\mathbb E_\nu R\le a(V-3V_0/4).
+\end{equation}
+Taking $C_T$ large enough in terms of $c_0$, we may assume by
+\eqref{jointmoments} that
+\begin{equation}\label{jointcosts}
+ c\,\mathbb E_\nu H\le a V L^2,\qquad
+ c^2\sum_i q_i\mathbb E_\nu H_i^2\le a V L^4 .
+\end{equation}
+Thus $\Lambda\kappa+c\,\mathbb E_\nu D\le2aVL^2$.
+Since $\Lambda'=-8\Lambda/(VL)$ and $c'=-\beta c/V$, we have
+\begin{equation}\label{jointgamma}
+ 0\le\gamma=\frac{2}{\Lambda}
+   \left(a+\frac{8\Lambda\kappa}{VL}
+                     +\frac{\beta c\,\mathbb E_\nu R}{V}\right)
+                 \le 40aL/\Lambda .
+\end{equation}
+The lower bound uses $R\ge-H$ and $\beta L^2=1$.
+
+\smallskip\noindent\emph{Curvature errors.}
+At a critical point in the sphere variable in this range,
+\eqref{jointbalance} and the bound on $\mathbb E_\nu H^{(j)}$
+imply
+\[
+      \max_{j\in A}|e_j|\le C c_0^{-1/2}\sqrt{V/n}\, L
+\]
+for an absolute constant $C$, since $c\ge c_0/\mathrm e$ and
+$C_T^2\ge c_0$. Also $|u f'(u)|$ is bounded, so the multiplier
+equations give
+\[
+ n|\lambda|\le\sum_{j\in A}w_j|e_j|\,|x_j f'(x_j)|
+                         \le C n c_0^{-1/2}\sqrt{V/n}\,L .
+\]
+Fix a large absolute constant $K$, and retain in $A'$ the
+coordinates in $A$ with $|x_i|\le K\sqrt{n/V}\,L^5$. Since
+$\|x\|_2^2=n$,
+\[
+ |A\setminus A'|\le K^{-2}V/L^{10}\le a\beta V/(8\Lambda)
+\]
+for sufficiently large $K$. When $|x_i|\le1$, we have
+$|L_i|\le C(|e_i|+|\lambda|)$ since $w_i\ge1$.
+For $|x_i|>1$ the multiplier equations give
+\[
+ |L_i|=\left|e_i\left(\frac{f''(x_i)}{f'(x_i)^2}
+                          -\frac{1}{x_i f'(x_i)}\right)\right|
+                      \le C |e_i|\,|x_i|^{1/8},
+\]
+using $f''(u)/f'(u)=-9u/(8(1+u^2))$.
+Consequently on all retained coordinates,
+\begin{equation}\label{jointcurv}
+ |L_i|\le C_K c_0^{-1/2}(V/n)^{7/16} L^{13/8}
+                       \le\delta:=\frac1{1000 L^4}
+\end{equation}
+if $c_0$ is sufficiently large, since
+$(V/n)^{7/16}L^{45/8}$ is bounded. This choice is independent
+of $C_T$ subject to the preceding lower bounds.
+
+\smallskip\noindent\emph{Counting negative directions.}
+Consider a critical point of the restriction to any open face
+times $M$ in this range. Set $z_i=-u_i/q_i$ in
+\eqref{jointhessian}, and take $y$ zero outside $A'$.
+This choice of $z$ is what makes the first-order contribution
+of the correction $H$ cancel.
+The resulting upper bound is at most
+\[
+ -\sum_{i\in J}(1/q_i+\gamma)u_i^2-(1-\delta)\sum_{j\in A'}y_j^2
+   +\operatorname{Var}_\nu\left(W\cdot y-
+       \sum_{i\in J}\frac{u_i}{q_i}X_i
+                      (1-(c/\Lambda)q_iH_i)\right).
+\]
+Treat this form first on the full space of $u$ and $y_{A'}$.
+We will impose the two tangency conditions after counting
+negative directions.
+Rescale the coordinates so its negative diagonal part becomes
+$-I$. The remaining matrix $Q$ is positive semidefinite and
+\begin{align}
+ \operatorname{tr} Q
+ &\le \frac{2c\,\mathbb E_\nu D}{\Lambda(1-\delta)}
+   +\sum_{i\in J}
+    \frac{1-2(c/\Lambda)\mathbb E_\nu[(1-m_i X_i)H_i]
+                   +(c/\Lambda)^2 q_i\mathbb E_\nu H_i^2}
+         {1+\gamma q_i}.
+                     \label{jointtrace}
+\end{align}
+Indeed the variable for the $i$th rescaled mean coordinate,
+up to sign, is
+\[
+ \frac{X_i(1-(c/\Lambda)q_i H_i)}{\sqrt{q_i(1+\gamma q_i)}}.
+\]
+To bound its variance, use $\operatorname{Var}_\nu X_i=q_i$,
+$\operatorname{Var}_\nu(X_i H_i)\le\mathbb E_\nu H_i^2$ and
+\[
+     \operatorname{Cov}_\nu(X_i,X_i H_i)
+         =\mathbb E_\nu[(1-m_i X_i)H_i].
+\]
+This is the same quantity used in the correction to the variance.
+All summands of $H$ outside $J$ vanish under $\nu$.
+
+Using $1-u\le(1+u)^{-1}\le1-u+u^2$ for $u\ge0$ in
+\eqref{jointtrace} gives
+\[
+ \frac{\Lambda}{2}(\operatorname{tr}Q-|J|)
+ \le -\frac{\Lambda\gamma V}{2}
+                    +c\,\mathbb E_\nu R+\mathcal E ,
+\]
+where
+\[
+ \mathcal E=
+  \frac{\Lambda\gamma^2 V}{2}
+ +\gamma c\,\mathbb E_\nu H
+ +\frac{c^2}{2\Lambda}\sum_i q_i\mathbb E_\nu H_i^2
+ +\frac{\delta}{1-\delta}c\,\mathbb E_\nu D .
+\]
+By \eqref{jointcosts}, \eqref{jointgamma} and the bound on
+$c\,\mathbb E_\nu D$,
+\[
+ \frac{\mathcal E}{a\beta V}
+ \le\frac{800a}{L^4}+\frac{40a}{L^3}
+        +\frac1{2L^2}+\frac4{1000}<\frac14 .
+\]
+Thus \eqref{jointbudget} yields
+\begin{align*}
+ \frac{\Lambda}{2}(\operatorname{tr}Q-|J|)
+ &\le -aV-\frac{8\Lambda\kappa}{L}
+                  +(1-\beta)c\,\mathbb E_\nu R+\mathcal E\\
+ &\le -a\beta V-\tfrac34(1-\beta)aV_0+\mathcal E
+ \le -\tfrac34a\beta V .
+\end{align*}
+At most $\operatorname{tr}Q$ eigenvalues of $Q$ can reach one.
+We have at least $|A'|+3a\beta V/(2\Lambda)$ negative directions.
+The tangency condition on $\xi$ and the equation $m_J\cdot u=0$
+cost at most two dimensions in total. The Hessian of $h$ on
+the open face times $M$ therefore has at least
+\[
+       |A|+\frac{11a\beta V}{8\Lambda}-2>|A|
+\]
+negative eigenvalues, since $V>v_*$ and
+$v_* /(20+\log(n/v_*))^{10}$ tends to infinity.
+
+\smallskip\noindent\emph{Extension.}
+To handle the corners of the mean cube, use the closed manifold
+$N=M\times(\mathbb R/2\pi\mathbb Z)^A$ and pull back $h$ by
+\[
+          \Psi(x,\theta)=(x,(\sin\theta_i)_{i\in A}).
+\]
+Every critical point of $h\circ\Psi$ projects to a critical point
+on its open face times $M$. Holding the angles of deterministic
+signs fixed, $\Psi$ is locally a diffeomorphism onto this stratum.
+Thus at every critical point of $h\circ\Psi$ of value at least
+$-aV_0/4$ the Hessian has more than $|A|$ negative eigenvalues.
+
+Lift a given boundary map to $N$ by using $\arcsin$ in each mean
+coordinate. This lift extends to the cube in $N$, since its
+angles lift to real numbers and $j\le n$ so its sphere component
+extends as well. Choose $d\in(-aV_0/4,0)$ greater than the maximum
+of $h\circ\Psi$ on the lifted boundary. Approximate $h\circ\Psi$ in
+$C^2$ by a Morse function $g$ on $N$ with distinct critical values
+and $d$ a regular value. We can ensure the lifted boundary lies
+in $U=\{g\le d\}\subseteq\{h\circ\Psi<0\}$ and all critical points
+of $g$ above $d$ have index greater than $|A|$. Otherwise a
+subsequence of violating critical points would converge by
+compactness to a critical point of $h\circ\Psi$ of value at least
+$d$ with at most $|A|$ negative Hessian eigenvalues.
+
+Raise the sublevel of $g$ from $d$ to its maximum, one
+critical point at a time. By the Morse attachment theorem
+\cite[Theorems 3.1 and 3.2]{milnor}, each step amounts, up to
+homotopy relative to the lower sublevel, to attaching a cell of
+dimension greater than $j$. Such an attachment induces an injection
+on $\pi_{j-1}$ by relative cellular approximation. For $j=1$ it
+cannot merge distinct path components. The lifted boundary map,
+which extends in $N$, therefore already extends in $U$. Composing
+such an extension with $\Psi$ proves the assertion.
+\end{proof}
+
+\section{From regret to bipartite choosability}
+
+We first give the sparse sampling step. Write $P_A$ for diagonal
+projection onto a subset $A$ of $\W$. All operator norms are
+Euclidean, with counting measure.
+
+\begin{lemma}\label{sample}
+Let $Q$ be a symmetric stochastic matrix on $\W$. For every
+$0<\eta<1$ there is a graph on $\W$ of maximum degree $O(n/\eta)$
+such that for every disjoint pair $A,B$ with no edges between them,
+\[
+                    \norm{P_A Q P_B}\le 2\sqrt\eta .
+\]
+\end{lemma}
+\begin{proof}
+Independently sample $M=\ceil{8n/\eta}$ times per row from $Q$.
+With positive probability all column counts are at most $2M$
+and every missed rectangle $U\times V$ has total $Q$-weight
+at most $\eta(|U|+|V|)$. For the column counts this follows from
+the Chernoff bound and a union bound over $2^n$ columns.
+For a rectangle of larger weight with $a=|U|+|V|>0$ the chance
+of missing it is at most $\exp(-8na)$ and there are at most
+$2^{(n+1)a}$ choices. Use the resulting undirected graph,
+discarding loops and multiple edges. Its maximum degree is at
+most $3M$. Every rectangle between disjoint sets with no joining
+edge was missed by the sampling.
+
+For nonnegative unit vectors $f,g$ on $A,B$, integrate the
+rectangle estimate on $\{f^2>t\}\times\{g^2>t\}$ for $t\ge0$.
+This bounds the sum over $A\times B$ of
+$Q(x,y)\min(f(x)^2,g(y)^2)$ by $2\eta$. The analogous sum with
+the maximum is at most two by stochasticity. Cauchy--Schwarz
+now gives $\langle f,Qg\rangle\le 2\sqrt\eta$, as desired.
+\end{proof}
+
+\begin{proposition}\label{transfer}
+Suppose every binary game on $n$ players satisfying \eqref{payoff}
+admits a pure profile with all regrets at most $R$. For odd $n\ge3$
+there is a bipartite graph of maximum degree $O(n^3\ee^{2R})$
+whose choice number exceeds $(n+1)/2$.
+\end{proposition}
+\begin{proof}
+Use $\W$ as vertex set, with the two majority signs as sides.
+At $x$ assign a list of any $(n+1)/2$ indices $i$ for which
+$x_i$ is the majority sign. All lists use the palette $[n]$.
+
+For each $i$, on the cube of the other $n-1$ signs let $P$ flip
+one uniformly random sign. Use the symmetric stochastic matrix
+\[
+           G=\sum_{l\ge0}2^{-l-1}P^l,\qquad PG=2G-I.
+\]
+Let $Q_i$ flip coordinate $i$ and use $G$ on all the others.
+Apply Lemma~\ref{sample} to $Q=n^{-1}\sum_i Q_i$ with
+$\eta=\ee^{-2R}/(100n^2)$, retaining only edges across the two
+sides. This gives the degree bound.
+
+Suppose that a proper list colouring exists. For each $i$, let
+$A_i^+,A_i^-$ be the classes of colour $i$ on the two sides.
+Their words have $x_i=+1,-1$ respectively. Delete coordinate
+$i$ to get sets $B_i^+,B_i^-$. There were no edges between
+$A_i^+$ and $A_i^-$ even before we discarded edges within a side.
+Since $Q_i\le n Q$ entrywise, nonnegativity and Lemma~\ref{sample}
+give
+\[
+   \lambda_i:=\norm{P_{B_i^+}G P_{B_i^-}}
+       =\norm{P_{A_i^+}Q_i P_{A_i^-}}
+       \le 2n\sqrt\eta<\tfrac12\ee^{-R}.
+\]
+
+In particular $B_i^+$ and $B_i^-$ are disjoint, since
+$G(z,z)\ge 1/2$. We turn the colouring into a game. Suppose first that both
+classes at $i$ are nonempty. The block of $G$ between them
+is strictly positive since the walk connects every pair of
+words. By Perron--Frobenius choose positive unit left and right singular
+vectors $a_+,a_-$ for $\lambda_i$, extending by zero outside
+$B_i^+$ and $B_i^-$ respectively. Set
+\[
+        v_-=G a_+,\qquad v_+=G a_-,\qquad u_i(t,z)=\log v_t(z).
+\]
+Since $PG=2G-I$, we have $Pv_t\le2v_t$, exactly
+\eqref{payoff}. On $B_i^+$ we have $v_+=\lambda_i a_+$ and
+$v_-\ge a_+/2$ by $G\ge I/2$ entrywise. Switching from $+$ to $-$
+therefore gains at least $\log(1/(2\lambda_i))>R$. Similarly,
+on $B_i^-$ switching from $-$ to $+$ gains more than $R$.
+If just one class occurs, take constant payoffs favouring the
+opposite sign by $R+1$. If neither occurs, use zero payoffs.
+
+At every profile $x$, the player indexed by the colour of
+$x$ has regret greater than $R$. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Theorem~\ref{regret} and Proposition~\ref{transfer}, for all
+sufficiently large odd $n$ there is a bipartite graph of choice
+number greater than $n/2$ and degree at most $\exp(C\sqrt n)$,
+with $C$ absolute. Given sufficiently large $D$, take $n$ to be
+the largest odd integer at most $(\log D)^2/C^2$.
+Then $\exp(C\sqrt n)\le D$, as required.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{as} Y.~Azrieli and E.~Shmaya, Lipschitz games,
+\emph{Math.\ Oper.\ Res.} \textbf{38} (2013), 350--357,
+\href{https://arxiv.org/abs/1107.1520}{arXiv:1107.1520}.
+\bibitem{asym} \emph{Asymmetric separation and a lower bound for
+bipartite choosability}, unpublished research note, Sections 1--4.
+\bibitem{flm} F.~Frick, K.~Hosseini, E.~Myzelev, A.~Narnapatti
+and A.~Vasileuski, A topological Figiel--Lindenstrauss--Milman
+theorem and its applications,
+\href{https://arxiv.org/abs/2609.10402}{arXiv:2609.10402}.
+\bibitem{milnor} J.~Milnor, \emph{Morse Theory}, Annals of Mathematics
+Studies 51, Princeton University Press, 1963.
+\bibitem{hidden} \emph{Predicting hidden signs and the choice number
+of bipartite graphs}, unpublished research note, Sections 1 and 6.
+\bibitem{yy} J.~Yu and G.~Yu, A counterexample to the Alon--Krivelevich
+conjecture and a new lower bound for choosability of bipartite graphs,
+\href{https://arxiv.org/abs/2610.42094}{arXiv:2610.42094}.
+\end{thebibliography}
+\end{document}
